@@ -48,7 +48,10 @@
   scroll-margin-top: 1rem;
 }
 .evidence-row:focus-within, .evidence-row:hover { border-block-start-color: var(--archive-ink); }
-.evidence-kicker, .evidence-row > time {
+.evidence-section { margin-block-start: 3.5rem; }
+.evidence-details { list-style: disc; padding-inline-start: 1.2rem; max-width: 68ch; color: var(--archive-quiet); }
+.evidence-details li + li { margin-block-start: .35rem; }
+.evidence-kicker, .evidence-row > time, .evidence-period {
   font: 600 .79rem/1.5 "Space Grotesk", system-ui, sans-serif;
   color: var(--archive-ink);
 }

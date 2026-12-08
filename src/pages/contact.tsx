@@ -11,7 +11,8 @@ import { BsLinkedin, BsGithub, BsArrowUpRight } from "react-icons/bs";
 import { BiCheckCircle } from "react-icons/bi";
 import { FiAlertCircle } from "react-icons/fi";
 import { useForm } from "react-hook-form";
-import SchemaMarkup from "components/SchemaMarkup";
+import { email } from "data/profile";
+import { profiles } from "data/public-work";
 
 const MotionBox = motion(Box) as any;
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -46,7 +47,6 @@ interface FormValues {
 }
 
 const Contact = () => {
-  const schema = { "@context": "https://schema.org", "@type": "Person", name: "Pulkit Kumar", email: "pulkit.talks@gmail.com" };
   const fieldStyle = {
     background: "var(--synced-surface)",
     border: "1px solid var(--synced-border)",
@@ -74,7 +74,7 @@ const Contact = () => {
       formData.append("_template", "table");
       formData.append("_subject", `New Contact Request: ${data.name}`);
 
-      const response = await fetch("https://formsubmit.co/ajax/pulkit.talks@gmail.com", {
+      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
         method: "POST",
         body: formData,
         headers: {
@@ -87,7 +87,7 @@ const Contact = () => {
         reset();
       } else {
         setSubmitStatus("error");
-        setErrorMessage("Failed to send request. Please try again or contact us directly.");
+        setErrorMessage("The form could not send your message. You can email me directly.");
       }
     } catch {
       setSubmitStatus("error");
@@ -99,7 +99,6 @@ const Contact = () => {
 
   return (
     <Box pb={20}>
-      <SchemaMarkup data={schema} />
 
       {/* HERO */}
       <Box position="relative" pt={{ base: 8, md: 14 }} pb={{ base: 10, md: 16 }} overflow="hidden">
@@ -120,9 +119,10 @@ const Contact = () => {
         {/* Channels */}
         <MotionBox flex="1" w="full" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }}>
           <Text className="mono-label" color="var(--accent)" fontSize="10px" mb="6">DIRECT CHANNELS</Text>
-          <ChannelRow icon={MdEmail} label="EMAIL" handle="pulkit.talks@gmail.com" url="mailto:pulkit.talks@gmail.com" />
-          <ChannelRow icon={BsLinkedin} label="LINKEDIN" handle="in/buddywhitman" url="https://www.linkedin.com/in/buddywhitman" />
-          <ChannelRow icon={BsGithub} label="GITHUB" handle="@buddywhitman" url="https://github.com/buddywhitman" />
+          <ChannelRow icon={MdEmail} label="EMAIL" handle={email} url={"mailto:" + email} />
+          <ChannelRow icon={BsLinkedin} label="LINKEDIN" handle="in/buddywhitman" url={profiles.linkedin} />
+          <ChannelRow icon={BsGithub} label="GITHUB" handle="@buddywhitman" url={profiles.github} />
+          <ChannelRow icon={BsArrowUpRight} label="ORCID" handle="0000-0003-4078-1780" url={profiles.orcid} />
           <ChannelRow icon={SiDiscord} label="DISCORD" handle="buddywhitman" url="https://discord.com/users/732152359882457138" />
           <ChannelRow icon={FaKeybase} label="KEYBASE" handle="buddywhitman" url="https://keybase.io/buddywhitman" />
         </MotionBox>

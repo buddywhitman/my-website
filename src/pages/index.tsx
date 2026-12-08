@@ -11,11 +11,12 @@ export default function Home() {
         <div className="evidence-header">
           <p className="evidence-kicker">buddywhitman</p>
           <h1>Pulkit Kumar</h1>
-          <p>I co-authored two studies on biofeedback and worked on Employed, a tool for searching employer job listings.</p>
+          <p>I co-founded Guaq AI, built Employed, and co-authored two studies on biofeedback at Manipal Institute of Technology.</p>
           <nav className="evidence-links" aria-label="Portfolio shortcuts">
             <Link href="/research">Read the papers</Link>
             <Link href="/software">See the software</Link>
             <Link href="/contact">Contact me</Link>
+            <Link href="/about">Experience</Link>
           </nav>
         </div>
       </header>

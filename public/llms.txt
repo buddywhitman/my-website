@@ -1,6 +1,6 @@
 # Pulkit Kumar
 
-> Public work by Pulkit Kumar (buddywhitman), including two biofeedback publications, the Employed job search package, and contributions to open source.
+> Pulkit Kumar (buddywhitman) co-founded Guaq AI, built Employed, and co-authored two biofeedback papers at Manipal Institute of Technology.
 
 ## Research
 
@@ -20,3 +20,5 @@
 - [Writing](https://buddywhitman.vercel.app/blog)
 - [Resume](https://buddywhitman.vercel.app/resume)
 - [Contact](https://buddywhitman.vercel.app/contact)
+- [About and experience](https://buddywhitman.vercel.app/about)
+- [ORCID](https://orcid.org/0000-0003-4078-1780)

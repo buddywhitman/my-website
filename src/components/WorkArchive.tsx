@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { archives, displayDate, publicWork, type Area } from "data/public-work";
+import { Experience } from "components/ProfileTimeline";
 
 export function WorkList({ entries }: { entries: typeof publicWork }) {
   return (
@@ -36,6 +37,7 @@ export function WorkArchive({ area }: { area: Area }) {
         <h2 id="archive-title">{area === "research" ? "Publications" : "Archive"}</h2>
         <WorkList entries={publicWork.filter((entry) => entry.areas.includes(area))} />
       </section>
+      <Experience area={area} />
     </div>
   );
 }

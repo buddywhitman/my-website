@@ -4,7 +4,7 @@ import type { PostFrontmatter } from "types/blog";
 
 const pages: Record<string, { title: string; description: string }> = {
   "/": { title: "Pulkit Kumar", description: "Publications on multimodal biofeedback, Employed software releases, and open source work by Pulkit Kumar." },
-  "/about": { title: "About", description: "Pulkit Kumar studied electrical and electronics engineering at Manipal Institute of Technology and co-authored two biofeedback papers." },
+  "/about": { title: "About", description: "Pulkit Kumar co-founded Guaq AI, studies electrical and electronics engineering at Manipal Institute of Technology, and co-authored two biofeedback papers." },
   "/resume": { title: "Résumé", description: "Pulkit Kumar’s publications, releases, open source contributions, and contact information." },
   "/contact": { title: "Contact", description: "Email Pulkit Kumar or find his GitHub and LinkedIn profiles." },
   "/blog": { title: "Writing", description: "Notes by Pulkit Kumar on biofeedback measurement, pilot trials, voice interfaces, and job listings." },

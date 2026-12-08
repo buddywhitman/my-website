@@ -3,6 +3,7 @@ export const personId = siteUrl + "/#person";
 export const profiles = {
   github: "https://github.com/buddywhitman",
   linkedin: "https://www.linkedin.com/in/buddywhitman",
+  orcid: "https://orcid.org/0000-0003-4078-1780",
 };
 
 export const archives = {
