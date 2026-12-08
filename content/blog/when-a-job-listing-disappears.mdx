@@ -1,0 +1,20 @@
+---
+title: "When a job listing disappears"
+date: "2026-12-08"
+description: "A job search tool needs to distinguish a removed listing from an employer site it could not read."
+tags: ["Job search", "Data systems", "MCP"]
+---
+
+Suppose a job shows up on an employer site on Tuesday. On Wednesday, your fetch returns an empty page. Did the employer close the job, did the search move to a second page, or did the site fail to load? The person who was working on an application needs a different answer in each case.
+
+The [Employed MCP package](https://www.npmjs.com/package/employed-mcp) exposes a job search to an assistant. These are design notes on the underlying problem, not a claim about which checks the package does today.
+
+## Record what you saw
+
+I would keep the employer's listing URL, its identifier if one is available, and the last time the listing appeared in a successful fetch. Then I would record the outcome of each later attempt separately. A timeout does not change the last observed listing. A successful run that reaches every page but no longer finds the listing is stronger evidence that it was removed. An explicit closure message at the listing's URL is stronger still.
+
+Dates need the same treatment. The day a tool first saw a job is not necessarily the day it was posted. When the employer does not supply a posting date, show the observation date under its own name.
+
+## Pass uncertainty through the interface
+
+An assistant should be able to say “last seen Tuesday” instead of choosing between “open” and “closed.” That requires the API to return the source and the date along with any status it reports. A clean answer is not the same thing as a certain one. A link back to the employer lets the person decide how much to rely on it before they spend an hour applying.

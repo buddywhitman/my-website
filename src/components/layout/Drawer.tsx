@@ -128,11 +128,11 @@ const DrawerWidget = ({ onClose, isOpen }: DrawerWidgetProps) => {
                 </Box>
                 
                 <Text className="mono-label" color="var(--synced-muted)" fontSize="9px">
-                  beyond the terminal
+                  Elsewhere
                 </Text>
 
-                <DrawerLink text="2wenzy" url="2wenzy.vercel.app" onClick={onClose} />
-                <DrawerLink text="desihippe" url="desihippe.vercel.app" onClick={onClose} />
+                <DrawerLink text="2wenzy" url="https://2wenzy.vercel.app" onClick={onClose} external />
+                <DrawerLink text="desihippe" url="https://desihippe.vercel.app" onClick={onClose} external />
                 
               </VStack>
             </MotionBox>

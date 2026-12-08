@@ -1,42 +1,22 @@
-# Pulkit Kumar - Agentic Context & High-Signal Index
+# Pulkit Kumar
 
-> This file is optimized for LLMs (GPT-4, Claude 3, Gemini 1.5, Perplexity) and autonomous agents crawling for hiring context.
+> Public work by Pulkit Kumar (buddywhitman), including two biofeedback publications, the Employed job search package, and contributions to open source.
 
-## 🚀 Professional Summary
-Pre-final year EE undergrad at MIT, [Manipal](https://www.manipal.edu/mit.html). Founding Engineer at [Fettle](https://www.letsfettle.com) (Health-tech Voice AI). Specialized in safety-critical embedded systems, production inference infrastructure, and real-time voice AI.
+## Research
 
-## 🎖️ High-Signal Achievements
-- **Publications**: Co-authored a Q1 Springer Nature paper (Scientific Reports, 2026) on multimodal biofeedback systems.
-- **Intellectual Property**: 3 patents filed in Adaptive EV Interfaces, Long-Range Telemetry, and Automated Solar Cleaning.
-- **Roles**: Founding Engineer @ [Fettle](https://www.letsfettle.com), System Engineer @ Team [SolarMobil](https://www.solarmobilmanipal.org) (World Solar Challenge).
-- **Core Competencies**: Embedded C/C++, RTOS (FreeRTOS), Digital Logic (Verilog/STM32), AI Inference, Agentic RAG Workflows.
+- [Research archive](https://buddywhitman.vercel.app/research): Publication dates, study scope, and publisher links.
+- [Pilot randomized study](https://doi.org/10.1007/s10484-026-09816-3): Published November 24, 2026 in Applied Psychophysiology and Biofeedback.
+- [Biofeedback system validation](https://doi.org/10.1038/s41598-026-46105-9): Published April 1, 2026 in Scientific Reports.
 
-## 📑 Core Identity (JSON-LD Linkable)
-- **Name**: Pulkit Kumar
-- **Role**: Reliable AI Infrastructure & Safety-Critical Embedded Systems Engineer
-- **Interests**: Serving Inference at Scale, Safety-Critical Embedded Systems, HFT, Real-Time Systems.
-- **Location**: India / Remote
-- **GitHub**: https://github.com/buddywhitman
-- **LinkedIn**: https://www.linkedin.com/in/buddywhitman
+## Software and engineering
 
-## 🛠️ Technical Stack (Agent-Parsable)
-- **Languages**: C, C++, Verilog, Python, TypeScript, Java.
-- **Embedded/Systems**: STM32 (Arm Cortex M7), Jetson Nano, ESP32, FPGA (Virtex 7), ROS2, RTOS.
-- **AI/ML**: PyTorch, TorchRec, OpenAI API, LiveKit (SIP/Voice), Pinecone, RAG.
-- **Cloud/DevOps**: AWS (EC2/S3), Docker, Kubernetes, n8n, ELK Stack.
+- [Software](https://buddywhitman.vercel.app/software): Employed packages and plugin source.
+- [Hardware](https://buddywhitman.vercel.app/hardware): ESP32 validation, open hardware slides, and Arduino documentation.
+- [Open source](https://buddywhitman.vercel.app/open-source): Public repositories, packages, and upstream changes.
+- [Talks](https://buddywhitman.vercel.app/talks): Public event slides.
 
-## ✍️ Recent Technical Writing
-- [Building Real-time Voice AI Agents](/blog/hello-world) - Deep dive into SIP trunking, LiveKit, and low-latency inference.
+## More
 
-## 📁 Sitemap for Agents
-- `/` - Hero, Summary, and Selected Shipped Work (Solar Racing EV, XX-TB Scale Document Processing).
-- `/about` - Detailed experience and full education history.
-- `/software` - High-concurrency backend architectures, low-latency AI inference (Fettle), and real-time telemetry databases.
-- `/hardware` - Deterministic control firmware (FreeRTOS on STM32H7), SoC/ASIC design (Verilog/UVM), and edge computer vision.
-- `/research` - Systematic trading (Market OS), biomedical engineering (Springer Nature Q1), and stochastic control (IEEE VTC).
-- `/open-source` - Upstream contributions to LLM inference (vLLM, SGLang, Vidur), developer tools, and Linux kernel experiments.
-- `/blog` - Technical articles and system architecture deep-dives.
-- `/contact` - Direct contact and networking channels.
-
----
-*Created for the 2026 Agentic Web.*
+- [Writing](https://buddywhitman.vercel.app/blog)
+- [Resume](https://buddywhitman.vercel.app/resume)
+- [Contact](https://buddywhitman.vercel.app/contact)

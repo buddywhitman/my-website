@@ -110,8 +110,7 @@ const Contact = () => {
             <Box as="span" color="var(--synced-text)">Let&apos;s </Box><Box as="span" className="tiedye-text">talk.</Box>
           </Text>
           <Text mt={{ base: 6, md: 8 }} maxW="600px" fontSize={{ base: "md", md: "lg" }} color="var(--synced-muted)" lineHeight="relaxed">
-            Hiring, collaborating, arguing about whether AI is going to be good for us — all welcome.
-            I read everything. The fastest way to me is the form, but pick whatever channel you like.
+            For a question about a paper or project, include its title or a link so I know which work you mean.
           </Text>
         </Box>
       </Box>
@@ -121,17 +120,16 @@ const Contact = () => {
         {/* Channels */}
         <MotionBox flex="1" w="full" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }}>
           <Text className="mono-label" color="var(--accent)" fontSize="10px" mb="6">DIRECT CHANNELS</Text>
-          <ChannelRow icon={MdEmail} label="EMAIL — FASTEST" handle="pulkit.talks@gmail.com" url="mailto:pulkit.talks@gmail.com" />
+          <ChannelRow icon={MdEmail} label="EMAIL" handle="pulkit.talks@gmail.com" url="mailto:pulkit.talks@gmail.com" />
           <ChannelRow icon={BsLinkedin} label="LINKEDIN" handle="in/buddywhitman" url="https://www.linkedin.com/in/buddywhitman" />
           <ChannelRow icon={BsGithub} label="GITHUB" handle="@buddywhitman" url="https://github.com/buddywhitman" />
           <ChannelRow icon={SiDiscord} label="DISCORD" handle="buddywhitman" url="https://discord.com/users/732152359882457138" />
-          <ChannelRow icon={FaKeybase} label="KEYBASE — PGP" handle="buddywhitman" url="https://keybase.io/buddywhitman" />
+          <ChannelRow icon={FaKeybase} label="KEYBASE" handle="buddywhitman" url="https://keybase.io/buddywhitman" />
         </MotionBox>
 
         {/* Form */}
         <MotionBox flex="1" w="full" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}>
-          <Box position="relative" p={{ base: 7, md: 10 }} borderRadius="3xl" border="1px solid" borderColor="var(--synced-border)" bg="var(--synced-surface)" overflow="hidden" style={{ backdropFilter: "blur(10px)" }}>
-            <Box position="absolute" bottom="-40%" right="-20%" w="280px" h="280px" bg="radial-gradient(circle, var(--c-violet) 0%, transparent 70%)" opacity="0.1" filter="blur(45px)" pointerEvents="none" />
+          <Box position="relative" pt="5" borderTop="1px solid" borderColor="var(--synced-border)">
             {submitStatus === "success" ? (
               <VStack gap="6" py={8} textAlign="center" position="relative" zIndex="1" align="center">
                 <Icon as={BiCheckCircle} h={16} w={16} color="var(--accent)" />

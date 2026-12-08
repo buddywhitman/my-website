@@ -1,0 +1,20 @@
+---
+title: "What a sensor validation can tell you"
+date: "2026-12-08"
+description: "Why checking an ESP32 measurement against a reference does not tell us whether guided breathing changes stress."
+tags: ["Biofeedback", "Embedded systems", "Measurement"]
+---
+
+We asked an ESP32-based system to measure ECG, skin conductance, and breathing while someone followed a breathing prompt. That was the demonstration. To understand whether the system measured what we said it did, we also needed reference measurements. The two parts belong in the same [Scientific Reports paper](https://doi.org/10.1038/s41598-026-46105-9), but they answer different questions.
+
+## Pick a reference for each channel
+
+A heart rate estimate reduces a stretch of ECG to one number. It can look right even if the detector misses a beat and then counts a spurious beat. A beat detector has to answer a separate question: did each detected event correspond to a beat in the reference? This is why the paper reports heart rate error and QRS detection separately.
+
+The same distinction matters for breathing. Two devices can agree on average breaths per minute and still disagree on when a breath begins. If a program adjusts a prompt based on the last few breaths, timing can matter more than the average. A reference value is useful only if it tests the quantity the program uses to make its decision.
+
+## Keep the demonstration separate
+
+We ran one guided-breathing session to see whether the parts could work together. One session can expose a synchronization or acquisition problem. It cannot separate the effect of a prompt from what the person might have done without it, and it cannot tell us how the system behaves across participants.
+
+That is the boundary I would keep when reading the result: the validation shows how the system performed under the checks we ran. The session shows that we could run the feedback loop. A claim about outcomes needs its own comparison and its own data.

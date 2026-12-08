@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 
 import type { PostFrontmatter } from "../types/blog";
+import { newestFirst } from "../data/public-work";
 
 const BLOG_PATH = path.join(process.cwd(), "content/blog");
 
@@ -10,7 +11,7 @@ export const getSlugs = (): string[] => {
   if (!fs.existsSync(BLOG_PATH)) {
     return [];
   }
-  return fs.readdirSync(BLOG_PATH).filter((file) => /\.mdx?$/.test(file));
+  return fs.readdirSync(BLOG_PATH).filter((file) => file.endsWith(".mdx"));
 };
 
 export const getPostBySlug = (slug: string) => {
@@ -35,5 +36,5 @@ export const getAllPosts = () => {
     };
   });
 
-  return posts.sort((a, b) => (new Date(a.date) < new Date(b.date) ? 1 : -1));
+  return newestFirst(posts);
 };
