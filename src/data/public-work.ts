@@ -10,7 +10,7 @@ export const archives = {
   software: { title: "Software", description: "Tools for finding jobs from employer listings and using those results from an MCP client." },
   hardware: { title: "Hardware", description: "Sensor validation on ESP32, open hardware, and embedded documentation." },
   research: { title: "Research", description: "Two peer-reviewed studies on multimodal biofeedback: first the measurement system, then a pilot intervention." },
-  "open-source": { title: "Open Source", description: "Published packages, plugin code, and merged upstream changes." },
+  "open-source": { title: "Open Source", description: "Published packages, plugin code, and upstream pull requests with their status." },
   talks: { title: "Talks", description: "Slides and talks from public events." },
 } as const;
 
@@ -67,6 +67,27 @@ export const publicWork = newestFirst<Work>([
       { label: "npm package", url: "https://www.npmjs.com/package/employed-mcp" },
       { label: "Employed documentation", url: "https://jobs.guaqai.me/docs" },
     ],
+  },
+  {
+    id: "vidur-pd", date: "2026-06-11",
+    title: "Disaggregated prefill and decoding in Vidur", context: "Open pull request",
+    summary: "Proposed a scheduler that separates prefill from decoding and accounts for KV cache transfer.",
+    areas: ["software", "open-source"],
+    sources: [{ label: "Pull request", url: "https://github.com/microsoft/vidur/pull/80" }],
+  },
+  {
+    id: "vllm-flowprefill", date: "2026-06-07",
+    title: "FlowPrefill for the vLLM scheduler", context: "Open pull request",
+    summary: "Proposed preempting prefill within chunks rather than waiting for a chunk to finish.",
+    areas: ["software", "open-source"],
+    sources: [{ label: "Pull request", url: "https://github.com/vllm-project/vllm/pull/44794" }],
+  },
+  {
+    id: "sglang-peagle", date: "2026-06-07",
+    title: "Parallel speculative drafting in SGLang", context: "Closed pull request, not merged",
+    summary: "Prototyped parallel drafting for SGLang with a Triton kernel that prepares the draft inputs together.",
+    areas: ["software", "open-source"],
+    sources: [{ label: "Pull request", url: "https://github.com/sgl-project/sglang/pull/27498" }],
   },
   {
     id: "biofeedback-validation",

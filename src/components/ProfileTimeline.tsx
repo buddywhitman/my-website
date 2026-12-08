@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { education, experience } from "data/profile";
+import { education, experience, roleSources } from "data/profile";
 import type { Area } from "data/public-work";
 
 const month = new Intl.DateTimeFormat("en-GB", { year: "numeric", month: "short", timeZone: "UTC" });
@@ -23,7 +23,9 @@ export function Experience({ area }: { area?: Area }) {
           <p className="evidence-kicker">{role.title}</p>
           <h3>{role.org}</h3>
           <ul className="evidence-details">{role.notes.map((note) => <li key={note}>{note}</li>)}</ul>
-          {role.url && <div className="evidence-links"><Link href={role.url}>Employed</Link></div>}
+          {roleSources[role.org] && <ul className="evidence-links">
+            {roleSources[role.org]?.map(({ label, url }) => <li key={url}><Link href={url}>{label}</Link></li>)}
+          </ul>}
         </div>
       </li>)}
     </ol>

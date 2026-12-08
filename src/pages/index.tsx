@@ -17,6 +17,8 @@ export default function Home() {
             <Link href="/software">See the software</Link>
             <Link href="/contact">Contact me</Link>
             <Link href="/about">Experience</Link>
+            <Link href="https://2wenzy.vercel.app">Music (2wenzy)</Link>
+            <Link href="https://desihippe.vercel.app">desihippe</Link>
           </nav>
         </div>
       </header>

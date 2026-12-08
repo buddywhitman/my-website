@@ -7,14 +7,53 @@ type Role = {
   end?: string;
   areas: Area[];
   notes: string[];
-  url?: string;
 };
 
 export const email = "pulkitindia5@gmail.com";
 
+export const roleSources: Record<string, { label: string; url: string }[] | undefined> = {
+  "The Linux Foundation": [
+    { label: "PyTorch Foundation", url: "https://pytorch.org/foundation/" },
+    { label: "RISC-V International", url: "https://riscv.org/" },
+  ],
+  "Guaq AI": [
+    { label: "Employed", url: "https://jobs.guaqai.me" },
+  ],
+  "Fettle": [
+    { label: "Fettle website", url: "https://www.letsfettle.com" },
+  ],
+  "Teachafy Labs": [
+    { label: "OCR package on PyPI", url: "https://pypi.org/project/dist-gcs-pdf-processing/" },
+    { label: "OCR source code", url: "https://github.com/buddywhitman/dist-gcs-pdf-processing" },
+  ],
+  "Manipal Institute of Technology": [
+    { label: "Publications", url: "/research#archive-title" },
+    { label: "Air-quality code", url: "https://github.com/buddywhitman/aqi-informatics-india" },
+  ],
+  "Symbionic": [
+    { label: "Symbionic website", url: "https://www.symbionic.co" },
+  ],
+  "Foodswipe": [
+    { label: "GitHub repository", url: "https://github.com/buddywhitman/foodswipe" },
+  ],
+  "Krop AI": [
+    { label: "Krop AI website", url: "https://kropai.com" },
+  ],
+  "CoreEL Technologies": [
+    { label: "CoreEL website", url: "https://coreel.com" },
+  ],
+  "SolarMobil Manipal": [
+    { label: "Team website", url: "https://www.solarmobilmanipal.org" },
+    { label: "STM32 display firmware", url: "https://github.com/solarmobil/stm32h750b-dk" },
+  ],
+  "SP Robotic Works": [
+    { label: "SP Robotic Works website", url: "https://sprw.in" },
+  ],
+};
+
 export const experience = newestFirst<Role>([
   { org: "The Linux Foundation", title: "Working Group Member", date: "2026-09", areas: ["open-source"], notes: ["Participate in the PyTorch Foundation Accelerator Integration and Ecosystem Tools groups and RISC-V International working groups."] },
-  { org: "Guaq AI", title: "Co-Founder", date: "2026-07", areas: ["software", "open-source"], url: "https://jobs.guaqai.me", notes: [
+  { org: "Guaq AI", title: "Co-Founder", date: "2026-07", areas: ["software", "open-source"], notes: [
     "Built Employed, which indexes job postings from employer applicant tracking systems. Published an MCP server with OAuth and a command-line client.",
     "Built a test and deployment pipeline with a manifest derived from the code to catch stale files in production.",
     "Built a feed that reads US regulatory sources, classifies notices, and sends rule changes to reviewers.",
