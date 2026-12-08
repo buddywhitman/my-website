@@ -29,7 +29,7 @@ const Footer = () => {
           </Text>
         </Flex>
 
-        <HStack gap="5" flexWrap="wrap">
+        <HStack gap="5">
           {[
             { label: "software", href: "/software", external: false },
             { label: "hardware", href: "/hardware", external: false },

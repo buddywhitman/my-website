@@ -1,23 +1,33 @@
 ---
-title: "What happens between a caller’s last word and the reply?"
+title: "Building Real-time Voice AI Agents"
 date: "2026-05-01"
-updated: "2026-12-08"
-description: "A voice interface has to decide when to listen, when to speak, and what to discard when someone interrupts."
-tags: ["Voice interfaces", "Interaction design"]
+description: "Exploring the architecture and challenges of building low-latency voice-to-voice AI agents using WebSockets and the latest LLMs."
+tags: ["AI", "WebSockets", "Voice", "Next.js"]
 ---
 
-A caller says, “I want to book for Friday,” takes a breath, then adds, “no, Saturday.” A system that starts speaking at the first silence feels fast on paper and rude on the phone. A system that waits after every sentence feels slow even when its model is quick. Both are answering the wrong question: how soon can we get a response out? The question is when the caller has actually given up the turn.
+# Building Real-time Voice AI Agents
 
-## Listen for an ending, not just a gap
+The landscape of human-computer interaction is shifting rapidly. With the advent of ultra-low latency models, we can now build voice agents that feel truly conversational.
 
-Audio arrives in chunks. A speech recognizer can produce a partial transcript before the person has stopped. That helps if you want a head start, but it is a bad place to commit to a booking. A pause after “Friday” and a pause after “I'd like to” are not equivalent. Silence is one signal, and the words that came before it are another. I would treat partial text as a draft and keep anything that changes the outside world behind explicit confirmation.
+## The Architecture
 
-## Make interruption cancel more than audio
+A typical real-time voice agent involves several components working in harmony:
 
-Stopping the speaker does not necessarily stop generation, a pending lookup, or an action already sent to another service. Give each turn an identifier. When the caller speaks over a reply, invalidate that turn and clear any audio queued for it. When a lookup returns, check the identifier again before using the result. A reservation that has already gone through is different: report what happened and provide a way to change it. Cancellation is not a promise to undo an external action.
+1.  **Voice Activity Detection (VAD)**: Detecting when the user starts and stops speaking.
+2.  **Speech-to-Text (STT)**: Converting audio streams into text.
+3.  **Large Language Model (LLM)**: Processing the text and generating a response.
+4.  **Text-to-Speech (TTS)**: Converting the response back into audio.
 
-## Measure at the edge of the conversation
+```typescript
+const socket = new WebSocket("wss://api.voice-agent.ai/v1/stream");
 
-A model can report time to first token without telling you when the caller heard a word. On a phone call, capture timestamps for the last speech frame, the decision to end the turn, the first response text, and the first audio played. To study interruptions, measure from the first new speech frame until playback stops. Keeping these clocks separate tells you whether to investigate the network, turn detection, the model, or the audio buffer.
+socket.onopen = () => {
+  console.log("Connected to Voice AI Agent");
+};
+```
 
-I would keep the Friday-to-Saturday recording in a test set with ordinary pauses and background noise. The pass condition is not “the assistant replied.” It is that the assistant leaves enough room for the correction and does not book Friday.
+## Challenges
+
+Latency is the biggest hurdle. To achieve a "natural" feel, the round-trip time needs to be under 500ms. This requires optimized streaming protocols and edge computing.
+
+Stay tuned for more deep dives into the world of AI!

@@ -14,7 +14,7 @@ function Period({ start, end, ongoing }: { start: string; end?: string; ongoing?
 export function Experience({ area }: { area?: Area }) {
   const roles = area ? experience.filter((role) => role.areas.includes(area)) : experience;
   if (!roles.length) return null;
-  return <section className="evidence-section">
+  return <section id="experience" className="evidence-section">
     <h2>Experience</h2>
     <ol className="evidence-list">
       {roles.map((role) => <li key={role.org} className="evidence-row">
@@ -33,7 +33,7 @@ export function Experience({ area }: { area?: Area }) {
 }
 
 export function Education() {
-  return <section className="evidence-section">
+  return <section id="education" className="evidence-section">
     <h2>Education</h2>
     <ol className="evidence-list">
       {education.map(({ school, course, date, end }) => <li key={school} className="evidence-row">

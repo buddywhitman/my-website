@@ -11,8 +11,7 @@ import { BsLinkedin, BsGithub, BsArrowUpRight } from "react-icons/bs";
 import { BiCheckCircle } from "react-icons/bi";
 import { FiAlertCircle } from "react-icons/fi";
 import { useForm } from "react-hook-form";
-import { email } from "data/profile";
-import { profiles } from "data/public-work";
+import SchemaMarkup from "components/SchemaMarkup";
 
 const MotionBox = motion(Box) as any;
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -47,6 +46,7 @@ interface FormValues {
 }
 
 const Contact = () => {
+  const schema = { "@context": "https://schema.org", "@type": "Person", name: "Pulkit Kumar", email: "pulkit.talks@gmail.com" };
   const fieldStyle = {
     background: "var(--synced-surface)",
     border: "1px solid var(--synced-border)",
@@ -74,7 +74,7 @@ const Contact = () => {
       formData.append("_template", "table");
       formData.append("_subject", `New Contact Request: ${data.name}`);
 
-      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+      const response = await fetch("https://formsubmit.co/ajax/pulkit.talks@gmail.com", {
         method: "POST",
         body: formData,
         headers: {
@@ -87,7 +87,7 @@ const Contact = () => {
         reset();
       } else {
         setSubmitStatus("error");
-        setErrorMessage("The form could not send your message. You can email me directly.");
+        setErrorMessage("Failed to send request. Please try again or contact us directly.");
       }
     } catch {
       setSubmitStatus("error");
@@ -99,6 +99,7 @@ const Contact = () => {
 
   return (
     <Box pb={20}>
+      <SchemaMarkup data={schema} />
 
       {/* HERO */}
       <Box position="relative" pt={{ base: 8, md: 14 }} pb={{ base: 10, md: 16 }} overflow="hidden">
@@ -109,7 +110,8 @@ const Contact = () => {
             <Box as="span" color="var(--synced-text)">Let&apos;s </Box><Box as="span" className="tiedye-text">talk.</Box>
           </Text>
           <Text mt={{ base: 6, md: 8 }} maxW="600px" fontSize={{ base: "md", md: "lg" }} color="var(--synced-muted)" lineHeight="relaxed">
-            For a question about a paper or project, include its title or a link so I know which work you mean.
+            Hiring, collaborating, arguing about whether AI is going to be good for us — all welcome.
+            I read everything. The fastest way to me is the form, but pick whatever channel you like.
           </Text>
         </Box>
       </Box>
@@ -119,17 +121,17 @@ const Contact = () => {
         {/* Channels */}
         <MotionBox flex="1" w="full" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }}>
           <Text className="mono-label" color="var(--accent)" fontSize="10px" mb="6">DIRECT CHANNELS</Text>
-          <ChannelRow icon={MdEmail} label="EMAIL" handle={email} url={"mailto:" + email} />
-          <ChannelRow icon={BsLinkedin} label="LINKEDIN" handle="in/buddywhitman" url={profiles.linkedin} />
-          <ChannelRow icon={BsGithub} label="GITHUB" handle="@buddywhitman" url={profiles.github} />
-          <ChannelRow icon={BsArrowUpRight} label="ORCID" handle="0000-0003-4078-1780" url={profiles.orcid} />
+          <ChannelRow icon={MdEmail} label="EMAIL — FASTEST" handle="pulkit.talks@gmail.com" url="mailto:pulkit.talks@gmail.com" />
+          <ChannelRow icon={BsLinkedin} label="LINKEDIN" handle="in/buddywhitman" url="https://www.linkedin.com/in/buddywhitman" />
+          <ChannelRow icon={BsGithub} label="GITHUB" handle="@buddywhitman" url="https://github.com/buddywhitman" />
           <ChannelRow icon={SiDiscord} label="DISCORD" handle="buddywhitman" url="https://discord.com/users/732152359882457138" />
-          <ChannelRow icon={FaKeybase} label="KEYBASE" handle="buddywhitman" url="https://keybase.io/buddywhitman" />
+          <ChannelRow icon={FaKeybase} label="KEYBASE — PGP" handle="buddywhitman" url="https://keybase.io/buddywhitman" />
         </MotionBox>
 
         {/* Form */}
         <MotionBox flex="1" w="full" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}>
-          <Box position="relative" pt="5" borderTop="1px solid" borderColor="var(--synced-border)">
+          <Box position="relative" p={{ base: 7, md: 10 }} borderRadius="3xl" border="1px solid" borderColor="var(--synced-border)" bg="var(--synced-surface)" overflow="hidden" style={{ backdropFilter: "blur(10px)" }}>
+            <Box position="absolute" bottom="-40%" right="-20%" w="280px" h="280px" bg="radial-gradient(circle, var(--c-violet) 0%, transparent 70%)" opacity="0.1" filter="blur(45px)" pointerEvents="none" />
             {submitStatus === "success" ? (
               <VStack gap="6" py={8} textAlign="center" position="relative" zIndex="1" align="center">
                 <Icon as={BiCheckCircle} h={16} w={16} color="var(--accent)" />

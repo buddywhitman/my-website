@@ -1,36 +1,145 @@
-import type { GetStaticPaths, GetStaticProps } from "next";
-import Link from "next/link";
-import { MDXRemote, type MDXRemoteSerializeResult } from "next-mdx-remote";
+import {
+  Box,
+  Heading,
+  Text,
+  VStack,
+  HStack,
+  Badge,
+  Code,
+  Separator,
+  Link as ChakraLink,
+} from "@chakra-ui/react";
+import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
 import { serialize } from "next-mdx-remote/serialize";
-import { displayDate } from "data/public-work";
+import { MDXRemote } from "next-mdx-remote";
+import type { MDXRemoteSerializeResult } from "next-mdx-remote";
+import { NextSeo } from "next-seo";
+
 import { getPostBySlug, getSlugs } from "lib/mdx";
 import type { PostFrontmatter } from "types/blog";
+import SchemaMarkup from "components/SchemaMarkup";
+import Layout from "components/layout";
 
-type Props = { source: MDXRemoteSerializeResult; frontmatter: PostFrontmatter; slug: string };
+const components = {
+  h1: (props: any) => <Heading as="h1" size="3xl" my={8} {...props} />,
+  h2: (props: any) => <Heading as="h2" size="2xl" my={6} {...props} />,
+  h3: (props: any) => <Heading as="h3" size="xl" my={4} {...props} />,
+  p: (props: any) => <Text fontSize="lg" lineHeight="tall" my={4} {...props} />,
+  ul: (props: any) => <Box as="ul" ml={8} my={4} {...props} />,
+  ol: (props: any) => <Box as="ol" ml={8} my={4} {...props} />,
+  li: (props: any) => <Box as="li" mb={2} {...props} />,
+  a: (props: any) => <ChakraLink color="brand.500" {...props} />,
+  code: (props: any) => (
+    <Code colorPalette="brand" p={1} borderRadius="md" {...props} />
+  ),
+  pre: (props: any) => (
+    <Box
+      as="pre"
+      p={6}
+      bg="bg.subtle"
+      borderRadius="xl"
+      borderWidth="1px"
+      borderColor="border.subtle"
+      overflowX="auto"
+      my={8}
+      {...props}
+    />
+  ),
+  hr: () => <Separator my={12} />,
+};
 
-export default function PostPage({ source, frontmatter }: Props) {
-  return (
-    <article className="evidence-page evidence-article">
-      <Link className="evidence-back" href="/blog">All writing</Link>
-      <header className="evidence-header">
-        <p className="evidence-kicker">Pulkit Kumar · <time dateTime={frontmatter.date}>{displayDate(frontmatter.date)}</time></p>
-        <h1>{frontmatter.title}</h1>
-        <p>{frontmatter.description}</p>
-        {frontmatter.updated && <p>Updated <time dateTime={frontmatter.updated}>{displayDate(frontmatter.updated)}</time></p>}
-      </header>
-      <div className="evidence-prose"><MDXRemote {...source} /></div>
-    </article>
-  );
+interface PostPageProps {
+  source: MDXRemoteSerializeResult;
+  frontmatter: PostFrontmatter;
 }
 
-export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: getSlugs().map((file) => ({ params: { slug: file.replace(/\.mdx$/, "") } })),
-  fallback: false,
-});
+const PostPage: NextPage<PostPageProps> = ({ source, frontmatter }) => {
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: frontmatter.title,
+    description: frontmatter.description,
+    datePublished: frontmatter.date,
+    author: {
+      "@type": "Person",
+      name: "Pulkit Kumar",
+    },
+    keywords: frontmatter.tags.join(", "),
+  };
 
-export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
-  const slug = params?.slug;
-  if (typeof slug !== "string") return { notFound: true };
-  const { content, frontmatter } = getPostBySlug(slug);
-  return { props: { slug, frontmatter, source: await serialize(content) } };
+  return (
+    <>
+      <NextSeo
+        title={frontmatter.title}
+        description={frontmatter.description}
+        openGraph={{
+          title: frontmatter.title,
+          description: frontmatter.description,
+          type: "article",
+          article: {
+            publishedTime: frontmatter.date,
+            authors: ["Pulkit Kumar"],
+            tags: frontmatter.tags,
+          },
+        }}
+      />
+      <SchemaMarkup data={blogSchema} />
+      <Box maxW="container.md" mx="auto" py={12} px={4}>
+        <VStack align="start" gap={6} mb={12}>
+          <HStack gap={2}>
+            {frontmatter.tags.map((tag) => (
+              <Badge
+                key={tag}
+                variant="surface"
+                colorPalette="brand"
+                borderRadius="full"
+              >
+                {tag}
+              </Badge>
+            ))}
+          </HStack>
+          <Heading as="h1" size="4xl" fontWeight="800" letterSpacing="tight">
+            {frontmatter.title}
+          </Heading>
+          <Text color="fg.muted" fontSize="lg">
+            {new Date(frontmatter.date).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </Text>
+        </VStack>
+
+        <Box className="mdx-content">
+          <MDXRemote {...source} components={components} />
+        </Box>
+      </Box>
+    </>
+  );
 };
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const slugs = getSlugs();
+  const paths = slugs.map((slug) => ({
+    params: { slug: slug.replace(/\.mdx?$/, "") },
+  }));
+
+  return {
+    paths,
+    fallback: false,
+  };
+};
+
+export const getStaticProps: GetStaticProps = async ({ params }) => {
+  const { content, frontmatter } = getPostBySlug(params?.slug as string);
+  const mdxSource = await serialize(content);
+
+  return {
+    props: {
+      source: mdxSource,
+      frontmatter,
+    },
+  };
+};
+
+export default PostPage;

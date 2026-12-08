@@ -17,6 +17,7 @@
 
 ## More
 
+- [Work record](https://buddywhitman.vercel.app/work-record): Dated roles, projects, research, code, and education.
 - [Writing](https://buddywhitman.vercel.app/blog)
 - [Resume](https://buddywhitman.vercel.app/resume)
 - [Contact](https://buddywhitman.vercel.app/contact)

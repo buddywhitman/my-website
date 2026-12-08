@@ -4,11 +4,12 @@ import { EmotionCache } from "@emotion/cache";
 import { CacheProvider } from "@emotion/react";
 import { AppProps } from "next/app";
 import Head from "next/head";
+import { DefaultSeo } from "next-seo";
 import "@fontsource/raleway/latin.css";
 import "@fontsource/montserrat/latin.css";
 import "@fontsource/playfair-display/latin.css";
 
-import { SiteMetadata } from "components/SiteMetadata";
+import defaultSEOConfig from "../../next-seo.config";
 import Layout from "components/layout";
 import createEmotionCache from "styles/createEmotionCache";
 import customTheme from "styles/customTheme";
@@ -37,9 +38,13 @@ const MyApp = ({
       <ChakraProvider value={customTheme}>
         <ColorModeProvider>
           <Head>
-            <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+            <meta
+              name="viewport"
+              content="minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no, viewport-fit=cover"
+            />
           </Head>
-          <SiteMetadata pathname={router.pathname} slug={pageProps.slug} post={pageProps.frontmatter} />
+          <DefaultSeo {...defaultSEOConfig} />
+          {!isResume && <Box className="aurora-bg" aria-hidden />}
           <Box className={!isResume ? "dynamic-theme-wrapper" : ""} position="relative" zIndex="1">
             <Layout>
               <Component {...pageProps} />
