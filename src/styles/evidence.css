@@ -1,8 +1,3 @@
-.home-stat-print {
-  background: var(--synced-surface-solid);
-  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--c-coral) 55%, var(--c-teal));
-}
-
 .evidence-page {
   --archive-rule: #a39b9f;
   --archive-ink: #623554;
@@ -110,4 +105,118 @@
   .evidence-resume .evidence-header h1 { font-size: 2.5rem; }
   .evidence-resume .evidence-row { break-inside: avoid; padding-block: .5rem; }
   .evidence-resume .evidence-row h3 { font-size: 1.15rem; }
+}
+
+.portrait-end a:hover { text-decoration: underline; }
+.focus-note, .skill-line { display: grid; align-items: baseline; border-block-start: 1px solid var(--synced-border); padding-block: clamp(1.2rem,3vw,2.3rem); gap: 1rem 2rem; }
+.focus-note { grid-template-columns: minmax(0,2fr) minmax(0,3fr); }
+.focus-note svg, .skill-line svg { color: var(--accent); align-self: center; }
+.focus-note h3, .skill-line h3 { font: italic 500 clamp(1.5rem,3.4vw,3.25rem)/1.06 "EB Garamond",Georgia,serif; }
+.focus-note p { color: var(--synced-muted); max-width: 55ch; line-height: 1.65; }
+.skill-line { grid-template-columns: minmax(0,1fr) minmax(0,2fr); }
+.skill-line ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.7rem; list-style: none; padding: 0; }
+.skill-line li { display: inline-flex; gap: .55rem; align-items: center; font-weight: 600; }
+.skill-line svg { width: 1.5rem; height: 1.5rem; }
+.portrait-spread { margin-block: clamp(3rem,8vw,8rem); display: grid; grid-template-columns: minmax(0,6fr) minmax(0,5fr); gap: clamp(2rem,6vw,7rem); align-items: center; }
+.portrait-spread img { width: 100%; height: auto; }
+.portrait-spread h1 { font: 500 clamp(3.5rem,9vw,9rem)/.95 "EB Garamond",Georgia,serif; margin-bottom: 2rem; }
+.portrait-spread h1 i { color: var(--accent); }
+.portrait-spread p { font: 400 clamp(1.25rem,2vw,1.85rem)/1.5 "EB Garamond",Georgia,serif; }
+.portrait-lab { grid-template-columns: minmax(0,4fr) minmax(0,6fr); }
+.portrait-end { margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--synced-border); font: italic 500 clamp(2rem,6vw,5rem)/1.1 "EB Garamond",Georgia,serif; }
+.evidence-page { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 42rem) {
+  .portrait-spread, .skill-line { grid-template-columns: minmax(0,1fr); }
+  .focus-note { grid-template-columns: minmax(0,1fr); gap: .75rem; }
+  .focus-note p { margin-inline-start: 2.2rem; }
+  main { min-width: 0; max-width: 100%; overflow-x: clip; }
+  main :is(h1,h2,h3) { overflow-wrap: anywhere; }
+}
+
+.focus-note h3 { display:grid; grid-template-columns:1.2rem 1fr; gap:1rem; align-items:start; }
+.focus-note h3 svg { align-self:start; width:1.1rem; height:1.1rem; margin-top:calc(.53em - .55rem); }
+
+.repo-glass { display:flex; flex-direction:column; gap:1rem; padding:clamp(1.25rem,3vw,2rem); min-width:0; border:1px solid var(--synced-border); border-radius:1.4rem; background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 72%),color-mix(in srgb,var(--synced-surface) 75%,transparent); backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 #ffffff20; }
+.repo-glass:is(:hover,:focus-visible) { border-color:var(--accent); }
+.repo-title,.repo-meta,.repo-meta span { display:flex; align-items:center; gap:.65rem; }
+.repo-title svg { flex-shrink:0; color:var(--accent); }
+.repo-title svg:last-child { margin-left:auto; }
+.repo-title h3 { font:600 1.3rem/1.18 "EB Garamond",Georgia,serif; overflow-wrap:anywhere; }
+.repo-meta { flex-wrap:wrap; margin-top:auto; font-size:.8rem; }
+.repo-meta i { width:.65rem; height:.65rem; border-radius:50%; }
+.repo-glass p,.talk-spread figcaption { color:var(--synced-muted); }
+.resume-skills div { display:grid; grid-template-columns:minmax(10rem,1fr) 3fr; gap:1rem; padding:1rem 0; border-top:1px solid var(--synced-border); }
+.resume-skills dt { font-weight:650; }
+.talk-spread { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,5fr); align-items:center; gap:clamp(2rem,6vw,6rem); }
+.talk-spread figure { margin:0; }
+.talk-spread img { width:100%; height:auto; border-radius:48% 48% .25rem .25rem / 6% 6% .25rem .25rem; }
+.talk-spread figcaption { margin-top:.75rem; font-size:.82rem; }
+.talk-spread h2 { font:italic 550 clamp(2.75rem,5.5vw,5.6rem)/.98 "EB Garamond",Georgia,serif; margin:1rem 0 1.6rem; }
+.talk-spread p { line-height:1.65; }
+.talk-spread ul { display:flex; flex-wrap:wrap; list-style:none; padding:1.3rem 0; gap:.3rem 1rem; color:var(--synced-muted); font-size:.83rem; }
+.talk-spread a { color:var(--accent); text-decoration:underline; }
+@media(max-width:700px) { .talk-spread,.resume-skills div { grid-template-columns:minmax(0,1fr); } }
+.ambient-print { position:relative; width:min(100%,46rem); margin:clamp(1rem,4vw,3rem) auto; }
+.ambient-print canvas { display:block; width:100%; height:clamp(6.2rem,13vw,10rem); }
+.ambient-print button:focus-visible { outline:2px solid var(--accent); }
+html.light canvas[class*="_print"] { filter:saturate(1.22) contrast(1.12); }
+@media print { .ambient-print { display:none; } }
+.about-orbit { grid-template-columns: minmax(0,4fr) minmax(0,7fr); gap: 1rem; }
+.galaxy-field { position: relative; isolation: isolate; display: grid; place-items: center; aspect-ratio: 1.35; }
+.galaxy-disk { width: 100%; aspect-ratio: 1; transform: rotate(-23deg) scaleY(.55); grid-area: 1/1; }
+.galaxy-disk canvas { display: block; width: 100%; border-radius: 50%; clip-path: circle(47.4%); animation: galactic-orbit 110s linear infinite; }
+@keyframes galactic-orbit { to { transform: rotate(1turn); } }
+@media(max-width: 700px) {
+  .about-orbit { grid-template-columns: 1fr; }
+  .about-orbit h1 { margin-bottom: 0; }
+}
+@media(prefers-reduced-motion: reduce) { .galaxy-disk canvas { animation: none; } }
+
+.portrait-spread figure { margin:0; min-width:0; }
+.portrait-spread figcaption { margin-top:.8rem; color:var(--synced-muted); font-size:.85rem; }
+.about-photo { max-width:25rem; justify-self:center; }
+.about-photo img { aspect-ratio:4/5; object-fit:cover; border-radius:48% 48% 2px 2px; }
+.about-slide img { border:1px solid var(--synced-border); }
+
+/* Set the caption against the print's ink edge across different plate shapes. */
+.print-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-height: 94svh;
+  padding-block: clamp(15rem, 39svh, 30rem) 4rem;
+}
+.print-hero > :last-child { min-width: 0; }
+.about-intro { position: relative; z-index: 1; pointer-events: none; }
+.about-intro a { pointer-events: auto; }
+.about-intro h1 {
+  font-size: clamp(3.6rem, 10vw, 9rem);
+  line-height: .94;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.about-intro p { max-width: 39rem; margin-top: 2rem; color: var(--synced-muted); line-height: 1.65; }
+.about-print .galaxy-field { position: absolute; top: 0; right: 0; width: min(73%, 850px); height: 87%; aspect-ratio: auto; }
+.about-print .galaxy-disk { width: min(100%, 42rem); }
+@media (max-width: 700px) {
+  .print-hero {
+    --caption-offset: clamp(13rem, 80vw, 25rem);
+    min-height: 0;
+    padding-block: calc(var(--caption-offset) + .55rem) 3rem;
+  }
+  .print-hero > canvas {
+    width: 100%;
+    height: clamp(15rem, 106vw, 30rem);
+    top: calc(var(--caption-offset) - var(--ink-bottom, var(--caption-offset)));
+  }
+  .about-print .galaxy-field { width: 100%; height: var(--caption-offset); }
+  .about-print .galaxy-disk {
+    position: absolute;
+    bottom: 0;
+    width: min(100%, 25rem);
+    transform: translateY(16%) rotate(-23deg) scaleY(.55);
+  }
+  .about-intro p { margin-top: 1.5rem; }
 }

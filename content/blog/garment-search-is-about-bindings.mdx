@@ -1,0 +1,30 @@
+---
+title: "Why a white shirt and a red tie break image search"
+date: "2026-12-10"
+description: "What a multiword color regression on glance revealed about garment retrieval, query parsing and benchmark labels."
+tags: ["Information retrieval", "Multimodal AI", "Evaluation"]
+---
+
+Put two photos side by side. Both contain a shirt, a tie, something red and something white. In the first, the tie is red. In the second, the shirt is red. Ask for a red tie and a white shirt, then swap the colors in the query. If the pictures stay in the same order, you've learned something about the search engine that a wall of attractive results could easily conceal.
+
+That was the test I wanted for Glance. A whole-image FashionCLIP embedding was useful for retrieving a rainy street or a formal outfit. It had much less reason to care which piece of fabric was white. On our color-swap test the baseline discriminated the compositions with a score of 0.60. Combining the image signal with garment attributes brought that test to 1.00. The word *that* carries a fair bit of weight here.
+
+## Make a candidate survive for the right reason
+
+I built two indexes from Fashionpedia, one for images and one for garment crops. The sample contained 15,189 images and 110,907 annotated garment instances. Filtering out narrow slivers left about 99,300 crops. The segmentation mask matters. A rectangular crop around a tie can contain substantially more shirt than tie. A dominant color measured on that rectangle can be quite accurate about the wrong garment.
+
+At query time an image search contributed 60 candidates, crop search contributed 40 per subquery, and an attribute index could bring in an exact match directly. Think about an unremarkable product photo with exactly the requested clothes. If its background makes it a poor whole-image match, a better reranker can't rescue it once it's fallen out of the candidate set. Logging which route admitted each result distinguishes a recall problem from an ordering problem.
+
+I gave an exact color match more credit than a match within a color family, and the family more than the garment category alone. In the weight sweep, leaning heavily on image similarity gave precision at five of 0.433. Giving attribute overlap most of the weight brought it to about 0.805 on that sweep. For a query describing only a setting, those garment weights have nothing to act on. The implementation renormalizes over the signals present.
+
+## Inspect the parser before buying another encoder
+
+Try “marine blue jacket over white shirt.” Write down the two garment and color pairs, then the direction of the layering relation. Now try the same sentence with the garment order reversed. I would save that intermediate representation beside the top five images. A multiword-color regression showed me how a small parser edit could spoil a whole family of searches while leaving common single-color examples looking fine.
+
+If the parser produced the right pairs but neither candidate pool contains the jacket, inspect the mask and index. If both jackets are present with the right attributes and the wrong one wins, inspect scores and tie breaking. These checks take a few queries. Swapping encoders first makes it harder to know which mistake you're fixing. In our backbone comparison even the larger alternative scored slightly lower on the tested slice.
+
+## How many relevant pictures exist?
+
+The garment benchmark generated 2,010 queries from the corpus. Precision at five was 0.817. For 34 percent of the combinations there were fewer than five labeled positives. A query with three labeled positives tops out at 0.60 even if the first three results are perfect. Averaged across the query set the ceiling was 0.888. I'd print the available-positive count beside every disappointing query before interpreting the gap.
+
+These labels let another engineer replay the experiment. They can't settle whether a shopper would call a dark teal jacket marine blue. For that I would keep the swap test, sample a separate set of real descriptions, hide which system returned each image and ask people to point to the garment that satisfies the request. A yes without a pointing judgment leaves room for exactly the shirt-and-tie mistake we started with. [Glance implementation and project details](/resume#glance)

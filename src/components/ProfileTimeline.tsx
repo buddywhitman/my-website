@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { education, experience, roleSources } from "data/profile";
-import type { Area } from "data/public-work";
+import { displayDate, type Area } from "data/public-work";
 
-const month = new Intl.DateTimeFormat("en-GB", { year: "numeric", month: "short", timeZone: "UTC" });
-const label = (date: string) => date.length === 4 ? date : month.format(new Date(date + "-01"));
-function Period({ start, end, ongoing }: { start: string; end?: string; ongoing?: boolean }) {
+function Period({ start, end, expected, ongoing }: { start: string; end?: string; expected?: string; ongoing?: boolean }) {
   return <span className="evidence-period">
-    <time dateTime={start}>{label(start)}</time>
-    {end ? <> to <time dateTime={end}>{label(end)}</time></> : ongoing ? " to present" : null}
+    <time dateTime={start}>{displayDate(start)}</time>
+    {end ? <> to <time dateTime={end}>{displayDate(end)}</time></> : expected ? <> to <time dateTime={expected}>{displayDate(expected)}</time> (expected)</> : ongoing ? " to present" : null}
   </span>;
 }
 
@@ -18,7 +16,7 @@ export function Experience({ area }: { area?: Area }) {
     <h2>Experience</h2>
     <ol className="evidence-list">
       {roles.map((role) => <li key={role.org} className="evidence-row">
-        <Period start={role.date} end={role.end} ongoing />
+        <Period start={role.date} end={role.end} ongoing={!role.past} />
         <div>
           <p className="evidence-kicker">{role.title}</p>
           <h3>{role.org}</h3>
@@ -36,8 +34,8 @@ export function Education() {
   return <section id="education" className="evidence-section">
     <h2>Education</h2>
     <ol className="evidence-list">
-      {education.map(({ school, course, date, end }) => <li key={school} className="evidence-row">
-        <Period start={date} end={end} ongoing={!end} />
+      {education.map(({ school, course, date, end, expected }) => <li key={school} className="evidence-row">
+        <Period start={date} end={end} expected={expected} />
         <div><h3>{school}</h3><p>{course}</p></div>
       </li>)}
     </ol>

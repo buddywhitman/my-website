@@ -13,11 +13,11 @@ export function WorkList({ entries }: { entries: typeof publicWork }) {
             <p className="evidence-kicker">{entry.context}</p>
             <h3>{entry.title}</h3>
             <p>{entry.summary}</p>
-            <ul className="evidence-links">
+            {entry.sources.length > 0 && <ul className="evidence-links">
               {entry.sources.map(({ label, url }) => (
                 <li key={url}><Link href={url}>{label} <ArrowUpRight size={15} aria-hidden="true" /></Link></li>
               ))}
-            </ul>
+            </ul>}
           </div>
         </li>
       ))}

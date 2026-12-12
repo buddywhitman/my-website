@@ -1,9 +1,11 @@
+import SectionPrint from "components/SectionPrint";
  
 import { Box, Text, SimpleGrid, VStack, HStack, Link as ChakraLink } from "@chakra-ui/react";
 import type { GetStaticProps } from "next";
 import NextLink from "next/link";
 import { motion } from "framer-motion";
 
+import { displayDate } from "data/public-work";
 import { getAllPosts } from "lib/mdx";
 import type { PostFrontmatter } from "types/blog";
 
@@ -18,21 +20,21 @@ const Blog = ({ posts }: BlogProps) => {
   return (
     <Box pb={20}>
       {/* HERO */}
-      <Box position="relative" pt={{ base: 8, md: 14 }} pb={{ base: 10, md: 16 }} overflow="hidden">
-        <Box className="blob blob-alt" top="-30%" left="-4%" w={{ base: "50vw", md: "30vw" }} h={{ base: "50vw", md: "30vw" }} bg="radial-gradient(circle, var(--c-saffron) 0%, transparent 68%)" opacity="0.14" />
+      <header className="print-hero">
+        <SectionPrint motif="blog" />
         <Box position="relative" zIndex="1">
           <Text className="mono-label" color="var(--synced-muted)" fontSize="10px" mb={{ base: 4, md: 6 }}>NOTES IN THE MARGIN</Text>
           <Text as="h1" className="editorial" fontSize={{ base: "18vw", md: "13vw", lg: "11vw" }} fontWeight="600" lineHeight="0.85" letterSpacing="-0.03em">
             <Box as="span" color="var(--synced-text)">Wri</Box><Box as="span" className="tiedye-text">ting</Box>
           </Text>
           <Text mt={{ base: 6, md: 8 }} maxW="600px" fontSize={{ base: "md", md: "lg" }} color="var(--synced-muted)" lineHeight="relaxed">
-            Half-formed thoughts on software, hardware, and what the machines are doing to us. For the
-            sharper political stuff, that lives at{" "}
+            Field notes from building software and hardware, running experiments, and following up on things that broke. My political writing lives at{" "}
             <a href="https://desihippe.vercel.app" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", textDecoration: "none" }}>desihippe</a>.
           </Text>
         </Box>
-      </Box>
+      </header>
 
+      <ChakraLink href="/rss.xml" mb={6} color="var(--accent)">RSS feed</ChakraLink>
       <SimpleGrid columns={{ base: 1, md: 2 }} gap={5} w="full">
         {posts.map((post, i) => (
           <MotionBox
@@ -56,7 +58,7 @@ const Blog = ({ posts }: BlogProps) => {
                       {post.title}
                     </Text>
                     <Text className="mono-label" color="var(--synced-muted)" fontSize="9px">
-                      {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                      {post.updated && "Updated "}<time dateTime={post.updated ?? post.date}>{displayDate(post.updated ?? post.date)}</time>
                     </Text>
                     <Text color="var(--synced-muted)" fontSize="sm" lineHeight="relaxed" flex="1">{post.description}</Text>
                   </VStack>

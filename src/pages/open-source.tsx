@@ -1,3 +1,8 @@
+import { AmbientPrint } from "components/AmbientPrint";
+import SectionPrint from "components/SectionPrint";
+import { SkillCategory } from "components/FieldNotes";
+import { Experience } from "components/ProfileTimeline";
+import { SiPython, SiGit, SiGithubactions, SiPytorch, SiDocker, SiCplusplus, SiLinux } from "react-icons/si";
 import {
   Box,
   Text,
@@ -12,6 +17,8 @@ import { useEffect, useState } from "react";
 import { BiGitRepoForked } from "react-icons/bi";
 import { FaCodeBranch, FaServer, FaTerminal } from "react-icons/fa";
 import MotionBox from "components/motion/Box";
+import { WorkList } from "components/WorkArchive";
+import { newestFirst, publicWork } from "data/public-work";
 import GithubProject from "components/GithubProject";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -48,7 +55,7 @@ const OpenSource = () => {
               uniqueMap.set(r.nameWithOwner.toLowerCase(), r);
             }
           });
-          setRepos(Array.from(uniqueMap.values()));
+          setRepos(newestFirst(Array.from(uniqueMap.values(), (repo) => ({ ...repo, date: repo.pushedAt ?? repo.createdAt ?? "" }))));
 
           if (toks.data.contributionsCollection) {
             setStats(toks.data.contributionsCollection);
@@ -71,12 +78,11 @@ const OpenSource = () => {
   const LINUX_REPOS = ["risc-v-core", "solarmobil/stm32h750b-dk"];
 
   const matchesCategory = (repo: any, list: string[]) => {
-    if (!repo || !repo.name) return false;
-    const name = repo.name.toLowerCase();
-    const nameWithOwner = repo.nameWithOwner?.toLowerCase() || "";
+    const nameWithOwner = repo?.nameWithOwner?.toLowerCase() || "";
+    const name = nameWithOwner.split("/").pop();
     return list.some(item => {
       const target = item.toLowerCase();
-      return name === target || nameWithOwner.endsWith("/" + target);
+      return name === target || nameWithOwner === target;
     });
   };
 
@@ -86,41 +92,44 @@ const OpenSource = () => {
 
   // Fallback data in case API fetches nothing or is loading
   const fallbackLLM = [
-    { name: "sglang", nameWithOwner: "buddywhitman/sglang", description: "SGLang is a high-performance serving framework for large language models and multimodal models.", url: "https://github.com/buddywhitman/sglang", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Python", color: "#3572A5" } },
-    { name: "vllm", nameWithOwner: "buddywhitman/vllm", description: "A high-throughput and memory-efficient inference and serving engine for LLMs", url: "https://github.com/buddywhitman/vllm", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Python", color: "#3572A5" } },
-    { name: "sglang-jax", nameWithOwner: "buddywhitman/sglang-jax", description: "JAX backend for SGL serving stack.", url: "https://github.com/buddywhitman/sglang-jax", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Python", color: "#3572A5" } },
-    { name: "aiter", nameWithOwner: "buddywhitman/aiter", description: "AI Tensor Engine for ROCm AMD GPUs.", url: "https://github.com/buddywhitman/aiter", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Python", color: "#3572A5" } }
+    { name: "sglang", date: "2026-06-05T01:51:26Z", nameWithOwner: "buddywhitman/sglang", description: "SGLang is a high-performance serving framework for large language models and multimodal models.", url: "https://github.com/buddywhitman/sglang", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Python", color: "#3572A5" } },
+    { name: "vllm", date: "2026-06-05T01:52:17Z", nameWithOwner: "buddywhitman/vllm", description: "A high-throughput and memory-efficient inference and serving engine for LLMs", url: "https://github.com/buddywhitman/vllm", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Python", color: "#3572A5" } },
+    { name: "sglang-jax", date: "2026-06-10T18:18:46Z", nameWithOwner: "buddywhitman/sglang-jax", description: "JAX backend for SGL serving stack.", url: "https://github.com/buddywhitman/sglang-jax", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Python", color: "#3572A5" } },
+    { name: "aiter", date: "2026-06-05T01:49:09Z", nameWithOwner: "buddywhitman/aiter", description: "AI Tensor Engine for ROCm AMD GPUs.", url: "https://github.com/buddywhitman/aiter", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Python", color: "#3572A5" } }
   ];
 
   const fallbackDev = [
-    { name: "dist-gcs-pdf-processing", nameWithOwner: "buddywhitman/dist-gcs-pdf-processing", description: "Distributed Multilingual Document Processing System Built for XX-TB Scale with persistent error logging and resume capabilities.", url: "https://github.com/buddywhitman/dist-gcs-pdf-processing", stargazerCount: 1, forkCount: 1, primaryLanguage: { name: "Python", color: "#3572A5" } },
-    { name: "schedul.io", nameWithOwner: "buddywhitman/schedul.io", description: "An automatic task and event scheduler utilizing LLMs and message parsing.", url: "https://github.com/buddywhitman/schedul.io", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Python", color: "#3572A5" } }
+    { name: "dist-gcs-pdf-processing", date: "2025-07-03", nameWithOwner: "buddywhitman/dist-gcs-pdf-processing", description: "Distributed Multilingual Document Processing System Built for XX-TB Scale with persistent error logging and resume capabilities.", url: "https://github.com/buddywhitman/dist-gcs-pdf-processing", stargazerCount: 1, forkCount: 1, primaryLanguage: { name: "Python", color: "#3572A5" } },
   ];
 
   const fallbackLinux = [
-    { name: "risc-v-core", nameWithOwner: "buddywhitman/risc-v-core", description: "A RISC-V RV32I core implemented using Verilog & SystemVerilog.", url: "https://github.com/buddywhitman/risc-v-core", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Verilog", color: "#b2b7f8" } },
+    { name: "risc-v-core", date: "2024-11-13", nameWithOwner: "buddywhitman/risc-v-core", description: "A RISC-V RV32I core implemented using Verilog & SystemVerilog.", url: "https://github.com/buddywhitman/risc-v-core", stargazerCount: 0, forkCount: 0, primaryLanguage: { name: "Verilog", color: "#b2b7f8" } },
   ];
 
-  const finalLLM = loading || llmCategoryRepos.length === 0 ? fallbackLLM : llmCategoryRepos;
-  const finalDev = loading || devCategoryRepos.length === 0 ? fallbackDev : devCategoryRepos;
-  const finalLinux = loading || linuxCategoryRepos.length === 0 ? fallbackLinux : linuxCategoryRepos;
+  const finalLLM = loading || llmCategoryRepos.length === 0 ? newestFirst(fallbackLLM) : llmCategoryRepos;
+  const finalDev = loading || devCategoryRepos.length === 0 ? newestFirst(fallbackDev) : devCategoryRepos;
+  const finalLinux = loading || linuxCategoryRepos.length === 0 ? newestFirst(fallbackLinux) : linuxCategoryRepos;
 
   return (
     <Box pb={20}>
       {/* HERO */}
-      <Box position="relative" minH={{ base: "58vh", md: "66vh" }} display="flex" flexDirection="column" justifyContent="flex-end" pb={{ base: 8, md: 12 }} overflow="hidden">
-        <Box className="blob blob-alt" top="0%" left="-6%" w={{ base: "50vw", md: "34vw" }} h={{ base: "50vw", md: "34vw" }} bg="radial-gradient(circle, var(--c-violet) 0%, transparent 68%)" opacity="0.16" />
-        <Box className="blob" bottom="-5%" right="-6%" w={{ base: "45vw", md: "30vw" }} h={{ base: "45vw", md: "30vw" }} bg="radial-gradient(circle, var(--c-teal) 0%, transparent 68%)" opacity="0.18" style={{ animationDelay: "5s" }} />
+      <header className="print-hero">
+        <SectionPrint motif="open-source" />
         <Box position="relative" zIndex="1">
-          <Text className="mono-label" color="var(--synced-muted)" fontSize="10px" mb={{ base: 4, md: 6 }}>04 — CONTRIBUTE & SHARE</Text>
+          <Text className="mono-label" color="var(--synced-muted)" fontSize="10px" mb={{ base: 4, md: 6 }}>04 · OPEN SOURCE</Text>
           <Text as="h1" className="editorial" fontSize={{ base: "17vw", md: "13vw", lg: "11vw" }} fontWeight="600" lineHeight="0.85" letterSpacing="-0.03em">
             <Box as="span" color="var(--synced-text)">Open</Box><Box as="span" className="tiedye-text"> Source</Box>
           </Text>
           <Text mt={{ base: 6, md: 8 }} maxW="660px" fontSize={{ base: "md", md: "lg" }} color="var(--synced-muted)" lineHeight="relaxed">
-            I actively contribute to high-performance inference libraries, design self-hosted developer toolings, and tinker with operating system kernels.
+            I publish tools for document processing and job search, and submit upstream work on model inference and embedded systems. The dated archive links to each release or pull request.
           </Text>
         </Box>
-      </Box>
+      </header>
+
+      <section className="evidence-page evidence-section" aria-labelledby="contributions-title">
+        <h2 id="contributions-title">Dated releases and contributions</h2>
+        <WorkList entries={publicWork.filter((entry) => entry.areas.includes("open-source") && entry.id !== "schedul" && entry.context !== "Closed pull request")} />
+      </section>
 
       {/* GITHUB STATS PANEL */}
       {stats && (
@@ -158,13 +167,13 @@ const OpenSource = () => {
               <Text className="editorial" fontSize={{ base: "3xl", md: "4xl" }} fontWeight="700" color="var(--synced-text)" lineHeight="1">
                 {stats.totalPullRequestContributions || 0}
               </Text>
-              <Text className="mono-label" color="var(--synced-muted)" mt="1" fontSize="9px">Pull Requests Merged</Text>
+              <Text className="mono-label" color="var(--synced-muted)" mt="1" fontSize="9px">Pull Request Contributions</Text>
             </Box>
             <Box>
               <Text className="editorial" fontSize={{ base: "3xl", md: "4xl" }} fontWeight="700" color="var(--synced-text)" lineHeight="1">
                 {stats.totalIssueContributions || 0}
               </Text>
-              <Text className="mono-label" color="var(--synced-muted)" mt="1" fontSize="9px">Issues Resolved</Text>
+              <Text className="mono-label" color="var(--synced-muted)" mt="1" fontSize="9px">Issue Contributions</Text>
             </Box>
             <Box>
               <Text className="editorial" fontSize={{ base: "3xl", md: "4xl" }} fontWeight="700" color="var(--synced-text)" lineHeight="1">
@@ -182,12 +191,13 @@ const OpenSource = () => {
         </Flex>
       )}
 
+      <AmbientPrint form="flock" />
       {/* REPOSITORIES BY CATEGORY */}
       <VStack gap={20} align="stretch" pt={12}>
         {/* LLMs & Inference Optimization */}
         <Box>
           <Flex justify="space-between" align="baseline" borderBottom="1px solid var(--synced-border)" pb={4} mb={6}>
-            <SectionHead kicker="FAST GENERATION" title="LLMs & Inference Optimization" />
+            <SectionHead kicker="SCHEDULERS AND RUNTIMES" title="LLMs & Inference Optimization" />
             <Icon as={FaCodeBranch} color="var(--accent)" boxSize={5} />
           </Flex>
           <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
@@ -200,7 +210,7 @@ const OpenSource = () => {
         {/* Developer Tools & Self-Hosting */}
         <Box>
           <Flex justify="space-between" align="baseline" borderBottom="1px solid var(--synced-border)" pb={4} mb={6}>
-            <SectionHead kicker="PRODUCTIVITY ENGINE" title="Developer Tools & Self-Hosting" />
+            <SectionHead kicker="PACKAGES AND SERVICES" title="Developer Tools & Self-Hosting" />
             <Icon as={FaServer} color="var(--accent)" boxSize={5} />
           </Flex>
           <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
@@ -213,7 +223,7 @@ const OpenSource = () => {
         {/* Linux Kernel & Ecosystem */}
         <Box>
           <Flex justify="space-between" align="baseline" borderBottom="1px solid var(--synced-border)" pb={4} mb={6}>
-            <SectionHead kicker="DOWN TO METAL" title="Embedded & VLSI" />
+            <SectionHead kicker="FIRMWARE AND DIGITAL DESIGN" title="Embedded & VLSI" />
             <Icon as={FaTerminal} color="var(--accent)" boxSize={5} />
           </Flex>
           <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
@@ -223,6 +233,12 @@ const OpenSource = () => {
           </SimpleGrid>
         </Box>
       </VStack>
+      <div className="evidence-page"><Experience area="open-source" /></div>
+      <Box pt={20}>
+        <SectionHead kicker="TOOLS" title="Inside the repositories" />
+        <SkillCategory title="Development" skills={[{ icon: SiPython, name: "Python" }, { icon: SiCplusplus, name: "C++" }, { icon: SiPytorch, name: "PyTorch" }]} />
+        <SkillCategory title="Build and review" skills={[{ icon: SiGit, name: "Git" }, { icon: SiGithubactions, name: "GitHub Actions" }, { icon: SiLinux, name: "Linux" }, { icon: SiDocker, name: "Docker" }]} />
+      </Box>
     </Box>
   );
 };

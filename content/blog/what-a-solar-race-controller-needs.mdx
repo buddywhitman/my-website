@@ -1,0 +1,30 @@
+---
+title: "The faster solar race plan that ran out of battery"
+date: "2026-12-10"
+description: "How I worked on a 40-step SolarMobil race strategy controller and what a race replay can tell us about its limits."
+tags: ["Solar EV", "Control systems", "Embedded engineering"]
+---
+
+The least flattering result in my SolarMobil strategy notes is the one I would show a new teammate first. On a simulated flat 300 km route, our planner could produce a quick schedule. When we replayed it at 100 m intervals, it spent energy we didn't have. The battery dropped below the five percent reserve by the equivalent of 16 to 19 percent of capacity. A timing comparison with a car that actually finishes under the rules would have been meaningless.
+
+I worked on the electronics and driver display as well as strategy. That gives me a particular sympathy for the person in the car. “Optimal speed” is a big promise to put on a small screen. The driver needs a number they can follow now, some indication of how current it is, and a sensible instruction when the radio goes quiet.
+
+## Where the extra energy came from
+
+The global planner represented battery charge on a grid. Each transition ended with a continuous estimate, which it rounded to a nearby grid point. Imagine a segment ending just below the midpoint that would round down, and the next ending just above a midpoint that rounds up. You might hope the errors cancel. The planner gets to choose which sequence of transitions wins. Paths that repeatedly receive a little free energy can become especially attractive.
+
+We changed the replay experiment to round down on a grid spaced at 0.1 percent of capacity. The plans became feasible in the three randomized cloud scenarios we tried. They were about one percent slower than the best constant speed on the same flat route. That's a result I'd keep. We had found a cheap baseline the more involved planner needed to beat. We had also found a way of checking the plan independently of the approximations that produced it.
+
+A reader building a similar comparison can start with a ledger. For each 100 m segment, carry forward the previous continuous energy, add estimated generation and subtract consumption. Keep the lowest reserve anywhere on the route as well as the finish time. An innocent-looking final charge can hide an earlier violation followed by a sunny stretch.
+
+## Two clocks on the strategy desk
+
+The longer-range schedule and the tactical controller solve different problems. Our tactical work used CasADi and IPOPT over a 40-step horizon. It only has to commit the next action before fresh information changes the problem. XBee telemetry supplied observations from the car. Parquet and BigQuery made those observations useful afterward. A replay reading from the warehouse can easily know more than the live controller knew.
+
+For each decision I would keep both the acquisition time of the latest telemetry and the time it arrived. Replay one version that exposes information in arrival order. Replay another with perfect delivery. If the second version wins, you've learned the value of the missing information. Giving that advantage to just one planner would charge the radio's problems to the other algorithm.
+
+## A race I'd run on a laptop first
+
+Give both strategies the same starting charge, usable capacity, weather and reserve rule. Let the constant-speed baseline search for its fastest feasible setting. Then rerun the winning pair with a stale irradiance estimate and a delayed speed update. Count late solver returns as well as reserve breaches. A tactical solution that arrives after the next command was due needs an explicit fallback for that interval.
+
+The flat-route replay left out elevation. That omission is large enough to change the value of moving energy between segments. A hilly course with measured telemetry might give a planner real room to earn its complexity. It would also give me a much more interesting number to put on the driver display than a simulated saving from rounding the battery up. [SolarMobil work and conference acceptance](/resume#solar-control)

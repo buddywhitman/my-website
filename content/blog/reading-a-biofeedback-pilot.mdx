@@ -1,20 +1,29 @@
 ---
-title: "How I read a biofeedback pilot study"
+title: "Which part of a breathing intervention did the trial test?"
 date: "2026-12-08"
-description: "What baseline, comparison groups, and outcome timing can tell us about a pilot study of biofeedback."
-tags: ["Biofeedback", "Research methods"]
+updated: "2026-12-10"
+description: "A co-author's reading of random assignment, resting RMSSD and the limits of a 30-participant biofeedback intervention."
+tags: ["Biofeedback", "Research methods", "HCI"]
 ---
 
-A person might feel calmer during a breathing exercise and still have the same resting measurements later. Neither observation cancels the other. They describe different moments. That distinction is one reason to begin with the outcome and when it was measured when reading [our pilot trial](https://doi.org/10.1007/s10484-026-09816-3).
+Before looking at a result from our biofeedback pilot, I would draw twelve small boxes on a sheet of paper. Each box is a scheduled twenty-minute session. Three a week, four weeks. Now draw two dots outside the boxes for the resting measurements at baseline and week four. Most of the engineering work I knew intimately happened inside those boxes. The primary comparison was about what changed between the dots. [The intervention study](https://doi.org/10.1007/s10484-026-09816-3)
 
-## Look for the comparison
+We randomly assigned thirty young adults in equal groups to an emotion-adaptive multimodal intervention or a fixed breathing condition. The comparison group also spent time practicing. That's an important detail for anyone designing a follow-up. If both groups benefit from taking time to breathe with guidance, a between-group comparison can be small even when both groups change. A comparison against no practice would answer a different question.
 
-A change from the start to the end of an intervention is a useful description of one group. It is not, by itself, a comparison of interventions. People may change because they become familiar with the setting or because their first measurement happened on an unusual day. Random assignment gives us a basis for comparing groups, but in a pilot the estimates can still be imprecise.
+## Do the subtraction twice
 
-This is why I start by asking which groups a result compares. If it compares a group to its own baseline, I read it differently from a result that estimates the difference in change between groups.
+The outcome to follow here is resting RMSSD, a measure of variation derived from successive heartbeat intervals. For an example using invented numbers, suppose the adaptive group's average increases by eight units and the fixed group's average increases by five. The contrast in average change is three units. Testing the eight against zero, or noting that one group's change passed a significance threshold, does not estimate those three units.
 
-## Ask what the outcome represents
+Our analysis addressed that contrast with a group-by-time interaction. Before interpreting an interaction I want the units, the direction of the effect, its uncertainty and the actual number contributing data at each visit. With fifteen people assigned per arm, a couple of unusually large changes deserve a look. I'd put a dot at each participant's baseline and follow-up and connect their pair. That display can reveal a spread hidden by two clean group means. I'd keep everyone visible when exploring it, including observations that complicate the story.
 
-A resting measure and a report of stress can move in different directions. One comes from a physiological recording, the other from what a person reports. Combining them into a single word like “improvement” can hide which outcome moved and which did not. Look at each measure, the time point, and the uncertainty around the estimate.
+## The device and the intervention have different dependencies
 
-The [system validation](https://doi.org/10.1038/s41598-026-46105-9) gives a reason to examine those measurements. The pilot gives a reason to examine the intervention. I would not substitute either one for the other.
+Our earlier engineering study compared the signals with reference instruments and demonstrated a guided session. It is relevant to whether the apparatus can collect the measurements and deliver feedback. Random assignment in the pilot addresses the comparison between conditions. You need both kinds of evidence if you want to understand why the system behaves as it does, but a reassuring simulator result doesn't tell you how reliably twelve appointments fit into someone's life. [Sensor validation](/blog/what-a-sensor-validation-can-tell-you)
+
+The adaptive condition bundled breathing-rate personalization with affective inputs. Suppose a later team can afford to implement only one. The original two-arm comparison can't decide which one to cut. If that team already has personalized breathing and wants to know whether the affective input earns its cost, give both groups the personalized rate and vary access to that input. Keep the session schedule and resting measurement procedure comparable. Now the result maps to an actual implementation decision.
+
+## What I'd ask for in the next protocol
+
+I'd specify one primary resting outcome up front and decide what difference would justify the extra equipment and participant time. I'd log attendance separately from whether a session supplied usable signals. A person who shows up and loses a sensor halfway through has a different experience from someone who misses the visit. Combining both into “incomplete” discards information that could improve the next device.
+
+I'd also keep questionnaire scores, within-session changes and resting measurements in their own panels. A participant can report a better experience without a detectable change in resting RMSSD, or complete a physiologically interesting session they would never volunteer to repeat. A study aimed at sustained use should make both outcomes legible. What I take from this pilot is a better specification for the next comparison. Which component are we willing to build, which burden does it add, and which measurement could convince us it was worth asking people to come back twelve times?

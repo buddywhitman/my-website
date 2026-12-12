@@ -1,20 +1,29 @@
 ---
-title: "What a sensor validation can tell you"
+title: "A heart-rate display can be right for the wrong reason"
 date: "2026-12-08"
-description: "Why checking an ESP32 measurement against a reference does not tell us whether guided breathing changes stress."
+updated: "2026-12-10"
+description: "What the ECG, skin conductance and respiration checks in our ESP32 biofeedback study establish about the closed loop."
 tags: ["Biofeedback", "Embedded systems", "Measurement"]
 ---
 
-We asked an ESP32-based system to measure ECG, skin conductance, and breathing while someone followed a breathing prompt. That was the demonstration. To understand whether the system measured what we said it did, we also needed reference measurements. The two parts belong in the same [Scientific Reports paper](https://doi.org/10.1038/s41598-026-46105-9), but they answer different questions.
+Imagine a minute of simulated ECG with sixty evenly spaced beats. A detector misses one beat and invents another later in the minute. The display still reads sixty beats per minute. The intervals on either side of the mistakes are a mess. If the next stage adjusts a breathing prompt based on beat-to-beat variation, the pretty number on the display tells you almost nothing about what that stage received.
 
-## Pick a reference for each channel
+That distinction shaped how I read the measurements in our ESP32 biofeedback work. We sampled ECG at 250 Hz, motion for respiration at 50 Hz and skin conductance at 10 Hz. The browser received streams over WebSocket, computed features and rendered the dashboard. The logging layer wrote at 30-second intervals. Those are four different time scales before you even ask how long a participant took to respond to a prompt. [Technical validation paper](https://doi.org/10.1038/s41598-026-46105-9)
 
-A heart rate estimate reduces a stretch of ECG to one number. It can look right even if the detector misses a beat and then counts a spurious beat. A beat detector has to answer a separate question: did each detected event correspond to a beat in the reference? This is why the paper reports heart rate error and QRS detection separately.
+## Follow a beat through the system
 
-The same distinction matters for breathing. Two devices can agree on average breaths per minute and still disagree on when a breath begins. If a program adjusts a prompt based on the last few breaths, timing can matter more than the average. A reference value is useful only if it tests the quantity the program uses to make its decision.
+Start with a reference where you know when the beats occurred. In our simulator tests from 60 to 150 beats per minute, QRS detection had 99.4 percent sensitivity and 99.1 percent positive predictive value. The first number asks how many reference beats we found. The second asks how often a detection corresponds to a reference beat. A detector that fires excessively can do quite well on the first question alone.
 
-## Keep the demonstration separate
+We measured heart-rate error separately. Its mean absolute error was 0.52 beats per minute against the simulator. For a dashboard showing a recent average that's a helpful result. For a controller using RMSSD, I want to see the beat intervals. RMSSD squares successive differences before averaging them. One misplaced timestamp can affect more than one difference. I'd inspect the raw and detected beat times around the worst intervals even if the session average looked excellent.
 
-We ran one guided-breathing session to see whether the parts could work together. One session can expose a synchronization or acquisition problem. It cannot separate the effect of a prompt from what the person might have done without it, and it cannot tell us how the system behaves across participants.
+## The breathing trace can agree and still be late
 
-That is the boundary I would keep when reading the result: the validation shows how the system performed under the checks we ran. The session shows that we could run the feedback loop. A claim about outcomes needs its own comparison and its own data.
+Respiration rate from the motion sensor had a mean absolute error of 0.62 breaths per minute against the reference belt. To understand what that number leaves open, make a copy of a steady breathing trace and shift it forward by half a breath. Both traces have the same rate. They disagree about when inhalation begins. A rate comparison supports using the signal to estimate cadence. If a feature depends on phase, give it a timing test of its own.
+
+Here's a bench test I would add to a similar system. Deliver the same captured samples twice, once with regular packet spacing and once in small bursts. Preserve the acquisition timestamps. Log the feature value, when it became available and the prompt the software chose. If bursty delivery changes the inferred respiratory rate, something may be treating packet arrival as sample time. If the rate stays stable but the prompt changes late, you've found a different problem that a prettier chart won't fix.
+
+## Ask which layer each result can speak for
+
+The simulator supplies known beats. A reference belt lets you compare two ways of observing respiration. A single guided session tells you whether the pieces can operate together long enough to run the protocol. Each setup buys you a different inference. None on its own can establish that repeated sessions change resting physiology across a population.
+
+Before a design review I would draw three columns on a sheet of paper. Put each quantity the software actually uses in the first, the physical reference and units in the second, and the conditions under which the comparison was made in the third. Empty cells make a good shortlist for the next bench session. Our subsequent randomized pilot asked a separate question about four weeks of practice. Carrying this sheet into that discussion keeps the measurement assumptions visible. [How I read the intervention study](/blog/reading-a-biofeedback-pilot)

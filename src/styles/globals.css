@@ -135,6 +135,8 @@ html.light .aurora-bg { opacity: 0.40; }
 }
 
 .tiedye-text {
+  padding-inline-end: .15em;
+  margin-inline-end: -.15em;
   background: var(--tiedye);
   background-size: 300% 300%;
   animation: fluid-gradient 14s ease infinite;

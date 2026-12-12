@@ -1,3 +1,4 @@
+import SectionPrint from "components/SectionPrint";
  
 import {
   Box, Text, Input, Field, Textarea, Flex, VStack, HStack, Icon,
@@ -11,7 +12,6 @@ import { BsLinkedin, BsGithub, BsArrowUpRight } from "react-icons/bs";
 import { BiCheckCircle } from "react-icons/bi";
 import { FiAlertCircle } from "react-icons/fi";
 import { useForm } from "react-hook-form";
-import SchemaMarkup from "components/SchemaMarkup";
 
 const MotionBox = motion(Box) as any;
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -46,7 +46,6 @@ interface FormValues {
 }
 
 const Contact = () => {
-  const schema = { "@context": "https://schema.org", "@type": "Person", name: "Pulkit Kumar", email: "pulkit.talks@gmail.com" };
   const fieldStyle = {
     background: "var(--synced-surface)",
     border: "1px solid var(--synced-border)",
@@ -99,33 +98,35 @@ const Contact = () => {
 
   return (
     <Box pb={20}>
-      <SchemaMarkup data={schema} />
+
 
       {/* HERO */}
-      <Box position="relative" pt={{ base: 8, md: 14 }} pb={{ base: 10, md: 16 }} overflow="hidden">
-        <Box className="blob blob-alt" top="-30%" right="0%" w={{ base: "55vw", md: "32vw" }} h={{ base: "55vw", md: "32vw" }} bg="radial-gradient(circle, var(--c-magenta) 0%, transparent 68%)" opacity="0.16" />
+      <header className="print-hero">
+        <SectionPrint motif="contact" />
         <Box position="relative" zIndex="1">
           <Text className="mono-label" color="var(--synced-muted)" fontSize="10px" mb={{ base: 4, md: 6 }}>SAY HELLO</Text>
           <Text as="h1" className="editorial" fontSize={{ base: "16vw", md: "12vw", lg: "10vw" }} fontWeight="600" lineHeight="0.85" letterSpacing="-0.03em">
             <Box as="span" color="var(--synced-text)">Let&apos;s </Box><Box as="span" className="tiedye-text">talk.</Box>
           </Text>
           <Text mt={{ base: 6, md: 8 }} maxW="600px" fontSize={{ base: "md", md: "lg" }} color="var(--synced-muted)" lineHeight="relaxed">
-            Hiring, collaborating, arguing about whether AI is going to be good for us — all welcome.
-            I read everything. The fastest way to me is the form, but pick whatever channel you like.
+            I graduate from MIT Manipal in July 2027. I’m looking for applied AI product, backend or forward-deployed engineering roles in India or remote from India. I’ve worked on <a href="/work#fettle-voice"><u>hospital call latency</u></a> and <a href="/work#employed"><u>keeping employer listings current</u></a>. On the <a href="/hardware"><u>hardware side</u></a>, I’ve built telemetry for a <a href="/work#heliark"><u>solar race car</u></a> and <a href="/work#biofeedback-validation"><u>instruments for biofeedback</u></a>.
+          </Text>
+          <Text mt="4" maxW="600px" color="var(--synced-muted)" lineHeight="relaxed">
+            If you run a lab, I’m interested in a paid predoctoral or research engineering role starting between July and September 2027, or funded graduate study in HCI and AI systems. My <a href="/blog/interruptible-computer-use"><u>thesis proposal</u></a> asks how people can interrupt and correct a computer use agent. You can also read my <a href="/research"><u>papers and research interests</u></a>.
           </Text>
         </Box>
-      </Box>
+      </header>
 
       {/* GRID */}
       <Flex direction={{ base: "column", lg: "row" }} gap={{ base: 12, lg: 16 }} align="flex-start">
         {/* Channels */}
         <MotionBox flex="1" w="full" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }}>
           <Text className="mono-label" color="var(--accent)" fontSize="10px" mb="6">DIRECT CHANNELS</Text>
-          <ChannelRow icon={MdEmail} label="EMAIL — FASTEST" handle="pulkit.talks@gmail.com" url="mailto:pulkit.talks@gmail.com" />
+          <ChannelRow icon={MdEmail} label="EMAIL" handle="pulkit.talks@gmail.com" url="mailto:pulkit.talks@gmail.com" />
           <ChannelRow icon={BsLinkedin} label="LINKEDIN" handle="in/buddywhitman" url="https://www.linkedin.com/in/buddywhitman" />
           <ChannelRow icon={BsGithub} label="GITHUB" handle="@buddywhitman" url="https://github.com/buddywhitman" />
           <ChannelRow icon={SiDiscord} label="DISCORD" handle="buddywhitman" url="https://discord.com/users/732152359882457138" />
-          <ChannelRow icon={FaKeybase} label="KEYBASE — PGP" handle="buddywhitman" url="https://keybase.io/buddywhitman" />
+          <ChannelRow icon={FaKeybase} label="KEYBASE · PGP" handle="buddywhitman" url="https://keybase.io/buddywhitman" />
         </MotionBox>
 
         {/* Form */}

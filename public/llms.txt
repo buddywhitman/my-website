@@ -1,25 +1,39 @@
 # Pulkit Kumar
 
-> Pulkit Kumar (buddywhitman) co-founded Guaq AI, built Employed, and co-authored two biofeedback papers at Manipal Institute of Technology.
+> Pulkit Kumar (buddywhitman) is an electrical and electronics engineering undergraduate and researcher at Manipal Institute of Technology. He co-founded Guaq AI, built the Employed job index, and worked on hospital voice systems at Fettle and embedded controls at SolarMobil Manipal.
 
-## Research
+Pulkit expects to graduate in July 2027. He is looking for applied AI product, backend and forward-deployed engineering roles in India or remote from India, paid predoctoral or research engineering positions starting July to September 2027, and funded graduate study in HCI and AI systems.
 
-- [Research archive](https://buddywhitman.vercel.app/research): Publication dates, study scope, and publisher links.
-- [Pilot randomized study](https://doi.org/10.1007/s10484-026-09816-3): Published November 24, 2026 in Applied Psychophysiology and Biofeedback.
-- [Biofeedback system validation](https://doi.org/10.1038/s41598-026-46105-9): Published April 1, 2026 in Scientific Reports.
+## Research and graduate study
 
-## Software and engineering
+- [Research](https://buddywhitman.tech/research): Publications, conference acceptance, filed patent applications and graduate research interests.
+- [Computer use thesis proposal](https://buddywhitman.tech/resume#cua-thesis): Proposed undergraduate work on how people understand, stop and correct a computer use agent during a task.
+- [Causal inference manuscript](https://buddywhitman.tech/blog/when-the-regime-is-hidden): First-author work submitted to AISTATS 2027 on estimating causal effects when time series regimes are hidden.
+- [Biofeedback pilot randomized study](https://doi.org/10.1007/s10484-026-09816-3): Published November 24, 2026 in Applied Psychophysiology and Biofeedback.
+- [Technical validation of a multimodal biofeedback system](https://doi.org/10.1038/s41598-026-46105-9): Published April 1, 2026 in Scientific Reports.
+- [ORCID profile](https://orcid.org/0000-0003-4078-1780): Researcher identifier.
 
-- [Software](https://buddywhitman.vercel.app/software): Employed packages and plugin source.
-- [Hardware](https://buddywhitman.vercel.app/hardware): ESP32 validation, open hardware slides, and Arduino documentation.
-- [Open source](https://buddywhitman.vercel.app/open-source): Public repositories, packages, and upstream changes.
-- [Talks](https://buddywhitman.vercel.app/talks): Public event slides.
+## Engineering
 
-## More
+- [Multilingual hospital phone agents](https://buddywhitman.tech/work#fettle-voice): At Fettle, Pulkit used self-hosted LiveKit, SIP and Asterisk. Deployment measurements and the first-person engineering write-up are linked here.
 
-- [Work record](https://buddywhitman.vercel.app/work-record): Dated roles, projects, research, code, and education.
-- [Writing](https://buddywhitman.vercel.app/blog)
-- [Resume](https://buddywhitman.vercel.app/resume)
-- [Contact](https://buddywhitman.vercel.app/contact)
-- [About and experience](https://buddywhitman.vercel.app/about)
-- [ORCID](https://orcid.org/0000-0003-4078-1780)
+- [Engineering work samples](https://buddywhitman.tech/work): Contributions, dates, scope and primary sources for engineering and research work.
+- [Work samples in JSON](https://buddywhitman.tech/work.json): The same entries with absolute source links, author identity and publication or project status.
+
+- [Résumé](https://buddywhitman.tech/resume): Dated projects, publications, recognition, experience and education.
+- [Software](https://buddywhitman.tech/software): Applied AI, job search infrastructure, voice systems and document processing.
+- [Hardware](https://buddywhitman.tech/hardware): Solar EV controls, embedded measurement and FPGA design.
+- [Open source](https://buddywhitman.tech/open-source): Public releases, packages and upstream pull requests.
+- [Talks](https://buddywhitman.tech/talks): Public slides and event material.
+
+## Writing
+
+- [Engineering and research articles](https://buddywhitman.tech/blog): First-person notes on deployed systems, measurement and experimental design.
+- [RSS feed](https://buddywhitman.tech/rss.xml): Article titles, dates and summaries.
+
+## Contact
+
+- [GitHub](https://github.com/buddywhitman): Source code and upstream contributions.
+- [LinkedIn](https://www.linkedin.com/in/buddywhitman): Professional profile.
+- [About](https://buddywhitman.tech/about): Education and professional background.
+- [Contact](https://buddywhitman.tech/contact): Applied AI and embedded systems work, paid predoc or research engineering roles from July to September 2027, and funded graduate research.

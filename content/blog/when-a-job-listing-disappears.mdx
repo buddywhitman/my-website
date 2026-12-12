@@ -1,20 +1,31 @@
 ---
-title: "When a job listing disappears"
+title: "The careers page is empty. Should the job alert disappear?"
 date: "2026-12-08"
-description: "A job search tool needs to distinguish a removed listing from an employer site it could not read."
+updated: "2026-12-10"
+description: "What scaling Employed taught me about employer source coverage, listing identity and freshness in a job index."
 tags: ["Job search", "Data systems", "MCP"]
 ---
 
-Suppose a job shows up on an employer site on Tuesday. On Wednesday, your fetch returns an empty page. Did the employer close the job, did the search move to a second page, or did the site fail to load? The person who was working on an application needs a different answer in each case.
+Say you got an alert for a job yesterday. This morning the employer's board returns an empty page. Should I take the role out of your saved search? What if every other role at that company vanished at exactly the same minute? What if the application form still opens?
 
-The [Employed MCP package](https://www.npmjs.com/package/employed-mcp) exposes a job search to an assistant. These are design notes on the underlying problem, not a claim about which checks the package does today.
+While building Employed I learned how much product behavior hides in that word “empty.” An employer can close a requisition, a scraper can miss the second page, or an applicant tracking system can send a perfectly successful HTTP response containing a new layout. Those outcomes all look like an empty list by the time they reach a careless database update. For the person deciding whether to spend an evening on an application, they mean different things.
 
-## Record what you saw
+## Count the boards as well as the jobs
 
-I would keep the employer's listing URL, its identifier if one is available, and the last time the listing appeared in a successful fetch. Then I would record the outcome of each later attempt separately. A timeout does not change the last observed listing. A successful run that reaches every page but no longer finds the listing is stronger evidence that it was removed. An explicit closure message at the listing's URL is stronger still.
+One snapshot in my project notes had 616,381 postings on the index. Of those, 566,198 had been reconfirmed in the preceding seven days. That's about 92 percent. The remaining 50,183 are where I'd start asking questions. They aren't automatically closed. We know something specific about them, which is how long it has been since we successfully observed them. A later profile put the index above 700,000 listings. Neither total tells you whether the board for the one employer you want worked this morning.
 
-Dates need the same treatment. The day a tool first saw a job is not necessarily the day it was posted. When the employer does not supply a posting date, show the observation date under its own name.
+I would display board health beside job freshness when investigating a drop. Count employers attempted, employers completely fetched, explicit closures, new jobs and jobs carried forward after a failed check. A large employer opening a new office can hide a small adapter quietly losing every role it serves. Counting boards gives the smaller employer a vote in the health report.
 
-## Pass uncertainty through the interface
+## Follow one requisition through a bad day
 
-An assistant should be able to say “last seen Tuesday” instead of choosing between “open” and “closed.” That requires the API to return the source and the date along with any status it reports. A clean answer is not the same thing as a certain one. A link back to the employer lets the person decide how much to rely on it before they spend an hour applying.
+Consider a board that returned pages one through four yesterday. Today page two times out. The scraper already has the first twenty rows. It can safely update their last-seen times. It has no basis for marking the jobs on pages three and four closed. For removals I want the importer to know whether it completed the scope it set out to fetch. A job hidden by a location filter is outside that scope too.
+
+Now suppose tomorrow's run succeeds and the job returns under a different title. An employer-provided requisition ID is useful here. Keep the source board attached to the ID, since two employers can both have requisition 104. Save the old title and URL as observations. A user who bookmarked the role should be able to follow the change. An ATS migration that replaces all the identifiers is harder. I'd rather investigate a batch of uncertain matches than silently attach someone's application history to another role.
+
+The test I like for this is tiny. Give a fixture two pages with a known job on the second. Run a complete import, a partial import, a complete import with a renamed job and finally an explicit closure. Check the saved search and alert behavior after each step. Checking only the database row misses the duplicate notification the reader actually experiences.
+
+## Read your own product through a second client
+
+Employed exposes listings through a site, an API, a CLI and an MCP server. A freshness flag is worth very little if one client drops it or translates “unspecified” into “remote.” I'd take one ambiguous role and follow it across all four. Does the location stay unspecified? Is the employer link the same? Can a person see the last successful observation before applying?
+
+For operators, the most valuable link on a suspicious listing is often the original employer page. For job seekers, the most valuable sentence can be as plain as “We last saw this role on Tuesday.” It gives them enough information to decide whether to try the application link. It also gives me a claim that the next crawl can genuinely improve. [Employed](/resume#employed)

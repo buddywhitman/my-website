@@ -32,7 +32,7 @@ async function run() {
     const description = data.description || '';
     const tags = data.tags || [];
     const slug = path.basename(filePath, path.extname(filePath));
-    const postUrl = `https://buddywhitman.vercel.app/blog/${slug}`;
+    const postUrl = `https://buddywhitman.tech/blog/${slug}`;
 
     if (!title) {
       log(`No title found in frontmatter of ${filePath}. Skipping.`, 'ERROR');
@@ -117,7 +117,7 @@ async function postToMedium(title, content, tags, canonicalUrl) {
     body: JSON.stringify({
       title,
       contentFormat: 'markdown',
-      content: `# ${title}\n\n${content}\n\n*Originally published at [buddywhitman.vercel.app](${canonicalUrl}).*`,
+      content: `# ${title}\n\n${content}\n\n*Originally published at [buddywhitman.tech](${canonicalUrl}).*`,
       tags,
       canonicalUrl,
       publishStatus: 'draft' // Submits as draft so you can review before publishing

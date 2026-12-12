@@ -1,0 +1,30 @@
+---
+title: "When a better-looking diagnostic means a worse causal estimate"
+date: "2026-12-10"
+description: "What 4,900 simulations taught me about hidden regimes, causal estimates and the limits of an air-quality benchmark."
+tags: ["Causal inference", "Time series", "Research methods"]
+---
+
+One of the strangest plots in my causal inference project looked, at first glance, like good news. As I made a hidden state harder to recover, the smallest eigenvalue of a matrix used in the estimate went up. Across one sweep it went from roughly 0.0028 to 0.199. If you've spent time worrying about unstable inversions, the second number looks much more comfortable. The experiment that produced it had just made the data worse.
+
+The question came from hourly air-quality series. Imagine two persistent weather regimes. A pollutant can have a different distribution in each, and the outcome you're studying can shift with the weather as well. You observe some weather measurements. You don't get the state's true label printed next to every hour. An HMM can give each hour a probability of belonging to a regime. The trouble begins when the rest of the analysis starts treating the inferred groups as if someone had measured them.
+
+## A diagnostic you can break on purpose
+
+Start with simulated states so the labels and treatment effect are known. Fit the downstream estimator with the true labels. Next, mix some hours into the wrong groups while holding the outcomes and treatment observations fixed. Plot the estimation error next to the matrix diagnostic. This isolates the part of the pipeline you can ordinarily only argue about.
+
+Mixing can create variation in a group that previously had very little. To the matrix, that variation looks like more information. Some of it comes from comparing observations generated under different conditions. More numerical separation can therefore arrive alongside a larger causal error. In our factorial study there were 4,900 runs. Across 42 settings the analytical bias prediction was within two percent of the simulated displacement. That exercise helped me distinguish a mechanism from an unlucky seed.
+
+## Give the posterior two different jobs
+
+A probability of 0.7 for a state can do at least two things in an estimating pipeline. It can help predict treatment and outcome while learning nuisance functions. It can also weight an observation's contribution to a state-specific score. Both choices sound like reasonable ways to express uncertainty. They change different parts of the calculation.
+
+I kept the earlier posterior-weighted design as an ablation and conditioned the nuisance predictions on the posterior in the revised estimator. That change did well in our synthetic frontier and in the city benchmark. The reason I kept the earlier version is practical. If a result depends on moving the probabilities from weights to features, a comparison against a pooled baseline alone won't tell the next person how to reproduce it.
+
+I also corrected the uncertainty calculation to use the derivative and centered score of the equation the estimator actually solves. In a mixture, estimating how often a regime occurs adds another source of variation. Treating those proportions as fixed answers a narrower uncertainty question. I would check that choice before interpreting a particularly tidy confidence interval.
+
+## What I'd ask for with a new time series
+
+Keep neighboring hours out of opposite training and evaluation folds. Use blocks with a gap, report how you chose the gap and inspect how the result moves when the gap grows. Then run a semi-synthetic test on the same hourly grid. We used observations from Delhi, Mumbai, Bengaluru and Kolkata to retain familiar persistence and seasonality while supplying an effect that could be scored.
+
+Finally, separate the plot where the effect is known from the one estimated on observational data. The former can tell you how often an interval missed. The latter can reveal sensitivity to a choice of proxy or time window. It cannot announce its own coverage. If all I had were the eigenvalue and an attractive city plot, I'd still want the small experiment where making the labels worse made the matrix look better. [Research and manuscript details](/research)

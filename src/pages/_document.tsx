@@ -54,7 +54,6 @@ class MyDocument extends Document {
       <Html lang="en">
         <Head>
           <meta name="application-name" content={APP_NAME} />
-          <meta name="robots" content="all" />
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta
             name="apple-mobile-web-app-status-bar-style"
@@ -63,24 +62,13 @@ class MyDocument extends Document {
           <meta name="apple-mobile-web-app-title" content={APP_NAME} />
           <meta name="format-detection" content="telephone=no" />
           <meta name="mobile-web-app-capable" content="yes" />
-          <meta
-            name="description"
-            content="Pulkit Kumar - Reliable AI Infrastructure & Safety-Critical Embedded Systems. Founding Engineer at Fettle. Specialized in safety-critical systems, AI inference, and production hardware."
-          />
           <meta name="theme-color" content="#FFFFFF" />
           <meta
             name="google-site-verification"
             content="0_OaGchPmWPm4Es55g9khnm9XPgy0nWp2jO2xoAkZGQ"
           />
           <meta name="rating" content="general" />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="196x196"
-            href="/favicon-196.png"
-          />
-          <link rel="apple-touch-icon" href="/apple-icon-180.png" />
-          <meta name="/apple-mobile-web-app-capable" content="yes" />
+          <link rel="icon" type="image/webp" href="/16.webp" />
           <link rel="manifest" href="/manifest.json" />
         </Head>
         <body>

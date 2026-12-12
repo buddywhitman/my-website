@@ -13,13 +13,19 @@ export function ColorModeProvider(props: ThemeProviderProps) {
   )
 }
 
+// Use the server snapshot for the first paint, including when the system prefers light.
+const subscribe = () => () => {};
+const hydrated = () => true;
+const serverSnapshot = () => false;
+
 export function useColorMode() {
+  const mounted = React.useSyncExternalStore(subscribe, hydrated, serverSnapshot);
   const { resolvedTheme, setTheme } = useTheme()
   const toggleColorMode = () => {
     setTheme(resolvedTheme === "light" ? "dark" : "light")
   }
   return {
-    colorMode: resolvedTheme,
+    colorMode: mounted ? resolvedTheme : undefined,
     setColorMode: setTheme,
     toggleColorMode,
   }

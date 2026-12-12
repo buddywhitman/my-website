@@ -3,7 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 
 import type { PostFrontmatter } from "../types/blog";
-import { newestFirst } from "../data/public-work";
+
 
 const BLOG_PATH = path.join(process.cwd(), "content/blog");
 
@@ -36,5 +36,5 @@ export const getAllPosts = () => {
     };
   });
 
-  return newestFirst(posts);
+  return posts.sort((a,b) => (b.updated ?? b.date).localeCompare(a.updated ?? a.date) || b.date.localeCompare(a.date));
 };

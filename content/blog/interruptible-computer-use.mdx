@@ -1,0 +1,30 @@
+---
+title: "What should survive when you interrupt a desktop agent?"
+date: "2026-12-10"
+description: "The evaluation plan for my undergraduate thesis proposal on correcting computer use agents mid-task."
+tags: ["Computer use agents", "HCI", "Research design"]
+---
+
+“Move the June invoices into Accounts. Sorry, into Accounts *for review*.” A human working beside you might pause with the files selected and point at the two folders. A desktop agent might already have moved three files. A progress spinner doesn't tell you which situation you're in. Saying “stopped” doesn't tell you either.
+
+This is the example I keep coming back to in my undergraduate thesis proposal. I want to build a computer interface that takes ordinary speech and pointing seriously, including the part where people change their minds halfway through a sentence. The design is still a proposal. Here's the experiment I'd run before deciding that the project needs a faster model, a cache or another sensor.
+
+## Make a stop observable
+
+Give the task a disposable directory with six files, two plausible destinations and a manifest of their original locations. Script a correction at three points. In the first run, the agent has selected the files but hasn't dispatched a move. In the second, the move request has been dispatched but the application hasn't confirmed it. In the third, some files have reached their destination. Use the manifest to score the final state, including unrelated files.
+
+The middle run is the interesting one. The model can stop generating immediately and the application can still complete an operation. If the interface promises that everything stopped when it stopped drawing text, it has made a claim about another process. I would have the interface acknowledge the interruption, show the last confirmed change and reconcile the outstanding operation before retrying. A person should be able to see why the next action is taking a moment.
+
+An example trace might say that at interruption the agent knew six files were selected. A later acknowledgment says three moved. The correction changes the destination, so the original selection is still informative, the old destination is obsolete and the current location of each file needs checking. That's a concrete case for retaining some work and throwing some away. No assumption about how a model stores its attention cache is needed to test it.
+
+## Measure the first *correct* action
+
+I would log when the correction began, when the system recognized it, when obsolete work stopped being dispatched, when the user saw the acknowledgment, and when the first action consistent with the revised request completed. An interface that replies “of course” in 100 milliseconds and then spends five seconds moving invoices to the wrong folder should look bad on this trace.
+
+For a user study, I'd pair the trace with a plain question before revealing the manifest. “Where do you think the first three files are?” A person can eventually get all six into the right folder while having no idea what happened. That gap matters if we're asking people to trust the interface with their own desktop. I'd also count repeated instructions and manual repairs so the system can't improve its completion time by quietly passing work back to the participant.
+
+## Which baseline gets to point?
+
+A conventional mouse and keyboard condition gives the task a useful floor. Voice alone tests how much pointing helps resolve the intended folder. To evaluate a runtime optimization, I'd give two versions of the agent the same model, tools, input events and resource budget, then turn that one mechanism on or off. Otherwise a better microphone or a different prompt can get credit for a scheduling idea.
+
+I haven't picked the optimization yet. If the trace says most of the delay sits in application acknowledgment, a faster prefill path buys very little. If most time disappears rebuilding a view whose relevant parts haven't changed, selective reuse has an experiment to earn its place. I want the first deliverable to be that six-file task and an inspectable trace. Someone else should be able to replay the interruption and disagree with my explanation of where the time went. [Undergraduate research proposal](/resume#cua-thesis)

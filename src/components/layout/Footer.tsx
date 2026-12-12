@@ -1,4 +1,4 @@
-import { Box, Flex, Link as ChakraLink, Text, Container, HStack } from "@chakra-ui/react";
+import { Flex, Link as ChakraLink, Text, Container, HStack } from "@chakra-ui/react";
 import Link from "next/link";
 
 const Footer = () => {
@@ -29,7 +29,7 @@ const Footer = () => {
           </Text>
         </Flex>
 
-        <HStack gap="5">
+        <HStack as="nav" aria-label="Footer" maxW="full" flexWrap="wrap" gap="5">
           {[
             { label: "software", href: "/software", external: false },
             { label: "hardware", href: "/hardware", external: false },
@@ -45,6 +45,7 @@ const Footer = () => {
               _hover: { color: "var(--accent)" },
               transition: "color 200ms ease",
               textDecoration: "none",
+              whiteSpace: "nowrap" as const,
             };
 
             if (external) {

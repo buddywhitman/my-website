@@ -17,7 +17,7 @@ const Page404 = () => {
           This thread doesn&apos;t exist.
         </Text>
         <Text color="var(--synced-muted)" maxW="36ch" mx="auto" mb="10" fontSize={{ base: "sm", md: "md" }}>
-          The page you went looking for wandered off — or never existed. Happens to the best of us.
+          This page may have moved. My résumé is a good place to look for a project or paper.
         </Text>
         <Link href="/" className="press-btn"
           style={{ fontFamily: "'Space Grotesk','Inter',sans-serif", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", fontSize: "0.78rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "10px", background: "var(--accent)", color: "#fff", padding: "16px 32px", borderRadius: "9999px" }}>

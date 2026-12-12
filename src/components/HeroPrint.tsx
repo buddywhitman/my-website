@@ -1,10 +1,13 @@
-import { useEffect, useRef } from "react";
+import { HeroSound } from "./HeroSound";
+import { capturePrint } from "./printMask";
+import { useEffect } from "react";
+import { usePrintRipples } from "./usePrintRipples";
 import styles from "./HeroPrint.module.css";
 
 const inks = ["#b43e75", "#ae483c", "#287f79", "#5462a1", "#247e9b"];
 
 export default function HeroPrint() {
-  const ref = useRef<HTMLCanvasElement>(null);
+  const ref = usePrintRipples();
 
   useEffect(() => {
     const canvas = ref.current;
@@ -44,6 +47,7 @@ export default function HeroPrint() {
           ctx.stroke();
         }
       }
+      capturePrint(canvas);
     };
 
     const observer = new ResizeObserver(print);
@@ -51,5 +55,5 @@ export default function HeroPrint() {
     return () => observer.disconnect();
   }, []);
 
-  return <canvas ref={ref} className={styles.print} aria-hidden="true" />;
+  return <><canvas ref={ref} className={styles.print} aria-hidden="true" /><HeroSound kind="home" /></>;
 }

@@ -1,0 +1,28 @@
+---
+title: "Who gets the last ticket when 5,000 people click?"
+date: "2026-12-10"
+description: "A reservation benchmark with 5,000 buyers, the inventory invariant it tests, and what happens after checkout times out."
+tags: ["Concurrency", "Redis", "Event ticketing"]
+---
+
+Suppose two friends each want the last pair of tickets. Both screens say two are available. Both buyers press reserve. Each server reads two, decides the request is valid and subtracts two. Telling either buyer to refresh the page a moment earlier would have done nothing. The decision and the deduction have to agree about the same inventory at the same instant.
+
+I built ticketing infrastructure for Guaq Events. The benchmark I find worth sharing is small enough to repeat locally. We gave Redis 1,000 tickets, submitted orders for one to four tickets from 5,000 simulated buyers and compared a naive check followed by a decrement with the reservation script used by the project. Across three trials per implementation, the naive version oversold by 6.7 to 14.9 percent. The Lua version oversold zero in those trials. That last sentence has a boundary. We exercised reservations against Redis. Nobody took out a credit card.
+
+## Count tickets before timing requests
+
+For a useful load test I want the initial capacity, the quantity on every accepted order and the remaining inventory. Sum the accepted quantities. Add what remains. The answer should be the capacity you started with. Counting successful requests alone won't catch a mistake in the quantity on a four-ticket order. Counting database errors won't help either. Two individually successful writes can be exactly how the system loses.
+
+During a burst the client may see a long wait followed by “sold out.” That's a legitimate business outcome. I'd keep it separate from timeouts and infrastructure failures in the test report. I also want the client-side clock. At 200 concurrent requests our measured p99 reservation latency was around 269 to 324 milliseconds for the atomic script versus 409 to 428 for the naive path. Those numbers describe this harness and its queues. Changing the concurrency or moving the client across a region changes what you're timing.
+
+## The checkout that succeeds twice
+
+The next experiment I'd run starts with a single buyer. Let the server reserve two tickets and then drop the response before the browser receives it. The browser has a reasonable reason to retry. An atomic inventory operation can still sell the same person four tickets if a retry looks like a fresh order. That's a different bug from overselling. The capacity check can pass every time while the buyer still gets the wrong result.
+
+I'd give the logical checkout an identifier, keep its original quantity with the outcome, and have retries ask about that same checkout. Changing the quantity under an old identifier should be a visible conflict. Next I'd make payment confirmation arrive after the reservation expires. Which side owns the tickets at that point? Decide what the customer sees and what the operator can reconcile before calling the webhook implementation finished.
+
+## What to take into a launch review
+
+Write down the objects whose histories you need to reconstruct after the event. A reservation has a quantity, an owner and a lifetime. A payment has an external reference and its own timeline. An issued ticket has a separate identity. A single boolean called “success” is a poor substitute for all three. I'd ask an engineer on another team to explain a timed-out checkout using only the events we plan to retain.
+
+The burst benchmark earns its place because it makes one costly mistake easy to reproduce and easy to recognize afterward. I would keep it in the suite alongside the much less glamorous single-buyer retry. One protects the last two tickets in the room. The other protects the person who was buying them.

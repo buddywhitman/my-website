@@ -1,0 +1,28 @@
+---
+title: "What should an OCR worker do when page nine fails?"
+date: "2026-12-10"
+description: "How to recover a bilingual PDF translation job without redoing the expensive pages or silently shipping an incomplete document."
+tags: ["Document processing", "OCR", "Distributed systems"]
+---
+
+Take a scanned circular with a fee table on page nine. Eight pages have made it through translation when the provider rate-limits the next request. If the worker restarts the document from the beginning, you pay for eight good pages again. If it skips the failed page and publishes what it has, a reader may never know the fee table existed. The second failure can look like a very successful job on a throughput chart.
+
+At DCPR I built a pipeline for scanned regulatory material. The inputs included government resolutions and real-estate circulars in Marathi, Hindi and English. At Teachafy I maintained and improved the pipeline and published the package. It watched a Drive folder or a storage bucket, processed pages independently, rendered the translated Markdown back into PDF and assembled the result. That history explains a choice that might otherwise seem excessive for a document converter. The input, the unit of expensive work and the thing you deliver have three different boundaries.
+
+## Split the bill where you can retry it
+
+A page is a sensible unit for OCR and translation. It has a stable position in a particular version of the source document. If page nine fails, pages one through eight can still be useful. The document is the unit a reader cares about. It needs to arrive once, in the right order, with all its pages. Letting each worker announce a finished document when its own queue is empty confuses those two jobs.
+
+For a new deployment, I'd begin with an input manifest containing the source version and expected page count. Each page result should point back to that version and its position. A new scan uploaded under the same filename mustn't inherit previously translated pages from the old scan. This matters particularly for circulars. A replacement file can look almost identical while changing exactly the number somebody opened it to check.
+
+## Two workers can share a problem they can't see
+
+Scaling workers helps only while the expensive dependency still has room. If eight replicas independently believe they can use the full provider allowance, adding a ninth can turn a slow queue into a fleet of synchronized retries. The project used global rate limiting for the page calls. On a dashboard I'd track accepted provider requests and successfully assembled documents beside worker count. If replicas increase while completions stall and retries rise, the next adjustment probably belongs at admission.
+
+I would test recovery by deliberately terminating a worker after it writes a translated page but before it marks its job complete. The replacement worker has to decide whether that output is reusable. Then I would kill the assembler after it writes a final PDF but before it acknowledges completion. It's the same timing window at a different layer. Compare the final page sequence and count external deliveries as well as successful tasks.
+
+## Read the output like someone who needs the table
+
+A PDF opening successfully is a weak end-to-end assertion. Choose a document with a header shared across pages, a table that wraps and a mix of numerals and scripts. Compare the page containing the amount with the scan. Can a reviewer trace a sentence back to its source page? Did the units survive? Does an unreadable stamp remain visibly uncertain? For a regulatory document I would make that manual comparison part of evaluating any model or prompt change.
+
+The question I'd put on the operations dashboard is “Which input documents have all of their expected pages available to a reader?” A minute spent retranslating a good page costs money. A missing page someone relies on costs something harder to measure. A durable page boundary and a document-level completion check let the system recover without forcing that choice. [Published pipeline source](https://github.com/buddywhitman/dist-gcs-pdf-processing)

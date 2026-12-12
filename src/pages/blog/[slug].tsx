@@ -13,12 +13,11 @@ import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
 import { serialize } from "next-mdx-remote/serialize";
 import { MDXRemote } from "next-mdx-remote";
 import type { MDXRemoteSerializeResult } from "next-mdx-remote";
-import { NextSeo } from "next-seo";
 
 import { getPostBySlug, getSlugs } from "lib/mdx";
 import type { PostFrontmatter } from "types/blog";
-import SchemaMarkup from "components/SchemaMarkup";
-import Layout from "components/layout";
+import Link from "next/link";
+import { displayDate } from "data/public-work";
 
 const components = {
   h1: (props: any) => <Heading as="h1" size="3xl" my={8} {...props} />,
@@ -54,39 +53,10 @@ interface PostPageProps {
 }
 
 const PostPage: NextPage<PostPageProps> = ({ source, frontmatter }) => {
-  const blogSchema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: frontmatter.title,
-    description: frontmatter.description,
-    datePublished: frontmatter.date,
-    author: {
-      "@type": "Person",
-      name: "Pulkit Kumar",
-    },
-    keywords: frontmatter.tags.join(", "),
-  };
-
   return (
-    <>
-      <NextSeo
-        title={frontmatter.title}
-        description={frontmatter.description}
-        openGraph={{
-          title: frontmatter.title,
-          description: frontmatter.description,
-          type: "article",
-          article: {
-            publishedTime: frontmatter.date,
-            authors: ["Pulkit Kumar"],
-            tags: frontmatter.tags,
-          },
-        }}
-      />
-      <SchemaMarkup data={blogSchema} />
-      <Box maxW="container.md" mx="auto" py={12} px={4}>
+      <Box as="article" maxW="container.md" mx="auto" py={12} px={4}>
         <VStack align="start" gap={6} mb={12}>
-          <HStack gap={2}>
+          <HStack gap={2} flexWrap="wrap" maxW="100%">
             {frontmatter.tags.map((tag) => (
               <Badge
                 key={tag}
@@ -102,19 +72,17 @@ const PostPage: NextPage<PostPageProps> = ({ source, frontmatter }) => {
             {frontmatter.title}
           </Heading>
           <Text color="fg.muted" fontSize="lg">
-            {new Date(frontmatter.date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
+            <ChakraLink asChild><Link href="/about">Pulkit Kumar</Link></ChakraLink>{" · "}
+            <time dateTime={frontmatter.date}>{displayDate(frontmatter.date)}</time>
+            {frontmatter.updated && <>{" · Updated "}<time dateTime={frontmatter.updated}>{displayDate(frontmatter.updated)}</time></>}
           </Text>
         </VStack>
 
         <Box className="mdx-content">
           <MDXRemote {...source} components={components} />
         </Box>
+        <ChakraLink asChild color="brand.500"><Link href="/blog">All writing</Link></ChakraLink>
       </Box>
-    </>
   );
 };
 
@@ -131,13 +99,15 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-  const { content, frontmatter } = getPostBySlug(params?.slug as string);
+  const slug = params?.slug as string;
+  const { content, frontmatter } = getPostBySlug(slug);
   const mdxSource = await serialize(content);
 
   return {
     props: {
       source: mdxSource,
       frontmatter,
+      slug,
     },
   };
 };

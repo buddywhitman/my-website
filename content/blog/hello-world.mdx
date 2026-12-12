@@ -1,33 +1,31 @@
 ---
-title: "Building Real-time Voice AI Agents"
+title: "The hospital phone answered. Why was it still silent?"
 date: "2026-05-01"
-description: "Exploring the architecture and challenges of building low-latency voice-to-voice AI agents using WebSockets and the latest LLMs."
-tags: ["AI", "WebSockets", "Voice", "Next.js"]
+updated: "2026-12-10"
+description: "What changed when we brought hospital call routing onto LiveKit, SIP and Asterisk, and how I would measure latency and handoffs."
+tags: ["Voice AI", "Production engineering", "Healthcare"]
 ---
 
-# Building Real-time Voice AI Agents
+Four seconds is a long time to hold a phone to your ear after somebody has picked up. You might say hello twice. The second hello is then the first thing the speech recognizer hears, just as the agent starts its greeting. Before the caller has even asked for an appointment, both ends of the call have good reason to think the other has interrupted.
 
-The landscape of human-computer interaction is shifting rapidly. With the advent of ultra-low latency models, we can now build voice agents that feel truly conversational.
+At Fettle I moved a hospital calling service from a managed prototype to LiveKit and SIP. One worker handled inbound calls and outbound campaigns in English, Hindi and Telugu. Our incident notes put the first greeting at roughly four seconds before the changes and under 800 milliseconds afterward. There are two details I wish every résumé bullet about that number had room for. The machine had 4 GB of memory, and the thing we timed was the greeting. A subsequent turn that needs a doctor lookup has a different budget.
 
-## The Architecture
+## Find the part where nobody is speaking
 
-A typical real-time voice agent involves several components working in harmony:
+Draw the first call after a deploy and the next call on the same worker. Mark when the trunk connects, when the worker receives the room, when the speech services are ready and when audio actually starts playing. If you mark the first text token as the end, you've quietly given yourself credit for a response the caller can't hear. If you time only the second call, you've made the person who called first disappear.
 
-1.  **Voice Activity Detection (VAD)**: Detecting when the user starts and stops speaking.
-2.  **Speech-to-Text (STT)**: Converting audio streams into text.
-3.  **Large Language Model (LLM)**: Processing the text and generating a response.
-4.  **Text-to-Speech (TTS)**: Converting the response back into audio.
+We found a three-second delay in the echo cancellation path. We also prewarmed the speech and language components per process and opened provider connections earlier. It would be easy to assign the whole improvement to the most interesting model change. The waiting period alone was nearly as long as the original greeting. For a similar system I would first replay a call with a fixed greeting. If even that greeting is late, the booking prompt can wait.
 
-```typescript
-const socket = new WebSocket("wss://api.voice-agent.ai/v1/stream");
+Memory enters the experiment as soon as you run two calls. Warming resources once in a worker has a different cost from warming them in each room. On a small host I want to see the resident memory after the first call, the peak with overlapping calls, and what stays allocated when both hang up. A fast single call is a surprisingly poor load test.
 
-socket.onopen = () => {
-  console.log("Connected to Voice AI Agent");
-};
-```
+## A phone call that never acquired a room
 
-## Challenges
+The campaign worker had another bug with an almost boring explanation. Starting a call consumed a concurrency slot. Ending the room returned the slot. A failure at the trunk could stop the call before a room existed. There was nothing to emit the event we were waiting for. Enough failed attempts could leave a campaign sitting still while the dashboard suggested that the workers were busy.
 
-Latency is the biggest hurdle. To achieve a "natural" feel, the round-trip time needs to be under 500ms. This requires optimized streaming protocols and edge computing.
+I replaced the shared counter with an expiring Redis key for each call. The key gave us something concrete to inspect when dispatch stalled. It also made a crashed worker's claim expire. The expiry in that implementation was ten minutes. Anyone reusing the design should compare the expiry with actual call duration. If a call can outlive its lease, renewal and ownership checks belong in the design. Otherwise the next worker gets a slot while the first caller is still talking.
 
-Stay tuned for more deep dives into the world of AI!
+## The three calls I'd make after a deploy
+
+I'd dial once into a cold worker and listen on a real phone. Then I'd deliberately fail an outbound attempt before a room opens and check that another job eventually starts. Finally I'd interrupt a booking readback with a different date and inspect the appointment system afterward. Transcripts are useful evidence for the last test, but two perfectly polite confirmations can still represent two appointments.
+
+Those calls exercise three different promises we make to someone on the other end. They should hear us, they should be able to reach us tomorrow, and the booking they leave with should be the one they meant to make. Each promise has a place to measure it. Only the first fits into the 800 millisecond figure. [Fettle project details](/resume#fettle-voice)

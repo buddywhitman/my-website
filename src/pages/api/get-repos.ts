@@ -1,5 +1,4 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { QueryData } from "../../types/typed_data";
 
 const GITHUB_TOKEN = process.env.GITHUB_PA;
 
@@ -31,11 +30,13 @@ const query = `
       repositories(
         first: 100
         orderBy: { field: STARGAZERS, direction: DESC },
-        ownerAffiliations: OWNER
+        ownerAffiliations: OWNER,
+        privacy: PUBLIC
       ) {
         nodes {
           nameWithOwner
           description
+          pushedAt
           createdAt
           stargazerCount
           url
@@ -59,6 +60,7 @@ const query = `
       ) {
         nodes {
           description
+          pushedAt
           createdAt
           nameWithOwner
           url
@@ -117,6 +119,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       );
     }
 
+    if (js.repositoriesContributedTo?.nodes) {
+      js.repositoriesContributedTo.nodes = js.repositoriesContributedTo.nodes.filter(
+        (repo: { isPrivate?: boolean } | null) => repo && repo.isPrivate === false
+      );
+    }
+
     res.status(200).send({ status: true, data: js });
   } catch (error) {
     console.error("Fetch failed", error);
@@ -138,6 +146,7 @@ async function fallbackRestApi(res: NextApiResponse) {
       nameWithOwner: r.full_name,
       description: r.description || "",
       createdAt: r.created_at,
+        pushedAt: r.pushed_at,
       stargazerCount: r.stargazers_count || 0,
       url: r.html_url,
       isFork: r.fork,
@@ -146,20 +155,10 @@ async function fallbackRestApi(res: NextApiResponse) {
       licenseInfo: r.license ? { name: r.license.name, nickname: r.license.spdx_id, url: r.license.url } : null,
     }));
 
-    const mockData = {
-      repositories: { nodes: formattedNodes },
-      repositoriesContributedTo: { nodes: formattedNodes },
-      organizations: { totalCount: 2 },
-      contributionsCollection: {
-        contributionCalendar: { totalContributions: 480 },
-        totalCommitContributions: 320,
-        totalPullRequestContributions: 24,
-        totalIssueContributions: 12,
-        totalRepositoryContributions: 8,
-      }
-    };
-
-    return res.status(200).send({ status: true, data: mockData });
+    return res.status(200).send({
+      status: true,
+      data: { repositories: { nodes: formattedNodes } },
+    });
   } catch (err) {
     return res.status(200).send({ status: false, data: null });
   }
