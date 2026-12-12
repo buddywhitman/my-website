@@ -220,3 +220,26 @@ html.light canvas[class*="_print"] { filter:saturate(1.22) contrast(1.12); }
   }
   .about-intro p { margin-top: 1.5rem; }
 }
+
+.about-film { max-width: 76rem; margin: 0 auto 5rem; color: var(--synced-text); }
+.about-film img { display:block; width:100%; height:auto; }
+.about-film figcaption { font: .74rem/1.6 system-ui,sans-serif; letter-spacing:.05em; margin-top:.65rem; color:var(--synced-muted); }
+.film-wide img { aspect-ratio:2.25; object-fit:cover; object-position:50% 63%; }
+.film-sequence, .film-cut { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(2rem,7vw,7rem); align-items:center; margin:clamp(3rem,7vw,7rem) auto; max-width:62rem; }
+.about-film h2 { font:italic 600 clamp(2.8rem,6vw,6rem)/.95 "EB Garamond",Georgia,serif; margin-bottom:1.5rem; }
+.about-film p { font-size:clamp(1rem,1.5vw,1.22rem); line-height:1.65; max-width:46ch; }
+.film-sequence p { margin-bottom:2rem; }
+.film-cut { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+.film-cut a { color:var(--accent); }
+@media(max-width:700px) {
+  .film-sequence,.film-cut { grid-template-columns:minmax(0,1fr); gap:2rem; }
+  .film-wide img { aspect-ratio:1.6; }
+}
+
+.film-coda { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:center; gap:clamp(2rem,8vw,8rem); max-width:65rem; margin:6rem auto; }
+.film-coda h2 { margin:1.5rem 0 .6rem; }
+.film-coda a { color:var(--accent); }
+@media(max-width:700px) {
+  .film-coda { grid-template-columns:minmax(0,1fr); margin:4rem auto; }
+  .film-coda > div { width:84%; }
+}

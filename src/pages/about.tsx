@@ -4,6 +4,7 @@ import { experience } from "data/profile";
 import { archives, displayDate, publicWork } from "data/public-work";
 import { Box, Heading, Text, Flex, Link, HStack, Badge } from "@chakra-ui/react";
 import Image from "next/image";
+import NextLink from "next/link";
 import MotionBox from "components/motion/Box";
 import { Education } from "components/ProfileTimeline";
 import { WorkList } from "components/WorkArchive";
@@ -18,14 +19,31 @@ export default function About() {
                 <Link href="https://guaqai.me" color="var(--accent)">Guaq AI</Link>, where I built Employed and worked on model serving and data infrastructure.</p>
       </div>
     </header>
-    <div className="portrait-spread about-workshop">
-      <figure className="about-photo"><Image src="/talks-hardware-portrait.webp" alt="Pulkit at the lectern during his open hardware talk" width={720} height={920} /><figcaption>Open-source hardware · Manipal Open Source Society</figcaption></figure>
+    <section className="about-film" aria-labelledby="solar-story">
+      <figure className="film-wide">
+        <Image src="/about/campus.webp" width={1560} height={1040} sizes="(max-width: 1200px) 100vw, 1200px" alt="A low solar race car in profile outside Manipal Institute of Technology" />
+        <figcaption>SolarMobil Manipal · Team archive</figcaption>
+      </figure>
+      <div className="film-sequence">
+        <div>
+          <h2 id="solar-story">From the driver’s seat</h2>
+          <p>From the pavement, you can see the whole car in a glance. The driver gets a different view. Part of my job at SolarMobil was writing the firmware for the display inside the cockpit.</p>
+        </div>
+        <figure><Image src="/about/bench.webp" width={1280} height={960} sizes="(max-width: 700px) 92vw, 500px" alt="Laptop, circuit boards and loose displays laid out on the electronics bench" /><figcaption>The display, before it went into the car.</figcaption></figure>
 
-      <figure className="about-slide"><a href="/docs/Open-Source-Hardware.pdf#page=8"><Image src="/arduino-stm32-slide.webp" alt="My workshop slide comparing an LED blink in Arduino IDE and STM32CubeIDE" width={1280} height={720} /></a><figcaption>From my workshop slides · <a href="/docs/Open-Source-Hardware.pdf#page=8">Open slide 8 ↗</a></figcaption></figure>
-    </div>
-    <div className="about-studies evidence-page">
-      <p>At SolarMobil, I worked on the driver display and race telemetry. At Fettle, I spent much of my time trying to make hospital phone calls respond sooner and recover when a service failed. My undergraduate research has given me a chance to ask a related question in a more controlled setting. How do you tell whether the signal reaching a system is good enough to act on?</p>
-    </div>
+      </div>
+      <div className="film-cut">
+        <Image src="/about/bodywork.webp" width={1024} height={768} sizes="(max-width: 700px) 90vw, 480px" alt="Black and white close-up of the cockpit and Zenith lettering" />
+        <p>The other view was the one we got after a run. I used telemetry to estimate drag and rolling resistance. At Fettle, the trace I cared about was the gap between a caller finishing a sentence and hearing a reply. In the biofeedback lab, it was a sensor trace beside a reference instrument. <NextLink href="/work">See the measurements.</NextLink></p>
+      </div>
+      <div className="film-coda">
+        <Image src="/about/portrait.webp" width={592} height={469} sizes="(max-width: 700px) 80vw, 400px" alt="Pulkit standing in front of a whiteboard" />
+        <div>
+          <h2>After hours</h2>
+          <p>I release music as <a href="https://2wenzy.vercel.app">2wenzy</a> and write as <a href="https://desihippe.vercel.app">desihippe</a>.</p>
+        </div>
+      </div>
+    </section>
     <AmbientPrint form="ember" />
       <div className="about-studies evidence-page"><Education /><section className="evidence-section"><h2>Recognition</h2><WorkList entries={publicWork.filter(entry => entry.kind === "recognition")} /></section></div>
       {/* Comprehensive Career Timeline */}
