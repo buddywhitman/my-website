@@ -40,8 +40,11 @@ export function HeroSound({ kind, inline=false }: { kind:keyof typeof prints | E
     return ()=>{document.removeEventListener("pointerdown",outside); document.removeEventListener("keydown",escape);};
   },[open]);
   return <div className={inline ? styles.inlineControls : styles.controls} data-art-controls="">
-    <button className={styles.sound} type="button" aria-pressed={enabled} onClick={toggle}>
-      <span aria-hidden="true">&#9835;</span> Sound {enabled ? "on" : "off"}
+    <button className={styles.sound} type="button" aria-label="Artwork sound" title={enabled ? "Mute artwork" : "Enable artwork sound"} aria-pressed={enabled} onClick={toggle}>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 9h4l5-4v14l-5-4H3z" />
+        {enabled ? <path d="M15.5 8.5a5 5 0 0 1 0 7m2.7-9.8a9 9 0 0 1 0 12.6" /> : <path d="m16 10 4 4m0-4-4 4" />}
+      </svg>
     </button>
     <div ref={info} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }} onPointerEnter={e=>{if(e.pointerType==="mouse")setOpen(true);}} onPointerLeave={e=>{if(e.pointerType==="mouse")setOpen(false);}}>
       <button type="button" className={styles.info} aria-label={`About the ${name} artwork`} aria-controls={id} aria-expanded={open}
