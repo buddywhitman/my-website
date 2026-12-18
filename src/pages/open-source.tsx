@@ -24,7 +24,7 @@ import GithubProject from "components/GithubProject";
 const EASE = [0.23, 1, 0.32, 1] as const;
 
 const SectionHead = ({ kicker, title }: { kicker: string; title: string }) => (
-  <MotionBox initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }} mb={{ base: 6, md: 8 }}>
+  <MotionBox initial={{ opacity: 0, y: 20 }} data-reveal="" whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }} mb={{ base: 6, md: 8 }}>
     <Text className="mono-label" color="var(--synced-muted)" fontSize="10px" mb="2">{kicker}</Text>
     <Text className="editorial" fontSize={{ base: "3xl", md: "4xl" }} fontWeight="600" color="var(--synced-text)" letterSpacing="-0.02em" lineHeight="1">
       {title}
@@ -135,7 +135,7 @@ const OpenSource = () => {
       {stats && (
         <MotionBox
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          data-reveal="" whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: EASE }}
           mb={12}

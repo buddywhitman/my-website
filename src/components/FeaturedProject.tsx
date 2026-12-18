@@ -97,7 +97,7 @@ const FeaturedProject = (props: FeaturedProjectProps) => {
       gap={24}
       py={32}
       initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      data-reveal="" whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6 }}
       style={{ scale, rotate } as any}

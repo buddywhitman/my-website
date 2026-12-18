@@ -112,7 +112,7 @@ const WorkCard = ({ name, kicker, description, tags, link, index, wide = false }
   name: string; kicker: string; description: string; tags: string[]; link?: string; index: number; wide?: boolean;
 }) => (
   <MotionBox
-    initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }}
+    initial={{ opacity: 0, y: 32 }} data-reveal="" whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }}
     transition={{ duration: 0.6, ease: EASE, delay: index * 0.07 }}
     className="lift-card"
     position="relative" p={{ base: 7, md: 9 }} borderRadius="2xl" border="1px solid"
@@ -127,7 +127,7 @@ const WorkCard = ({ name, kicker, description, tags, link, index, wide = false }
       </Box>
     )}
     <Text className="mono-label" color="var(--accent)" mb="3" fontSize="9px">{kicker}</Text>
-    <Text className="editorial" fontSize={{ base: "2xl", md: "3xl" }} fontWeight="600" color="var(--synced-text)" lineHeight="1.15" mb="4">
+    <Text as="h3" className="editorial" fontSize={{ base: "2xl", md: "3xl" }} fontWeight="600" color="var(--synced-text)" lineHeight="1.15" mb="4">
       {name}
     </Text>
     <Text fontSize="sm" color="var(--synced-muted)" lineHeight="relaxed" mb="6" w="full">{description}</Text>
@@ -150,7 +150,7 @@ const Home = () => {
 
       {/* ── HERO ─────────────────────────── */}
       <MotionBox
-        minH={{ base: "90vh", md: "94vh" }} display="flex" flexDirection="column" justifyContent="flex-end"
+        className="home-hero" minH={{ base: "90vh", md: "94vh" }} display="flex" flexDirection="column" justifyContent="flex-end"
         pb={{ base: 12, md: 16 }} position="relative">
         <HeroPrint />
         <Box position="relative" zIndex="1">
@@ -204,9 +204,9 @@ const Home = () => {
 
         {/* ── INDEX OF PRACTICES ───────────── */}
       <Box py={{ base: 20, md: 28 }}>
-        <MotionBox initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }} mb={{ base: 8, md: 12 }}>
+        <MotionBox initial={{ opacity: 0, y: 20 }} data-reveal="" whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }} mb={{ base: 8, md: 12 }}>
           <Flex align="baseline" justify="space-between" flexWrap="wrap" gap="3">
-            <Text className="mono-label" color="var(--synced-muted)" fontSize="10px">PROJECTS, PAPERS & TALKS</Text>
+            <Text as="h2" className="mono-label" color="var(--synced-muted)" fontSize="10px">PROJECTS, PAPERS & TALKS</Text>
 
           </Flex>
         </MotionBox>
@@ -232,8 +232,8 @@ const Home = () => {
         />
         <Flex direction={{ base: "column", lg: "row" }} gap={{ base: 12, lg: 20 }} align={{ base: "flex-start", lg: "center" }} position="relative" zIndex="1">
           <Box flex="1.4">
-            <MotionBox initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8, ease: EASE }}>
-              <Text className="mono-label" color="var(--accent)" mb="5" fontSize="10px">ENGINEERING &amp; RESEARCH</Text>
+            <MotionBox initial={{ opacity: 0, y: 24 }} data-reveal="" whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8, ease: EASE }}>
+              <Text as="h2" className="mono-label" color="var(--accent)" mb="5" fontSize="10px">ENGINEERING &amp; RESEARCH</Text>
               <Text className="editorial" fontSize={{ base: "2xl", md: "3xl", lg: "3.5xl" }} fontWeight="500" color="var(--synced-text)" lineHeight="1.3" letterSpacing="-0.01em">
                 At Fettle, I timed how long callers waited for the first reply. At SolarMobil, I used race telemetry to estimate drag. In the biofeedback lab, we checked what an ESP32 could measure against reference instruments.{" "}
                 <Link className="tiedye-text" href="/work" style={{ textDecoration: "none" }}>Read the code, papers and measurements.</Link>
@@ -246,11 +246,11 @@ const Home = () => {
       <AmbientPrint form="tide" />
       {/* ── SELECTED WORK ────────────────── */}
       <Box py={{ base: 16, md: 20 }}>
-        <MotionBox initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }} mb={{ base: 10, md: 14 }}>
+        <MotionBox initial={{ opacity: 0, y: 20 }} data-reveal="" whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }} mb={{ base: 10, md: 14 }}>
           <Flex align="baseline" justify="space-between" flexWrap="wrap" gap="4">
             <Box>
               <Text className="mono-label" color="var(--synced-muted)" mb="3" fontSize="10px">SELECTED WORK</Text>
-              <Text className="editorial" fontSize={{ base: "4xl", md: "5xl" }} fontWeight="600" color="var(--synced-text)" letterSpacing="-0.02em" lineHeight="1">
+              <Text as="h2" className="editorial" fontSize={{ base: "4xl", md: "5xl" }} fontWeight="600" color="var(--synced-text)" letterSpacing="-0.02em" lineHeight="1">
                 Selected projects
               </Text>
             </Box>
@@ -288,10 +288,10 @@ const Home = () => {
       <Box py={{ base: 12, md: 16 }}>
         <Box p={{ base: 8, md: 10 }} border="1px solid" borderColor="var(--synced-border)" borderRadius="2xl" bg="var(--synced-surface)" style={{ backdropFilter: "blur(10px)" }} position="relative" overflow="hidden">
           <Box position="absolute" bottom="-40%" left="-10%" w="300px" h="300px" bg="radial-gradient(circle, var(--c-teal) 0%, transparent 70%)" opacity="0.08" filter="blur(50px)" pointerEvents="none" />
-          <Text className="mono-label" color="var(--accent)" mb="6" fontSize="10px">PAPERS, FILINGS & AWARDS</Text>
+          <Text as="h2" className="mono-label" color="var(--accent)" mb="6" fontSize="10px">PAPERS, FILINGS & AWARDS</Text>
           <VStack align="stretch" gap="0" position="relative" zIndex="1">
             {publicWork.filter((entry) => entry.publication || entry.id === "solar-control" || entry.kind === "patent" || entry.kind === "recognition").map((pub, i, arr) => (
-              <MotionBox key={pub.id} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: EASE, delay: i * 0.08 }}
+              <MotionBox key={pub.id} initial={{ opacity: 0, x: -16 }} data-reveal="" whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: EASE, delay: i * 0.08 }}
                 py="6" borderBottom={i < arr.length - 1 ? "1px solid" : "none"} borderColor="var(--synced-border)">
                 <Flex justify="space-between" align="flex-start" gap="6" flexWrap="wrap">
                   <Box flex="1">
@@ -311,13 +311,13 @@ const Home = () => {
       </Box>
 
       {/* ── CTA ──────────────────────────── */}
-      <MotionBox initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} py={{ base: 16, md: 20 }} mb={{ base: 8, md: 12 }}>
+      <MotionBox initial={{ opacity: 0, y: 32 }} data-reveal="" whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} py={{ base: 16, md: 20 }} mb={{ base: 8, md: 12 }}>
         <Box className="full-bleed tiedye-bg" position="relative" overflow="hidden">
           <Box position="absolute" inset="0" bg="rgba(0,0,0,0.12)" pointerEvents="none" />
           <Flex direction={{ base: "column", md: "row" }} align="center" justify="space-between" gap="8" maxW="1280px" mx="auto" px={{ base: 8, md: 20 }} py={{ base: 14, md: 20 }} position="relative" zIndex="1">
             <Box>
               <Text className="mono-label" fontSize="10px" color="#fff" opacity={0.75} mb="3">OPEN TO WORK</Text>
-              <Text className="editorial" fontSize={{ base: "4xl", md: "5xl", lg: "6xl" }} fontWeight="600" color="#fff" lineHeight="1.05" letterSpacing="-0.02em">
+              <Text as="h2" className="editorial" fontSize={{ base: "4xl", md: "5xl", lg: "6xl" }} fontWeight="600" color="#fff" lineHeight="1.05" letterSpacing="-0.02em">
                 Let’s talk about<br />the work.
               </Text>
               <Text mt="4" fontSize="sm" color="#fff" opacity={0.85} maxW="440px" lineHeight="relaxed">

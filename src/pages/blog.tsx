@@ -39,7 +39,7 @@ const Blog = ({ posts }: BlogProps) => {
         {posts.map((post, i) => (
           <MotionBox
             key={post.slug}
-            initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }}
+            initial={{ opacity: 0, y: 28 }} data-reveal="" whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.55, ease: EASE, delay: i * 0.06 }}
           >
             <ChakraLink asChild _hover={{ textDecoration: "none" }} display="block" h="full">
@@ -54,7 +54,7 @@ const Blog = ({ posts }: BlogProps) => {
                         </Text>
                       ))}
                     </HStack>
-                    <Text className="editorial" fontSize="2xl" fontWeight="600" color="var(--synced-text)" lineHeight="1.2">
+                    <Text as="h2" className="editorial" fontSize="2xl" fontWeight="600" color="var(--synced-text)" lineHeight="1.2">
                       {post.title}
                     </Text>
                     <Text className="mono-label" color="var(--synced-muted)" fontSize="9px">

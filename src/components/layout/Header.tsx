@@ -64,6 +64,8 @@ const HeaderLink = ({ text, url, isSpecial = false, external = false }: NavLinkI
   return (
     <Link
       href={url}
+      prefetch={false}
+      aria-current={isActive ? "page" : undefined}
       className="nav-link-animated"
       style={sharedStyle}
       onMouseEnter={(e) => { if (!isSpecial) (e.currentTarget as HTMLElement).style.color = "var(--accent)"; }}

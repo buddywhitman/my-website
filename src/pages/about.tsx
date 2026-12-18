@@ -118,7 +118,7 @@ export default function About() {
 
                 <MotionBox
                   initial={{ opacity: 0, x: isEven ? 50 : -50 }}
-                  whileInView={{ opacity: 1, x: 0, rotate: isEven ? 2 : -2 }}
+                  data-reveal="" whileInView={{ opacity: 1, x: 0, rotate: isEven ? 2 : -2 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
                   w={{ base: "calc(100% - 50px)", md: "45%" }}
