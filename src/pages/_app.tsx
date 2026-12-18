@@ -5,6 +5,7 @@ import { CacheProvider } from "@emotion/react";
 import { AppProps } from "next/app";
 import { EB_Garamond, Inter, Space_Grotesk } from "next/font/google";
 import Head from "next/head";
+import Script from "next/script";
 import SiteMetadata from "components/SiteMetadata";
 
 import Layout from "components/layout";
@@ -35,6 +36,27 @@ const MyApp = ({
 
   return (
     <CacheProvider value={emotionCache}>
+      <Script id="portfolio-analytics" strategy="afterInteractive">{`
+        if (location.hostname === "buddywhitman.tech") {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = window.gtag || function(){window.dataLayer.push(arguments)};
+          window.gtag("js", new Date());
+          window.dataLayer.push({"gtm.start": Date.now(), event: "gtm.js"});
+
+          window.clarity = window.clarity || function(){
+            (window.clarity.q = window.clarity.q || []).push(arguments);
+          };
+          for (const src of [
+            "https://www.googletagmanager.com/gtm.js?id=GTM-5WS2MMNB",
+            "https://www.clarity.ms/tag/zuymkjg1cj"
+          ]) {
+            const tag = document.createElement("script");
+            tag.async = true;
+            tag.src = src;
+            document.head.appendChild(tag);
+          }
+        }
+      `}</Script>
       <ChakraProvider value={customTheme}>
         <ColorModeProvider>
           <style jsx global>{`
