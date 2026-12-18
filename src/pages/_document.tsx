@@ -68,7 +68,9 @@ class MyDocument extends Document {
             content="0_OaGchPmWPm4Es55g9khnm9XPgy0nWp2jO2xoAkZGQ"
           />
           <meta name="rating" content="general" />
-          <link rel="icon" type="image/webp" href="/16.webp" />
+          <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+          <link rel="icon" type="image/png" sizes="48x48" href="/portrait-48.png" />
+          <link rel="apple-touch-icon" sizes="180x180" href="/portrait-180.png" />
           <link rel="manifest" href="/manifest.json" />
         </Head>
         <body>

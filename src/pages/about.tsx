@@ -65,9 +65,6 @@ export default function About() {
           <figcaption>The display, before it went into the car.</figcaption>
         </figure>
       </div>
-      <figure className="film-closing">
-        <Image src="/about/closing-portrait.webp" width={800} height={558} sizes="(max-width: 700px) 82vw, 576px" alt="Pulkit smiling and looking down, wearing a dark suit and red tie" />
-      </figure>
     </section>
     <AmbientPrint form="ember" />
       <div className="about-studies evidence-page"><Education /><section className="evidence-section"><h2>Recognition</h2><WorkList entries={publicWork.filter(entry => entry.kind === "recognition")} /></section></div>

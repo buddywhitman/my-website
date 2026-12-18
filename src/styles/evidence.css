@@ -265,11 +265,6 @@ html.light canvas[class*="_print"] { filter:saturate(1.22) contrast(1.12); }
 .film-track img { aspect-ratio: 2.38; object-fit: cover; object-position: center 64%; }
 .film-track figcaption { text-align: end; }
 .film-bench { max-width: 63rem; margin-top: clamp(2.5rem, 6vw, 5rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-.about-film .film-closing {
-  width: min(82%, 36rem);
-  margin: 0 auto;
-  border-bottom: 1px solid var(--synced-border);
-}
 @media (max-width: 700px) {
   .film-opening { padding: 0; gap: 1.35rem .55rem; }
   .film-portrait { grid-area: 1 / 1 / 2 / 11; }

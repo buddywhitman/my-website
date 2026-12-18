@@ -111,7 +111,7 @@ export default function SiteMetadata({ route, slug, frontmatter }: Props) {
   const shareImages: Record<string, [string, string]> = {
     "/talks": ["/talks-hardware-portrait.webp", "Pulkit Kumar speaking about open source hardware at Manipal Open Source Week"],
   };
-  const [imagePath, imageAlt] = shareImages[route] ?? ["/hero_2026.webp", "Portrait of Pulkit Kumar"];
+  const [imagePath, imageAlt] = shareImages[route] ?? ["/what-makes-us-human.jpg", "What makes us human? Pulkit Kumar’s portfolio, with the multicoloured line artwork from the homepage."];
   const image = siteUrl + imagePath;
   const pageId = canonical + "#webpage";
   const breadcrumbId = canonical + "#breadcrumb";
@@ -180,6 +180,11 @@ export default function SiteMetadata({ route, slug, frontmatter }: Props) {
       <meta property="og:url" content={canonical} />
       <meta property="og:type" content={post ? "article" : "website"} />
       <meta property="og:image" content={image} />
+      {imagePath === "/what-makes-us-human.jpg" && <>
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>}
       <meta property="og:image:alt" content={imageAlt} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
