@@ -8,7 +8,6 @@ import { AmbientPrint } from "../AmbientPrint";
 import Drawer from "./Drawer";
 import Footer from "./Footer";
 import Header from "./Header";
-import { ScrollProgress } from "./ScrollProgress";
 import { CustomCursor } from "./CustomCursor";
 
 type LayoutProps = {
@@ -23,12 +22,11 @@ const Layout = ({ children }: LayoutProps) => {
   const onClose = () => setIsOpen(false);
 
   return (
-    <ArtSound><Box minH="100vh" display="flex" flexDirection="column" position="relative" zIndex="1">
+    <ArtSound><Box id="page-top" tabIndex={-1} minH="100vh" display="flex" flexDirection="column" position="relative" zIndex="1">
       <CustomCursor />
-      <ScrollProgress />
+      <Header onOpen={onOpen} />
+      <Drawer isOpen={isOpen} onClose={onClose} />
       <Container maxW="container.xl" flex="1">
-        <Header onOpen={onOpen} />
-        <Drawer isOpen={isOpen} onClose={onClose} />
         <Box as="main" py="12">
           {children}
           {paper && <AmbientPrint key={paper} form={paper} />}

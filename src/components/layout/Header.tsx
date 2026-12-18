@@ -1,10 +1,11 @@
-import { Box, Flex, Text, Link as ChakraLink, HStack } from "@chakra-ui/react";
+import { Box, Container, Flex, Text, Link as ChakraLink, HStack } from "@chakra-ui/react";
 import Link from "next/link";
 import React from "react";
 import { useRouter } from "next/router";
 
 import MenuButton from "./MenuButton";
 import ThemeToggle from "./ThemeToggle";
+import { ScrollProgress } from "./ScrollProgress";
 
 const NAV_LINKS = [
   { text: "about", url: "/about", external: false },
@@ -79,8 +80,11 @@ interface HeaderProps {
 
 const Header = ({ onOpen }: HeaderProps) => {
   return (
+    <Box as="header" position={{ base: "relative", lg: "sticky" }} top="0" zIndex="20"
+      bg={{ lg: "var(--synced-surface-solid)" }}>
+    <Container maxW="container.xl">
     <Flex
-      as="header"
+      position="relative"
       width="full"
       align="center"
       justify="space-between"
@@ -122,7 +126,10 @@ const Header = ({ onOpen }: HeaderProps) => {
         <ThemeToggle />
         <MenuButton onClick={onOpen} />
       </HStack>
+      <ScrollProgress />
     </Flex>
+    </Container>
+    </Box>
   );
 };
 

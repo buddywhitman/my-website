@@ -16,14 +16,17 @@ const Footer = () => {
         gap="4"
       >
         <Flex align="baseline" gap="2">
-          <Text
+          <ChakraLink
+            href="#page-top"
+            aria-label="buddywhitman, back to top"
+            _hover={{ color: "var(--accent)" }}
             fontFamily="'EB Garamond', serif"
             fontStyle="italic"
             fontSize="md"
             color="var(--synced-text)"
           >
             buddywhitman
-          </Text>
+          </ChakraLink>
           <Text className="mono-label" fontSize="9px" color="var(--synced-muted)">
             © {new Date().getFullYear()}
           </Text>

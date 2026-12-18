@@ -64,7 +64,7 @@ body {
   padding: 0;
   background-color: var(--chakra-colors-bg-default);
   color: var(--chakra-colors-fg-default);
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
