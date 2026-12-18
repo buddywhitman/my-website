@@ -10,30 +10,41 @@ export const useArtSound = () => useContext(Sound);
 
 export function ArtSound({ children }: { children: ReactNode }) {
   const instrument = useRef<ReturnType<typeof makeInstrument> | null>(null);
-  const pending = useRef<{ kind: string; x: number; y: number; time: number } | null>(null);
+  const pending = useRef<{ kind: string; x: number; y: number } | null>(null);
   const active = useRef(true);
   const [enabled, setEnabled] = useState(true);
 
   const unlock = useCallback(() => {
     if (!active.current || typeof AudioContext === "undefined") return;
     const player = instrument.current ??= makeInstrument(new AudioContext());
-    if (player.ctx.state === "running") return;
-    void player.ctx.resume().then(() => {
-      if (instrument.current !== player) return;
+    const flush = () => {
+      if (!active.current || instrument.current !== player || player.ctx.state !== "running") return;
       const note = pending.current;
       pending.current = null;
-      if (note && performance.now() - note.time < 500) player.play(note.kind, note.x, note.y);
-    }).catch(() => {});
+      if (note) player.play(note.kind, note.x, note.y);
+    };
+    if (player.ctx.state === "running") {
+      flush();
+      return;
+    }
+
+    // Start a silent source and request resume inside the native activation event.
+    const pulse = player.ctx.createBufferSource();
+    pulse.buffer = player.ctx.createBuffer(1, 1, player.ctx.sampleRate);
+    pulse.connect(player.ctx.destination);
+    pulse.onended = () => pulse.disconnect();
+    pulse.start();
+    void player.ctx.resume().then(flush).catch(() => {});
   }, []);
 
   const play = useCallback((kind: string, x: number, y: number) => {
     if (!active.current) return;
-    if (!instrument.current) unlock();
     if (instrument.current?.ctx.state === "running") {
       pending.current = null;
       instrument.current.play(kind, x, y);
     } else {
-      pending.current = { kind, x, y, time: performance.now() };
+      pending.current = { kind, x, y };
+      if (!instrument.current) unlock();
     }
   }, [unlock]);
 
@@ -60,10 +71,17 @@ export function ArtSound({ children }: { children: ReactNode }) {
       const { kind, x, y } = (event as CustomEvent).detail;
       play(kind, x, y);
     };
-    const gestures = ["pointerdown", "pointerup", "keydown"];
-    gestures.forEach(type => window.addEventListener(type, unlock, true));
+    const clearPending = () => { pending.current = null; };
+    const options = { capture: true, passive: true };
+    // A touch drag can lose its pointerup when the browser takes over scrolling.
+    window.addEventListener("touchstart", clearPending, options);
+    window.addEventListener("touchcancel", clearPending, options);
+    const gestures = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown"];
+    gestures.forEach(type => window.addEventListener(type, unlock, options));
     window.addEventListener("print-sound", respond);
     return () => {
+      window.removeEventListener("touchstart", clearPending, true);
+      window.removeEventListener("touchcancel", clearPending, true);
       gestures.forEach(type => window.removeEventListener(type, unlock, true));
       window.removeEventListener("print-sound", respond);
       stop();
