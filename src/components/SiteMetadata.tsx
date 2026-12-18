@@ -111,7 +111,7 @@ export default function SiteMetadata({ route, slug, frontmatter }: Props) {
   const shareImages: Record<string, [string, string]> = {
     "/talks": ["/talks-hardware-portrait.webp", "Pulkit Kumar speaking about open source hardware at Manipal Open Source Week"],
   };
-  const [imagePath, imageAlt] = shareImages[route] ?? ["/what-makes-us-human.jpg", "What makes us human? Pulkit Kumar’s portfolio, with the multicoloured line artwork from the homepage."];
+  const [imagePath, imageAlt] = shareImages[route] ?? ["/what-makes-us-human.jpg", "What makes us human? Pulkit Kumar portfolio with multicoloured line artwork."];
   const image = siteUrl + imagePath;
   const pageId = canonical + "#webpage";
   const breadcrumbId = canonical + "#breadcrumb";
