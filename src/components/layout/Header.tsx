@@ -1,6 +1,6 @@
 import { Box, Container, Flex, Text, Link as ChakraLink, HStack } from "@chakra-ui/react";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/router";
 
 import MenuButton from "./MenuButton";
@@ -79,9 +79,11 @@ interface HeaderProps {
 }
 
 const Header = ({ onOpen }: HeaderProps) => {
+  const [scrolled, setScrolled] = useState(false);
+
   return (
     <Box as="header" position={{ base: "relative", lg: "sticky" }} top="0" zIndex="20"
-      bg={{ lg: "var(--synced-surface-solid)" }}>
+      bg={{ lg: scrolled ? "var(--synced-surface-solid)" : "transparent" }}>
     <Container maxW="container.xl">
     <Flex
       position="relative"
@@ -89,8 +91,6 @@ const Header = ({ onOpen }: HeaderProps) => {
       align="center"
       justify="space-between"
       py="5"
-      borderBottom="1px solid"
-      borderColor="var(--synced-border)"
     >
       {/* Logo */}
       <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "baseline", gap: "6px" }}>
@@ -126,9 +126,9 @@ const Header = ({ onOpen }: HeaderProps) => {
         <ThemeToggle />
         <MenuButton onClick={onOpen} />
       </HStack>
-      <ScrollProgress />
     </Flex>
     </Container>
+    <ScrollProgress scrolled={scrolled} onScrolled={setScrolled} />
     </Box>
   );
 };

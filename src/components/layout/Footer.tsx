@@ -18,6 +18,16 @@ const Footer = () => {
         <Flex align="baseline" gap="2">
           <ChakraLink
             href="#page-top"
+            onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              if (window.location.hash === "#page-top") {
+                window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+              }
+              document.getElementById("page-top")?.focus({ preventScroll: true });
+              const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+            }}
             aria-label="buddywhitman, back to top"
             _hover={{ color: "var(--accent)" }}
             fontFamily="'EB Garamond', serif"

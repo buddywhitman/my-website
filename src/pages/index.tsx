@@ -176,10 +176,10 @@ const Home = () => {
 
           <Flex direction={{ base: "column", md: "row" }} align={{ base: "flex-start", md: "flex-end" }} justify="space-between"
             gap="6" className="hero-line" style={{ animationDelay: "0.6s" }}>
-            <Box maxW="560px">
+            <Box maxW={{ base: "560px", lg: "760px" }}>
               <Text fontSize={{ base: "sm", md: "md" }} color="var(--synced-muted)" lineHeight="relaxed">
-                I’m Pulkit Kumar, an electrical engineering student and undergraduate researcher at Manipal Institute of Technology. I co-founded{" "}
-                <ChakraLink href="https://guaqai.me" color="var(--accent)" fontWeight="600">Guaq AI</ChakraLink>. I’ve built hospital voice systems at Fettle, worked on electronics for SolarMobil’s race car, and co-authored two papers on biofeedback. I also make music as{" "}
+                I’m Pulkit Kumar, and I lead engineering at{" "}
+                <ChakraLink href="https://guaqai.me" color="var(--accent)" fontWeight="600">Guaq AI</ChakraLink>. I’m pursuing AI research as a senior undergraduate at MIT Manipal. I’ve built hospital voice systems at Fettle, worked on electronics for SolarMobil’s race car, and co-authored two papers on biofeedback. I also make music as{" "}
                 <a href="https://2wenzy.vercel.app" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", textDecoration: "none" }}>2wenzy</a> and
                 write at <a href="https://desihippe.vercel.app" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", textDecoration: "none" }}>desihippe</a>.
               </Text>
