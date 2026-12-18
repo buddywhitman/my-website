@@ -26,14 +26,15 @@ export default function About() {
         </figure>
         <div className="film-opening-copy">
           <h2 id="film-title">After hours</h2>
-          <p>I release music as <a href="https://2wenzy.vercel.app">2wenzy</a> and write as <a href="https://desihippe.vercel.app">desihippe</a>. One morning in November I took two photos of the same window. In the first you can see the room. In this one, the plant is almost black against the curtains.</p>
+          <p>I release music as <a href="https://2wenzy.vercel.app">2wenzy</a> and write as <a href="https://desihippe.vercel.app">desihippe</a>. That’s Ram Dass’s <cite>Be Here Now</cite>, out of focus in the foreground of the dorm photo. It’s one of the books that’s had the biggest impact on my life.</p>
         </div>
         <figure className="film-window">
-          <Image src="/about/window-light.webp" width={1080} height={1438} sizes="(max-width: 700px) 53vw, 360px" alt="Morning light coming through amber curtains behind a silhouetted plant" />
-          <figcaption>16 November 2023 · 8:57 am</figcaption>
+          <Image src="/about/window-light.webp" width={1080} height={1438} sizes="(max-width: 700px) 53vw, 360px" alt="Amber light in my dorm room, with Be Here Now out of focus in the foreground" />
+          <figcaption>My freshman-year dorm room</figcaption>
         </figure>
         <figure className="film-studio">
-          <Image src="/about/mixing-desk.webp" width={750} height={1333} sizes="(max-width: 700px) 37vw, 250px" alt="An unoccupied music desk with a laptop, pad controller and keyboard beside a rust-coloured curtain" />
+          <Image src="/about/mixing-desk.webp" width={750} height={1333} sizes="(max-width: 700px) 37vw, 250px" alt="A DJ deck and laptop on the way to a gig" />
+          <figcaption>On the way to a gig</figcaption>
         </figure>
       </div>
       <div className="film-lab">
@@ -64,6 +65,9 @@ export default function About() {
           <figcaption>The display, before it went into the car.</figcaption>
         </figure>
       </div>
+      <figure className="film-closing">
+        <Image src="/about/closing-portrait.webp" width={800} height={558} sizes="(max-width: 700px) 82vw, 576px" alt="Pulkit smiling and looking down, wearing a dark suit and red tie" />
+      </figure>
     </section>
     <AmbientPrint form="ember" />
       <div className="about-studies evidence-page"><Education /><section className="evidence-section"><h2>Recognition</h2><WorkList entries={publicWork.filter(entry => entry.kind === "recognition")} /></section></div>

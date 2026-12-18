@@ -1,6 +1,7 @@
 export const fieldCredits = {
+  home: { artist: "TwoWings", title: "Brook sound", url: "https://commons.wikimedia.org/wiki/File:Brook_sound.ogg", license: "CC BY 3.0", terms: "https://creativecommons.org/licenses/by/3.0/", trim: 2.7 },
   tide: { artist: "digifishmusic", title: "Gentle Sea On Flat Beach.wav", url: "https://freesound.org/people/digifishmusic/sounds/43760/", license: "CC BY 4.0", terms: "https://creativecommons.org/licenses/by/4.0/", trim: 3.8 },
-  canopy: { artist: "Anya_Media", title: "Forest, close up of trees rustling in the wind.wav", url: "https://freesound.org/people/Anya_Media/sounds/523389/", license: "CC0", terms: "https://creativecommons.org/publicdomain/zero/1.0/", trim: 3.2 },
+  canopy: { artist: "Anya_Media", title: "Forest, close up of trees rustling in the wind.wav", url: "https://freesound.org/people/Anya_Media/sounds/523389/", license: "CC0", terms: "https://creativecommons.org/publicdomain/zero/1.0/", trim: 2.45 },
   flock: { artist: "squashy555", title: "dawn chorus.wav", url: "https://freesound.org/people/squashy555/sounds/269244/", license: "CC0", terms: "https://creativecommons.org/publicdomain/zero/1.0/", trim: 1.9 },
 } as const;
 
@@ -47,7 +48,7 @@ export function fieldLayer(ctx: AudioContext, kind: Field, output: AudioNode) {
     move(x: number, y: number) {
       const now = ctx.currentTime;
       const proximity = 1 - y;
-      target = fieldCredits[kind].trim * (.42 + .58 * proximity);
+      target = fieldCredits[kind].trim * (.66 + .54 * proximity);
       if (source) level.gain.setTargetAtTime(target, now, .23);
       distance.frequency.setTargetAtTime(2400 * 2 ** (2.7 * proximity), now, .3);
       pan.pan.setTargetAtTime((x - .5) * .65, now, .28);
