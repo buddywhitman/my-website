@@ -108,10 +108,10 @@ const Contact = () => {
           <Text as="h1" className="editorial" fontSize={{ base: "16vw", md: "12vw", lg: "10vw" }} fontWeight="600" lineHeight="0.85" letterSpacing="-0.03em">
             <Box as="span" color="var(--synced-text)">Let&apos;s </Box><Box as="span" className="tiedye-text">talk.</Box>
           </Text>
-          <Text mt={{ base: 6, md: 8 }} maxW="600px" fontSize={{ base: "md", md: "lg" }} color="var(--synced-muted)" lineHeight="relaxed">
+          <Text mt={{ base: 6, md: 8 }} maxW={{ base: "600px", md: "92%", lg: "94%" }} fontSize={{ base: "md", md: "lg" }} color="var(--synced-muted)" lineHeight="relaxed">
             I graduate from MIT Manipal in July 2027. I’m looking for applied AI product, backend or forward-deployed engineering roles in India or remote from India. I’ve worked on <a href="/work#fettle-voice"><u>hospital call latency</u></a> and <a href="/work#employed"><u>keeping employer listings current</u></a>. On the <a href="/hardware"><u>hardware side</u></a>, I’ve built telemetry for a <a href="/work#heliark"><u>solar race car</u></a> and <a href="/work#biofeedback-validation"><u>instruments for biofeedback</u></a>.
           </Text>
-          <Text mt="4" maxW="600px" color="var(--synced-muted)" lineHeight="relaxed">
+          <Text mt="4" maxW={{ base: "600px", md: "92%", lg: "94%" }} color="var(--synced-muted)" lineHeight="relaxed">
             If you run a lab, I’m interested in a paid predoctoral or research engineering role starting between July and September 2027, or funded graduate study in HCI and AI systems. My <a href="/blog/interruptible-computer-use"><u>thesis proposal</u></a> asks how people can interrupt and correct a computer use agent. You can also read my <a href="/research"><u>papers and research interests</u></a>.
           </Text>
         </Box>
