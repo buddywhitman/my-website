@@ -12,7 +12,8 @@ export default function Resume() {
         <p>Electrical and electronics engineering undergraduate working on applied AI, embedded systems and computer use interfaces.</p>
         <ul className="evidence-links" aria-label="Résumé sections">
           <li><a href="#projects">Projects, publications and recognition</a></li>
-          <li><a href="/work">Work samples and measurements</a></li>
+          <li><a href="/work#areas">Engineering work by specialty</a></li>
+          <li><a href="/contact">Contact and availability</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="https://github.com/buddywhitman/my-website/blob/main/docs/software-resume.pdf">Software Resume (PDF)</a></li>
           <li><a href="https://github.com/buddywhitman/my-website/blob/main/docs/hardware-resume.pdf">Hardware Resume (PDF)</a></li>

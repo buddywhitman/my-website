@@ -14,6 +14,10 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ["@chakra-ui/react", "lucide-react", "framer-motion"],
   },
+  // Leave the build path work.json free for the static /work page's data.
+  async rewrites() {
+    return [{ source: "/work.json", destination: "/api/work" }];
+  },
   async redirects() {
     return [
       ...["buddywhitman.vercel.app", "www.buddywhitman.tech"].map(host => ({

@@ -12,6 +12,8 @@ type Role = {
 
 export const email = "pulkitindia5@gmail.com";
 
+export const roleId = (org: string) => "role-" + org.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 export const roleSources: Record<string, { label: string; url: string }[] | undefined> = {
   "The Linux Foundation": [
     { label: "PyTorch Foundation", url: "https://pytorch.org/foundation/" },

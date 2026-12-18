@@ -128,6 +128,10 @@ const OpenSource = () => {
 
       <section className="evidence-page evidence-section" aria-labelledby="contributions-title">
         <h2 id="contributions-title">Dated releases and contributions</h2>
+        <ul className="evidence-links specialty-links">
+          <li><a href="/work/developer-tools">Developer tools and integrations</a></li>
+          <li><a href="/work/inference">Inference scheduling</a></li>
+        </ul>
         <WorkList entries={publicWork.filter((entry) => entry.areas.includes("open-source") && entry.id !== "schedul" && entry.context !== "Closed pull request")} />
       </section>
 

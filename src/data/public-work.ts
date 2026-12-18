@@ -40,6 +40,13 @@ export function displayDate(date: string) {
 
 export const publicWork = newestFirst<Work>([
   {
+    id: "harness-unify", date: "2026-12-03",
+    title: "Harness Unify", context: "Open-source developer tool",
+    summary: "Built a tool to search coding agent sessions, convert their history and resume work across clients including Claude Code and Codex. The repository lists which clients can read or resume a session.",
+    kind: "project", areas: ["software", "open-source"],
+    sources: [{ label: "Session formats and source", url: "https://github.com/buddywhitman/harness-unify" }],
+  },
+  {
     id: "biofeedback-pilot",
     date: "2026-11-24",
     title: "Effects of Closed-Loop Emotion-Adaptive Multimodal Biofeedback on Resting Autonomic Regulation and Stress in Young Adults: An Exploratory Pilot Randomized Controlled Intervention Study",
@@ -181,14 +188,14 @@ export const publicWork = newestFirst<Work>([
     title: "Employed", context: "Guaq AI / product engineering",
     summary: "Built a job index from employers’ applicant tracking systems. In December 2026 the index covered more than 700,000 listings across over 30,000 companies and more than 50 applicant tracking systems. Built freshness checks, a recruiter contacts workflow, and a CLI and MCP interface.",
     kind: "project", areas: ["software"],
-    sources: [{ label: "Search Employed", url: "https://jobs.guaqai.me" }, { label: "How listings are verified", url: "/blog/when-a-job-listing-disappears" }],
+    sources: [{ label: "Search Employed", url: "https://jobs.guaqai.me" }, { label: "Ingestion code", url: "https://github.com/buddywhitman/resume-cv" }, { label: "How listings are verified", url: "/blog/when-a-job-listing-disappears" }],
   },
   {
     id: "causal-inference", date: "2026-10",
     title: "Reliable Causal Estimation under Latent Markov Confounding", context: "MIT Manipal / first-author manuscript submitted to AISTATS 2027",
     summary: "Ran 4,900 simulations and built an air-quality benchmark calibrated to Delhi, Mumbai, Bengaluru and Kolkata. The model of confounding bias agreed with measured displacement to within 2% across 42 simulation settings.",
     kind: "manuscript", areas: ["research", "software"],
-    sources: [{ label: "Read about the estimator and its limits", url: "/blog/when-the-regime-is-hidden" }],
+    sources: [{ label: "Manuscript, code and data", url: "https://github.com/buddywhitman/aqi-informatics-india" }, { label: "Read about the estimator and its limits", url: "/blog/when-the-regime-is-hidden" }],
   },
   {
     id: "powerbi-sales", date: "2026-10-11",
@@ -202,7 +209,7 @@ export const publicWork = newestFirst<Work>([
     title: "Guaq Events", context: "Guaq AI / product engineering",
     summary: "Built event registration and management workflows, including the organiser’s view of signups and the attendee’s path from the public page to registration.",
     kind: "project", areas: ["software"],
-    sources: [],
+    sources: [{ label: "Redis reservation benchmark", url: "/blog/the-last-ticket" }],
   },
   {
     id: "aqua-ventures", date: "2026-09",
@@ -230,14 +237,14 @@ export const publicWork = newestFirst<Work>([
     title: "glance garment retrieval", context: "Independent project / retrieval evaluation",
     summary: "Indexed garment crops with FashionCLIP and checked category and colour on the same item. Evaluated 2,010 generated queries using labels from Fashionpedia as a proxy for relevance.",
     kind: "project", areas: ["software", "research"],
-    sources: [{ label: "Retrieval and evaluation notes", url: "/blog/garment-search-is-about-bindings" }],
+    sources: [{ label: "Retrieval code and benchmark", url: "https://github.com/buddywhitman/multimodal-fashion-retrieval" }, { label: "Retrieval and evaluation notes", url: "/blog/garment-search-is-about-bindings" }],
   },
   {
     id: "matching-engine", date: "2026-07-08",
     title: "Order book and matching engine", context: "Independent project / local benchmark",
     summary: "Built a C++ matching engine, a kernel-bypass FIX intake path, and an FPGA FIX parser. The matching loop measured 27 ns p99 in a local microbenchmark. Exchange and network latency were outside the measurement.",
     kind: "project", areas: ["software", "hardware"],
-    sources: [],
+    sources: [{ label: "C++ order book and benchmarks", url: "https://github.com/buddywhitman/hft-engine" }],
   },
   {
     id: "vizbag", date: "2026-07-07",
@@ -251,7 +258,7 @@ export const publicWork = newestFirst<Work>([
     title: "Market OS", context: "Independent project / quantitative research tooling",
     summary: "Built 29 data fetchers and a research pipeline with point-in-time features. Added rules that prevent records published after a decision from entering a backtest for that decision.",
     kind: "project", areas: ["software", "research"],
-    sources: [],
+    sources: [{ label: "Market OS source", url: "https://github.com/buddywhitman/market-os" }],
   },
   {
     id: "fettle-voice", date: "2026-06-24",
@@ -424,7 +431,7 @@ export const publicWork = newestFirst<Work>([
     id: "personal-publishing", date: "2026",
     title: "Independent publishing sites", context: "Personal projects",
     summary: "Built an essays and podcast site with Markdown publishing, topic tagging and an interactive map of related posts. Built a separate musician site.",
-    areas: ["software"], kind: "project", sources: [],
+    areas: ["software"], kind: "project", sources: [{ label: "2wenzy site code", url: "https://github.com/buddywhitman/2wenzy" }],
   },
   {
     id: "legacy-media", date: "2020",

@@ -96,7 +96,17 @@ const Software = () => {
       {/* SELECTED SYSTEMS */}
       <Box pt={{ base: 24, md: 36 }}>
         <SectionHead kicker="CODE AND DESIGN NOTES" title="Software projects" />
-        <div className="evidence-page"><WorkList entries={projects} /></div>
+        <div className="evidence-page">
+          <ul className="evidence-links specialty-links">
+            <li><a href="/work/voice-ai">Voice AI</a></li>
+            <li><a href="/work/backend-data">Data pipelines</a></li>
+            <li><a href="/work/document-ai">Document AI</a></li>
+            <li><a href="/work/product-engineering">Product engineering</a></li>
+            <li><a href="/work/applied-ml">Multimodal search</a></li>
+            <li><a href="/work/quantitative-systems">Low-latency C++</a></li>
+          </ul>
+          <WorkList entries={projects} />
+        </div>
       </Box>
 
       <AmbientPrint form="canopy" />

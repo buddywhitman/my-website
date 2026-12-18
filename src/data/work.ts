@@ -1,4 +1,6 @@
 import { personId, profiles, publicWork, siteUrl } from "./public-work";
+import { directory, getDiscipline } from "./disciplines";
+import { experience, roleId } from "./profile";
 
 // Headings describe the problem. Dates, contributions, status and sources live in the résumé data.
 const topics: Record<string, string> = {
@@ -22,9 +24,21 @@ export const workSamples = publicWork.filter(entry => entry.id in topics).map(en
 export const sampleIndex = {
   person: { name: "Pulkit Kumar", id: personId, affiliation: "Manipal Institute of Technology", profiles },
   opportunities: siteUrl + "/contact",
-  samples: workSamples.map(entry => ({
-    topic: entry.topic, title: entry.title, date: entry.date, roleOrStatus: entry.context,
-    contribution: entry.summary, url: siteUrl + "/work#" + entry.id,
+  specialties: directory.map(({ slug, title }) => {
+    const guide = getDiscipline(slug);
+    return {
+      title, url: siteUrl + "/work/" + slug, summary: guide.description,
+      projects: guide.projects.map(p => p.id), roles: guide.roles.map(r => roleId(r.org)),
+    };
+  }),
+  experience: experience.map(role => ({
+    id: roleId(role.org), organization: role.org, title: role.title, start: role.date,
+    end: role.end ?? (role.past ? role.date : "present"), contributions: role.notes,
+    url: siteUrl + "/resume#" + roleId(role.org),
+  })),
+  samples: publicWork.map(entry => ({
+    id: entry.id, topic: topics[entry.id] ?? entry.title, title: entry.title, date: entry.date, roleOrStatus: entry.context,
+    contribution: entry.summary, url: siteUrl + (topics[entry.id] ? "/work#" : "/resume#") + entry.id,
     sources: entry.sources.map(source => ({ ...source, url: new URL(source.url, siteUrl).href })),
   })),
 };

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { education, experience, roleSources } from "data/profile";
+import { education, experience, roleId, roleSources } from "data/profile";
 import { displayDate, type Area } from "data/public-work";
 
 function Period({ start, end, expected, ongoing }: { start: string; end?: string; expected?: string; ongoing?: boolean }) {
@@ -15,7 +15,7 @@ export function Experience({ area }: { area?: Area }) {
   return <section id="experience" className="evidence-section">
     <h2>Experience</h2>
     <ol className="evidence-list">
-      {roles.map((role) => <li key={role.org} className="evidence-row">
+      {roles.map((role) => <li key={role.org} id={roleId(role.org)} className="evidence-row">
         <Period start={role.date} end={role.end} ongoing={!role.past} />
         <div>
           <p className="evidence-kicker">{role.title}</p>

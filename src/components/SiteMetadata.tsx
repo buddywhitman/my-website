@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { personId, profiles, publicWork, siteUrl } from "data/public-work";
 import type { PostFrontmatter } from "types/blog";
+import type { WorkGuide } from "data/disciplines";
 
 const name = "Pulkit Kumar";
 const website = { "@id": siteUrl + "/#website" };
@@ -97,12 +98,16 @@ const researchArticles = publicWork.flatMap((entry) => entry.publication ? [{
   identifier: { "@type": "PropertyValue", propertyID: "DOI", value: entry.publication.doi },
 }] : []);
 
-type Props = { route: string; slug?: string; frontmatter?: PostFrontmatter };
+type Props = {
+  route: string; slug?: string; frontmatter?: PostFrontmatter;
+  guide?: WorkGuide; directory?: { title: string; slug: string }[];
+};
 
-export default function SiteMetadata({ route, slug, frontmatter }: Props) {
+export default function SiteMetadata({ route, slug, frontmatter, guide, directory }: Props) {
   const post = route === "/blog/[slug]" && slug ? frontmatter : undefined;
-  const path = post ? "/blog/" + slug : route;
-  const page = post ? { title: post.title, description: post.description, type: "WebPage" } : pages[route];
+  const path = guide ? "/work/" + guide.slug : post ? "/blog/" + slug : route;
+  const page = guide ? { title: guide.title, description: guide.description, type: "CollectionPage" }
+    : post ? { title: post.title, description: post.description, type: "WebPage" } : pages[route];
   if (!page) {
     return <Head><title>Page unavailable | Pulkit Kumar</title><meta name="robots" content="noindex,follow" /></Head>;
   }
@@ -118,10 +123,14 @@ export default function SiteMetadata({ route, slug, frontmatter }: Props) {
   const breadcrumbId = canonical + "#breadcrumb";
   const crumbs = [
     { name: "Home", item: siteUrl },
+    ...(guide ? [{ name: "Engineering and research", item: siteUrl + "/work" }] : []),
     ...(post ? [{ name: "Writing", item: siteUrl + "/blog" }] : []),
     { name: page.title.split(" | ")[0], item: canonical },
   ];
 
+  const items = guide
+    ? guide.projects.map(entry => ({ name: entry.title, url: canonical + "#" + entry.id }))
+    : directory?.map(item => ({ name: item.title, url: siteUrl + "/work/" + item.slug }));
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -135,6 +144,13 @@ export default function SiteMetadata({ route, slug, frontmatter }: Props) {
         description: page.description,
         isPartOf: website,
         about: person,
+        ...(items ? {
+          author: person,
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
+          },
+        } : {}),
         inLanguage: "en",
         ...(page.type === "ProfilePage" ? { mainEntity: person } : {}),
         ...(route !== "/" ? { breadcrumb: { "@id": breadcrumbId } } : {}),
@@ -173,7 +189,7 @@ export default function SiteMetadata({ route, slug, frontmatter }: Props) {
       <link rel="canonical" href={canonical} />
       {(route === "/" || route === "/about") && Object.values(profiles).map(url => <link key={url} rel="me" href={url} />)}
       {route === "/work" && <link rel="alternate" type="application/json" href={siteUrl + "/work.json"} title="Engineering work samples with sources" />}
-      {post && <link rel="author" href={siteUrl + "/about"} />}
+      {(post || items) && <link rel="author" href={siteUrl + "/about"} />}
       <link rel="alternate" type="application/rss+xml" title={name + " writing"} href={siteUrl + "/rss.xml"} />
       <meta property="og:site_name" content={name} />
       <meta property="og:title" content={title} />

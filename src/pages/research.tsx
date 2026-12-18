@@ -88,7 +88,15 @@ const Research = () => {
       {/* SELECTED SYSTEMS */}
       <Box pt={{ base: 24, md: 36 }}>
         <SectionHead kicker="METHODS AND PROTOTYPES" title="Research projects" />
-        <div className="evidence-page"><WorkList entries={projects} /></div>
+        <div className="evidence-page">
+          <ul className="evidence-links specialty-links">
+            <li><a href="/work/human-computer-interaction">HCI and computer use agents</a></li>
+            <li><a href="/work/biosignals">Biofeedback studies</a></li>
+            <li><a href="/work/causal-inference">Causal inference</a></li>
+            <li><a href="/work/vehicle-controls">Model predictive control</a></li>
+          </ul>
+          <WorkList entries={projects} />
+        </div>
       </Box>
 
       <Box mt={32} id="publications">

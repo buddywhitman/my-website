@@ -49,6 +49,24 @@
 }
 .evidence-row:focus-within, .evidence-row:hover { border-block-start-color: var(--archive-ink); }
 .evidence-section { margin-block-start: 3.5rem; }
+.work-directory { margin-bottom: 3.5rem; }
+.evidence-links.specialty-links { margin-bottom: 1.5rem; }
+.work-guide .evidence-section > h2 { font: 500 2.15rem/1.12 var(--font-editorial); margin-bottom: 1rem; }
+.work-directory h2 { font: 500 2.25rem/1.15 var(--font-editorial); margin-bottom: 1rem; }
+.work-directory ul {
+  display: grid; list-style: none; padding: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 0 2rem;
+}
+.work-directory a {
+  display: flex; justify-content: space-between; gap: .6rem;
+  height: 100%; padding: .85rem 0; border-top: 1px solid var(--archive-rule);
+  color: var(--archive-ink); font-weight: 500;
+}
+.work-directory a::after { content: "→"; }
+.work-directory a:is(:hover,:focus-visible) { color: var(--accent); }
+.work-guide .evidence-header h1 { text-wrap: balance; font-size: clamp(2.25rem, 8vw, 3.5rem); }
+.work-guide .evidence-prose h2 { margin-top: .5rem; }
 .evidence-details { list-style: disc; padding-inline-start: 1.2rem; max-width: 68ch; color: var(--archive-quiet); }
 .evidence-details li + li { margin-block-start: .35rem; }
 .evidence-kicker, .evidence-row > time, .evidence-period {

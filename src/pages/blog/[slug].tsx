@@ -12,6 +12,7 @@ import {
 import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
 import { serialize } from "next-mdx-remote/serialize";
 import { MDXRemote } from "next-mdx-remote";
+import { relatedWork } from "data/disciplines";
 import type { MDXRemoteSerializeResult } from "next-mdx-remote";
 
 import { getPostBySlug, getSlugs } from "lib/mdx";
@@ -48,11 +49,12 @@ const components = {
 };
 
 interface PostPageProps {
+  related: ReturnType<typeof relatedWork>;
   source: MDXRemoteSerializeResult;
   frontmatter: PostFrontmatter;
 }
 
-const PostPage: NextPage<PostPageProps> = ({ source, frontmatter }) => {
+const PostPage: NextPage<PostPageProps> = ({ source, frontmatter, related }) => {
   return (
       <Box as="article" maxW="container.md" mx="auto" py={12} px={4}>
         <VStack align="start" gap={6} mb={12}>
@@ -81,7 +83,13 @@ const PostPage: NextPage<PostPageProps> = ({ source, frontmatter }) => {
         <Box className="mdx-content">
           <MDXRemote {...source} components={components} />
         </Box>
-        <ChakraLink asChild color="brand.500"><Link href="/blog">All writing</Link></ChakraLink>
+        <nav className="evidence-page evidence-section" aria-label="Related work">
+          <p className="evidence-kicker">Related work</p>
+          <ul className="evidence-links">
+            {related.map(({ slug, title }) => <li key={slug}><Link href={"/work/" + slug}>{title}</Link></li>)}
+            <li><Link href="/blog">All writing</Link></li>
+          </ul>
+        </nav>
       </Box>
   );
 };
@@ -106,6 +114,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
   return {
     props: {
       source: mdxSource,
+      related: relatedWork(slug),
       frontmatter,
       slug,
     },

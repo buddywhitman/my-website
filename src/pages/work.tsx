@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { displayDate } from "data/public-work";
 import { workSamples } from "data/work";
+import { directory } from "data/disciplines";
 
-export default function WorkSamples() {
+export function getStaticProps() {
+  return { props: { directory, samples: workSamples } };
+}
+
+export default function WorkSamples({ directory, samples }: { directory: { slug: string; title: string }[]; samples: typeof workSamples }) {
   return (
     <div className="evidence-page">
       <header className="evidence-header">
@@ -14,8 +19,14 @@ export default function WorkSamples() {
           <li><a href="/work.json">Read as JSON</a></li>
         </ul>
       </header>
-      <ol className="evidence-list">
-        {workSamples.map(sample => (
+      <nav className="work-directory" aria-labelledby="areas">
+        <h2 id="areas">Work by specialty</h2>
+        <ul>{directory.map(({ slug, title }) => (
+          <li key={slug}><Link prefetch={false} href={"/work/" + slug}>{title}</Link></li>
+        ))}</ul>
+      </nav>
+      <ol className="evidence-list" aria-label="Selected work">
+        {samples.map(sample => (
           <li className="evidence-row" key={sample.id} id={sample.id}>
             <time dateTime={sample.date}>{displayDate(sample.date)}</time>
             <div>

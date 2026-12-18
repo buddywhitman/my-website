@@ -92,7 +92,14 @@ const Hardware = () => {
       {/* SELECTED SYSTEMS */}
       <Box pt={{ base: 24, md: 36 }}>
         <SectionHead kicker="BOARDS AND INSTRUMENTS" title="Hardware projects" />
-        <div className="evidence-page"><WorkList entries={projects} /></div>
+        <div className="evidence-page">
+          <ul className="evidence-links specialty-links">
+            <li><a href="/work/embedded-systems">Firmware and FPGA design</a></li>
+            <li><a href="/work/vehicle-controls">EV controls and telemetry</a></li>
+            <li><a href="/work/biosignals">Biosignal processing</a></li>
+          </ul>
+          <WorkList entries={projects} />
+        </div>
       </Box>
 
       {/* CAPABILITIES */}

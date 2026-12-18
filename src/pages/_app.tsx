@@ -50,7 +50,8 @@ const MyApp = ({
               content="minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no, viewport-fit=cover"
             />
           </Head>
-          <SiteMetadata route={router.pathname} frontmatter={pageProps.frontmatter} slug={pageProps.slug} />
+          <SiteMetadata route={router.pathname} frontmatter={pageProps.frontmatter} slug={pageProps.slug}
+            guide={pageProps.guide} directory={pageProps.directory} />
           {!isResume && <Box className="aurora-bg" aria-hidden />}
           <Box className={!isResume ? "dynamic-theme-wrapper" : ""} position="relative" zIndex="1">
             <Layout>

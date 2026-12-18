@@ -4,6 +4,22 @@
 
 Pulkit expects to graduate in July 2027. He is looking for applied AI product, backend and forward-deployed engineering roles in India or remote from India, paid predoctoral or research engineering positions starting July to September 2027, and funded graduate study in HCI and AI systems.
 
+## Engineering and research by specialty
+
+- [Voice AI and hospital telephony](https://buddywhitman.tech/work/voice-ai)
+- [Backend engineering and data pipelines](https://buddywhitman.tech/work/backend-data)
+- [Forward-deployed engineering and document AI](https://buddywhitman.tech/work/document-ai)
+- [Full-stack and mobile products](https://buddywhitman.tech/work/product-engineering)
+- [Applied ML and multimodal search](https://buddywhitman.tech/work/applied-ml)
+- [LLM inference and GPU scheduling](https://buddywhitman.tech/work/inference)
+- [Developer tools and MCP integrations](https://buddywhitman.tech/work/developer-tools)
+- [Low-latency C++ and quantitative systems](https://buddywhitman.tech/work/quantitative-systems)
+- [Embedded firmware and FPGA design](https://buddywhitman.tech/work/embedded-systems)
+- [Solar EV controls and telemetry](https://buddywhitman.tech/work/vehicle-controls)
+- [Biosignal processing and biofeedback](https://buddywhitman.tech/work/biosignals)
+- [HCI and computer use agents](https://buddywhitman.tech/work/human-computer-interaction)
+- [Causal inference for time series](https://buddywhitman.tech/work/causal-inference)
+
 ## Research and graduate study
 
 - [Research](https://buddywhitman.tech/research): Publications, conference acceptance, filed patent applications and graduate research interests.
@@ -18,7 +34,7 @@ Pulkit expects to graduate in July 2027. He is looking for applied AI product, b
 - [Multilingual hospital phone agents](https://buddywhitman.tech/work#fettle-voice): At Fettle, Pulkit used self-hosted LiveKit, SIP and Asterisk. Deployment measurements and the first-person engineering write-up are linked here.
 
 - [Engineering work samples](https://buddywhitman.tech/work): Contributions, dates, scope and primary sources for engineering and research work.
-- [Work samples in JSON](https://buddywhitman.tech/work.json): The same entries with absolute source links, author identity and publication or project status.
+- [Portfolio in JSON](https://buddywhitman.tech/work.json): Specialties linked to dated projects and roles by ID, with contributions, publication status and absolute source links.
 
 - [Résumé](https://buddywhitman.tech/resume): Dated projects, publications, recognition, experience and education.
 - [Software](https://buddywhitman.tech/software): Applied AI, job search infrastructure, voice systems and document processing.
