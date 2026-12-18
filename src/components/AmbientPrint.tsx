@@ -124,12 +124,19 @@ export function AmbientPrint({ form }: { form: Form }) {
       canvas.height = r.height * d;
       until = 0; touches.length=0; repaint(); capturePrint(canvas);
     });
-    resize.observe(canvas);
     const theme = new MutationObserver(repaint);
-    theme.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
+    const proximity = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        resize.observe(canvas);
+        theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      } else {
+        resize.disconnect();
+        theme.disconnect();
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }, { rootMargin: "300px" });
+    proximity.observe(canvas);
     const interact = (cx: number, cy: number) => {
       const r = canvas.getBoundingClientRect();
       if (!hitsPrint(canvas,(cx-r.left)/r.width,(cy-r.top)/r.height)) return;
@@ -155,6 +162,7 @@ export function AmbientPrint({ form }: { form: Form }) {
     canvas.addEventListener("touchmove", touch, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      proximity.disconnect();
       theme.disconnect();
       resize.disconnect();
       canvas.removeEventListener("pointermove", move);

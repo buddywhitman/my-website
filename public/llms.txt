@@ -1,6 +1,6 @@
 # Pulkit Kumar
 
-> Pulkit Kumar (buddywhitman) is an electrical and electronics engineering undergraduate and researcher at Manipal Institute of Technology. He co-founded Guaq AI, built the Employed job index, and worked on hospital voice systems at Fettle and embedded controls at SolarMobil Manipal.
+> Pulkit Kumar (buddywhitman) is a senior electrical and electronics engineering undergraduate pursuing AI research at Manipal Institute of Technology. He co-founded Guaq AI and leads its engineering. He built the Employed job index, and worked on hospital voice systems at Fettle and embedded controls at SolarMobil Manipal.
 
 Pulkit expects to graduate in July 2027. He is looking for applied AI product, backend and forward-deployed engineering roles in India or remote from India, paid predoctoral or research engineering positions starting July to September 2027, and funded graduate study in HCI and AI systems.
 

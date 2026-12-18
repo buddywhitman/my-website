@@ -23,11 +23,12 @@ const Layout = ({ children }: LayoutProps) => {
 
   return (
     <ArtSound><Box id="page-top" tabIndex={-1} minH="100vh" display="flex" flexDirection="column" position="relative" zIndex="1">
+      <a className="skip-to-content" href="#main-content">Skip to content</a>
       <CustomCursor />
       <Header onOpen={onOpen} />
       <Drawer isOpen={isOpen} onClose={onClose} />
       <Container maxW="container.xl" flex="1">
-        <Box as="main" py="12">
+        <Box as="main" id="main-content" tabIndex={-1} py="12">
           {children}
           {paper && <AmbientPrint key={paper} form={paper} />}
         </Box>

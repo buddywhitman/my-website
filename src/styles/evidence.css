@@ -60,7 +60,7 @@
 }
 .evidence-row div > p { max-width: 65ch; }
 .evidence-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.3rem; padding: 0; margin-block: .85rem 0; list-style: none; }
-.evidence-links a, .evidence-back, .evidence-prose a, .evidence-resume a, .evidence-row h2 a {
+.evidence-header > p a, .evidence-links a, .evidence-back, .evidence-prose a, .evidence-resume a, .evidence-row h2 a {
   color: var(--archive-ink);
   text-decoration: underline;
   text-underline-offset: .2em;

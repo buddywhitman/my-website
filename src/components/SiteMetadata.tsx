@@ -15,7 +15,7 @@ type PageInfo = {
 const pages: Record<string, PageInfo> = {
   "/": {
     title: "Pulkit Kumar | Applied AI, Embedded Systems and HCI",
-    description: "Pulkit Kumar builds applied AI and embedded systems. Explore Employed, published biofeedback research, solar EV controls and an undergraduate computer use thesis.",
+    description: "Pulkit Kumar leads engineering at Guaq AI and studies AI at MIT Manipal. Explore his hospital voice systems, solar race telemetry and published biofeedback research.",
     type: "ProfilePage",
   },
   "/about": {
@@ -79,7 +79,8 @@ const profile = {
   image: siteUrl + "/hero_2026.webp",
   sameAs: Object.values(profiles),
   identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: profiles.orcid.split("/").pop() },
-  jobTitle: "Co-founder at Guaq AI",
+  jobTitle: "Co-founder and engineering lead",
+  worksFor: { "@type": "Organization", name: "Guaq AI", url: "https://guaqai.me" },
   affiliation: { "@type": "CollegeOrUniversity", name: "Manipal Institute of Technology", url: "https://www.manipal.edu/mit.html" },
   knowsAbout: ["Applied artificial intelligence", "Embedded systems", "Human-computer interaction", "Computer use agents", "Biofeedback", "Solar vehicle controls", "Backend engineering", "Voice AI", "Model serving", "Real-time telemetry"],
 };

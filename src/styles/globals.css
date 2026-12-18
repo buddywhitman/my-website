@@ -3,6 +3,18 @@
 /* =============================================
    TIE-DYE SPECTRUM (the fixed counterculture palette)
    ============================================= */
+.skip-to-content {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  z-index: 9999;
+  padding: .6rem 1rem;
+  background: var(--synced-surface-solid);
+  color: var(--synced-text);
+  transform: translateY(-160%);
+}
+.skip-to-content:focus { transform: none; }
+#main-content { scroll-margin-top: 5rem; }
+
 :root {
   --c-magenta: #d6248c;
   --c-violet:  #7b2ff7;

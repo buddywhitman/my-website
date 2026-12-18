@@ -5,9 +5,6 @@ import { CacheProvider } from "@emotion/react";
 import { AppProps } from "next/app";
 import Head from "next/head";
 import SiteMetadata from "components/SiteMetadata";
-import "@fontsource/raleway/latin.css";
-import "@fontsource/montserrat/latin.css";
-import "@fontsource/playfair-display/latin.css";
 
 import Layout from "components/layout";
 import createEmotionCache from "styles/createEmotionCache";

@@ -18,7 +18,7 @@ const MARQUEE_TEXT =
 
 const Marquee = () => (
   <Box className="full-bleed tiedye-bg" overflow="hidden" py="3" cursor="default">
-    <Box className="marquee-track">
+    <Box aria-hidden="true" className="marquee-track">
       {[0, 1].map((i) => (
         <Text key={i} as="span" className="mono-label" fontSize={{ base: "10px", md: "11px" }} color="#fff" whiteSpace="nowrap" px="2">
           {MARQUEE_TEXT.repeat(4)}
@@ -123,7 +123,7 @@ const WorkCard = ({ name, kicker, description, tags, link, index, wide = false }
   >
     {link && (
       <Box position="absolute" top="6" right="6" zIndex="1" color="var(--synced-muted)">
-        <a href={link} target="_blank" rel="noopener noreferrer"><BsArrowUpRight size={16} /></a>
+        <a href={link} aria-label={`View ${name}`} target="_blank" rel="noopener noreferrer"><BsArrowUpRight size={16} /></a>
       </Box>
     )}
     <Text className="mono-label" color="var(--accent)" mb="3" fontSize="9px">{kicker}</Text>
@@ -158,14 +158,12 @@ const Home = () => {
             <Text className="mono-label" color="var(--synced-muted)" fontSize="10px">PULKIT KUMAR · PORTFOLIO 2026</Text>
           </Box>
 
-          <Box>
-            <Text as="h1" className="editorial hero-line" fontSize={{ base: "15vw", md: "11vw", lg: "9.5vw" }} fontWeight="600"
+          <Box as="h1">
+            <Text as="span" display="block" className="editorial hero-line" fontSize={{ base: "15vw", md: "11vw", lg: "9.5vw" }} fontWeight="600"
               lineHeight={{ base: "0.92", md: "0.88" }} color="var(--synced-text)" letterSpacing="-0.02em" style={{ animationDelay: "0.1s" }}>
-              what makes
+              what makes{" "}
             </Text>
-          </Box>
-          <Box>
-            <Text className="editorial hero-line" fontSize={{ base: "15vw", md: "11vw", lg: "9.5vw" }} fontWeight="600"
+            <Text as="span" className="editorial hero-line" fontSize={{ base: "15vw", md: "11vw", lg: "9.5vw" }} fontWeight="600"
               lineHeight={{ base: "0.92", md: "0.88" }} letterSpacing="-0.02em" display="block" style={{ animationDelay: "0.22s" }}>
               <Text as="span" color="var(--synced-text)">us </Text>
               <Text as="span" className="tiedye-text editorial">human?</Text>
@@ -186,12 +184,12 @@ const Home = () => {
             </Box>
             <HStack gap="5" flexShrink={0} pb="1">
               {[
-                { icon: BsLinkedin, url: "https://www.linkedin.com/in/buddywhitman" },
-                { icon: BsGithub, url: "https://github.com/buddywhitman" },
-                { icon: FaOrcid, url: "https://orcid.org/0000-0003-4078-1780" },
-              ].map(({ icon: Icon, url }, i) => (
+                { icon: BsLinkedin, label: "LinkedIn", url: "https://www.linkedin.com/in/buddywhitman" },
+                { icon: BsGithub, label: "GitHub", url: "https://github.com/buddywhitman" },
+                { icon: FaOrcid, label: "ORCID", url: "https://orcid.org/0000-0003-4078-1780" },
+              ].map(({ icon: Icon, url, label }, i) => (
                 <Magnetic key={i}>
-                  <ChakraLink href={url} target="_blank" color="var(--synced-muted)" _hover={{ color: "var(--accent)" }} transition="color 200ms ease">
+                  <ChakraLink href={url} aria-label={label} target="_blank" color="var(--synced-muted)" _hover={{ color: "var(--accent)" }} transition="color 200ms ease">
                     <Icon size={20} />
                   </ChakraLink>
                 </Magnetic>
