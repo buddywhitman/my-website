@@ -99,7 +99,7 @@ const Hardware = () => {
       <div className="evidence-page"><Experience area="hardware" /></div>
       <Box pt={{ base: 24, md: 36 }}>
         <SectionHead kicker="LAB AND WORKBENCH" title="What I build with" />
-        <SimpleGrid columns={{ base: 1, lg: 2, xl: 3 }} gap={6}>
+        <SimpleGrid columns={1} gap={0}>
           {skillCategories.map((c) => <SkillCategory key={c.title} {...c} />)}
         </SimpleGrid>
       </Box>
