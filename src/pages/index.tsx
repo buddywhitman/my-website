@@ -325,7 +325,7 @@ const Home = () => {
               </Text>
             </Box>
             <Link href="/contact" className="press-btn"
-              style={{ fontFamily: "'Space Grotesk','Inter',sans-serif", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", fontSize: "0.8rem", textDecoration: "none", display: "flex", alignItems: "center", gap: "8px", padding: "12px 20px", border: "1.5px solid #fff", borderRadius: "6px", color: "#fff", transition: "all 200ms ease" }}
+              style={{ fontFamily: "var(--font-label)", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", fontSize: "0.8rem", textDecoration: "none", display: "flex", alignItems: "center", gap: "8px", padding: "12px 20px", border: "1.5px solid #fff", borderRadius: "6px", color: "#fff", transition: "all 200ms ease" }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#fff"; (e.currentTarget as HTMLElement).style.color = "var(--void)"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "#fff"; }}>
               Start a conversation <BsArrowRight />

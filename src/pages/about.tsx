@@ -70,7 +70,7 @@ export default function About() {
       <div className="about-studies evidence-page"><Education /><section className="evidence-section"><h2>Recognition</h2><WorkList entries={publicWork.filter(entry => entry.kind === "recognition")} /></section></div>
       {/* Comprehensive Career Timeline */}
       <Box px={{ base: 6, md: 10, lg: 20 }} mt={40} position="relative">
-        <Heading as="h3" fontSize={{ base: "5xl", md: "7xl" }} mb={24} fontWeight="600" letterSpacing="-0.02em" fontFamily="'EB Garamond', serif" fontStyle="italic" textAlign="center" color="var(--synced-text)">
+        <Heading as="h3" fontSize={{ base: "5xl", md: "7xl" }} mb={24} fontWeight="600" letterSpacing="-0.02em" fontFamily="var(--font-editorial)" fontStyle="italic" textAlign="center" color="var(--synced-text)">
           The journey so far
         </Heading>
         

@@ -16,7 +16,7 @@ interface DrawerWidgetProps {
 }
 
 const drawerLinkBase: React.CSSProperties = {
-  fontFamily: "'EB Garamond', Georgia, serif",
+  fontFamily: "var(--font-editorial)",
   fontStyle: "italic",
   fontSize: "2.4rem",
   fontWeight: 500,

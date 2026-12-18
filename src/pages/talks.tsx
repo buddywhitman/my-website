@@ -178,7 +178,7 @@ const Talks = () => {
             href="/contact"
             className="press-btn"
             style={{
-              fontFamily: "'Space Grotesk','Inter',sans-serif",
+              fontFamily: "var(--font-label)",
               fontWeight: 600,
               letterSpacing: "0.1em",
               textTransform: "uppercase",

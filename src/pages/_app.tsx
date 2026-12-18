@@ -3,6 +3,7 @@ import { ChakraProvider } from "@chakra-ui/react";
 import { EmotionCache } from "@emotion/cache";
 import { CacheProvider } from "@emotion/react";
 import { AppProps } from "next/app";
+import { EB_Garamond, Inter, Space_Grotesk } from "next/font/google";
 import Head from "next/head";
 import SiteMetadata from "components/SiteMetadata";
 
@@ -16,6 +17,9 @@ import "styles/globals.css";
 import "styles/evidence.css";
 
 const clientSideEmotionCache = createEmotionCache();
+const editorial = EB_Garamond({ subsets: ["latin"], style: ["normal", "italic"] });
+const body = Inter({ subsets: ["latin"] });
+const label = Space_Grotesk({ subsets: ["latin"] });
 
 interface MyAppProps extends AppProps {
   emotionCache?: EmotionCache;
@@ -33,6 +37,13 @@ const MyApp = ({
     <CacheProvider value={emotionCache}>
       <ChakraProvider value={customTheme}>
         <ColorModeProvider>
+          <style jsx global>{`
+            :root {
+              --font-editorial: ${editorial.style.fontFamily}, Georgia, serif;
+              --font-body: ${body.style.fontFamily}, sans-serif;
+              --font-label: ${label.style.fontFamily}, var(--font-body);
+            }
+          `}</style>
           <Head>
             <meta
               name="viewport"

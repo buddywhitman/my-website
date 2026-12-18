@@ -20,7 +20,7 @@ const Page404 = () => {
           This page may have moved. My résumé is a good place to look for a project or paper.
         </Text>
         <Link href="/" className="press-btn"
-          style={{ fontFamily: "'Space Grotesk','Inter',sans-serif", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", fontSize: "0.78rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "10px", background: "var(--accent)", color: "#fff", padding: "16px 32px", borderRadius: "9999px" }}>
+          style={{ fontFamily: "var(--font-label)", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", fontSize: "0.78rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "10px", background: "var(--accent)", color: "#fff", padding: "16px 32px", borderRadius: "9999px" }}>
           Back to the start <BsArrowRight />
         </Link>
       </Box>

@@ -146,7 +146,7 @@ const Contact = () => {
                   onClick={() => setSubmitStatus("idle")}
                   className="press-btn"
                   style={{
-                    fontFamily: "'Space Grotesk','Inter',sans-serif",
+                    fontFamily: "var(--font-label)",
                     fontWeight: 600,
                     letterSpacing: "0.1em",
                     textTransform: "uppercase",
@@ -208,7 +208,7 @@ const Contact = () => {
                   </Field.Root>
                   <button type="submit" className="press-btn" disabled={isSubmitting}
                     style={{
-                      fontFamily: "'Space Grotesk','Inter',sans-serif",
+                      fontFamily: "var(--font-label)",
                       fontWeight: 600,
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",

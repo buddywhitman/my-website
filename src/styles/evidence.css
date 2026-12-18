@@ -12,7 +12,7 @@
 }
 .evidence-header { padding-block: 2.75rem 2rem; }
 .evidence-header h1 {
-  font: 500 4.75rem/.99 "EB Garamond", Georgia, serif;
+  font: 500 4.75rem/.99 var(--font-editorial);
   margin: 0 0 1.25rem;
   overflow-wrap: anywhere;
 }
@@ -39,7 +39,7 @@
   background: linear-gradient(90deg, #151019 0%, #151019e8 35%, #15101938 100%);
 }
 .evidence-hero .evidence-header { padding-inline: 2.5rem; }
-.evidence-page section > h2 { font: 500 2.35rem/1.15 "EB Garamond", Georgia, serif; margin-bottom: 1rem; }
+.evidence-page section > h2 { font: 500 2.35rem/1.15 var(--font-editorial); margin-bottom: 1rem; }
 .evidence-list { list-style: none; margin: 0; padding: 0; border-block-end: 1px solid var(--archive-rule); }
 .evidence-row {
   display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 5fr);
@@ -52,11 +52,11 @@
 .evidence-details { list-style: disc; padding-inline-start: 1.2rem; max-width: 68ch; color: var(--archive-quiet); }
 .evidence-details li + li { margin-block-start: .35rem; }
 .evidence-kicker, .evidence-row > time, .evidence-period {
-  font: 600 .79rem/1.5 "Space Grotesk", system-ui, sans-serif;
+  font: 600 .79rem/1.5 var(--font-label);
   color: var(--archive-ink);
 }
 .evidence-row h2, .evidence-row h3 {
-  max-width: 41ch; font: 500 1.75rem/1.14 "EB Garamond", Georgia, serif; margin-block: .25rem .6rem;
+  max-width: 41ch; font: 500 1.75rem/1.14 var(--font-editorial); margin-block: .25rem .6rem;
 }
 .evidence-row div > p { max-width: 65ch; }
 .evidence-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.3rem; padding: 0; margin-block: .85rem 0; list-style: none; }
@@ -80,7 +80,7 @@
 .evidence-article .evidence-header h1 { font-size: 3.5rem; }
 .evidence-prose { border-block-start: 1px solid var(--archive-rule); padding-block-start: 1.25rem; font-size: 1.0625rem; line-height: 1.75; }
 .evidence-prose p { margin-block: 0 1.2rem; }
-.evidence-prose h2 { font: 500 2.15rem/1.12 "EB Garamond", Georgia, serif; margin-block: 2rem .7rem; }
+.evidence-prose h2 { font: 500 2.15rem/1.12 var(--font-editorial); margin-block: 2rem .7rem; }
 .evidence-prose ol, .evidence-prose ul { padding-inline-start: 1.5rem; margin-block-end: 1.2rem; }
 @media (max-width: 42rem) {
   .evidence-header h1, .evidence-article .evidence-header h1 { font-size: 2.85rem; }
@@ -111,11 +111,11 @@
 .focus-note, .skill-line { display: grid; align-items: baseline; border-block-start: 1px solid var(--synced-border); padding-block: clamp(1.2rem,3vw,2.3rem); gap: 1rem 2rem; }
 .focus-note { grid-template-columns: minmax(0,2fr) minmax(0,3fr); }
 .focus-note svg, .skill-line svg { color: var(--accent); align-self: center; }
-.focus-note h3 { font: italic 500 clamp(1.5rem,3.4vw,3.25rem)/1.06 "EB Garamond",Georgia,serif; }
+.focus-note h3 { font: italic 500 clamp(1.5rem,3.4vw,3.25rem)/1.06 var(--font-editorial); }
 .focus-note p { color: var(--synced-muted); max-width: 55ch; line-height: 1.65; }
 .skill-line { grid-template-columns: minmax(0,1fr); align-content: start; }
 .skill-line h3 {
-  font: italic 500 clamp(1.55rem,2.4vw,2.5rem)/1.1 "EB Garamond",Georgia,serif;
+  font: italic 500 clamp(1.55rem,2.4vw,2.5rem)/1.1 var(--font-editorial);
   overflow-wrap: normal;
   text-wrap: balance;
 }
@@ -124,11 +124,11 @@
 .skill-line svg { width: 1.5rem; height: 1.5rem; flex-shrink: 0; }
 .portrait-spread { margin-block: clamp(3rem,8vw,8rem); display: grid; grid-template-columns: minmax(0,6fr) minmax(0,5fr); gap: clamp(2rem,6vw,7rem); align-items: center; }
 .portrait-spread img { width: 100%; height: auto; }
-.portrait-spread h1 { font: 500 clamp(3.5rem,9vw,9rem)/.95 "EB Garamond",Georgia,serif; margin-bottom: 2rem; }
+.portrait-spread h1 { font: 500 clamp(3.5rem,9vw,9rem)/.95 var(--font-editorial); margin-bottom: 2rem; }
 .portrait-spread h1 i { color: var(--accent); }
-.portrait-spread p { font: 400 clamp(1.25rem,2vw,1.85rem)/1.5 "EB Garamond",Georgia,serif; }
+.portrait-spread p { font: 400 clamp(1.25rem,2vw,1.85rem)/1.5 var(--font-editorial); }
 .portrait-lab { grid-template-columns: minmax(0,4fr) minmax(0,6fr); }
-.portrait-end { margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--synced-border); font: italic 500 clamp(2rem,6vw,5rem)/1.1 "EB Garamond",Georgia,serif; }
+.portrait-end { margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--synced-border); font: italic 500 clamp(2rem,6vw,5rem)/1.1 var(--font-editorial); }
 .evidence-page { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 42rem) {
   .portrait-spread { grid-template-columns: minmax(0,1fr); }
@@ -146,7 +146,7 @@
 .repo-title,.repo-meta,.repo-meta span { display:flex; align-items:center; gap:.65rem; }
 .repo-title svg { flex-shrink:0; color:var(--accent); }
 .repo-title svg:last-child { margin-left:auto; }
-.repo-title h3 { font:600 1.3rem/1.18 "EB Garamond",Georgia,serif; overflow-wrap:anywhere; }
+.repo-title h3 { font:600 1.3rem/1.18 var(--font-editorial); overflow-wrap:anywhere; }
 .repo-meta { flex-wrap:wrap; margin-top:auto; font-size:.8rem; }
 .repo-meta i { width:.65rem; height:.65rem; border-radius:50%; }
 .repo-glass p,.talk-spread figcaption { color:var(--synced-muted); }
@@ -156,7 +156,7 @@
 .talk-spread figure { margin:0; }
 .talk-spread img { width:100%; height:auto; border-radius:48% 48% .25rem .25rem / 6% 6% .25rem .25rem; }
 .talk-spread figcaption { margin-top:.75rem; font-size:.82rem; }
-.talk-spread h2 { font:italic 550 clamp(2.75rem,5.5vw,5.6rem)/.98 "EB Garamond",Georgia,serif; margin:1rem 0 1.6rem; }
+.talk-spread h2 { font:italic 550 clamp(2.75rem,5.5vw,5.6rem)/.98 var(--font-editorial); margin:1rem 0 1.6rem; }
 .talk-spread p { line-height:1.65; }
 .talk-spread ul { display:flex; flex-wrap:wrap; list-style:none; padding:1.3rem 0; gap:.3rem 1rem; color:var(--synced-muted); font-size:.83rem; }
 .talk-spread a { color:var(--accent); text-decoration:underline; }
@@ -239,7 +239,7 @@ html.light canvas[class*="_print"] { filter:saturate(1.22) contrast(1.12); }
   font: .75rem/1.4 system-ui, sans-serif;
   color: var(--synced-muted);
 }
-.about-film h2 { margin: 0 0 1rem; font: italic 500 clamp(2.6rem, 5.5vw, 5.8rem)/.98 "EB Garamond", Georgia, serif; }
+.about-film h2 { margin: 0 0 1rem; font: italic 500 clamp(2.6rem, 5.5vw, 5.8rem)/.98 var(--font-editorial); }
 .about-film p { max-width: 40ch; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.6; }
 .about-film a { color: var(--accent); }
 .film-opening {

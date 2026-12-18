@@ -30,7 +30,7 @@ const Footer = () => {
             }}
             aria-label="buddywhitman, back to top"
             _hover={{ color: "var(--accent)" }}
-            fontFamily="'EB Garamond', serif"
+            fontFamily="var(--font-editorial)"
             fontStyle="italic"
             fontSize="md"
             color="var(--synced-text)"

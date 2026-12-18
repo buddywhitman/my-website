@@ -30,7 +30,7 @@ const HeaderLink = ({ text, url, isSpecial = false, external = false }: NavLinkI
   const isActive = !external && router.pathname === url;
 
   const sharedStyle: React.CSSProperties = {
-    fontFamily: "'Space Grotesk', 'Inter', sans-serif",
+    fontFamily: "var(--font-label)",
     fontSize: "0.72rem",
     fontWeight: 600,
     letterSpacing: "0.12em",
@@ -98,7 +98,7 @@ const Header = ({ onOpen }: HeaderProps) => {
       <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "baseline", gap: "6px" }}>
         <Text
           as="span"
-          fontFamily="'EB Garamond', Georgia, serif"
+          fontFamily="var(--font-editorial)"
           fontStyle="italic"
           fontWeight="500"
           fontSize="xl"

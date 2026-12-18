@@ -1,7 +1,7 @@
 const fonts = {
-  heading: { value: "'EB Garamond', serif" },
-  body: { value: "'Inter', sans-serif" },
-  display: { value: "'EB Garamond', serif" },
+  heading: { value: "var(--font-editorial)" },
+  body: { value: "var(--font-body)" },
+  display: { value: "var(--font-editorial)" },
   mono: { value: "'JetBrains Mono', monospace" },
 };
 
