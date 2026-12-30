@@ -216,7 +216,7 @@ export const publicWork = newestFirst<Work>([
     title: "Aqua Ventures Coorg", context: "Guaq AI / client engineering",
     summary: "Built a direct-to-consumer storefront and a concierge for product questions. Also worked on sites for BNVCA and Synovatech and prototypes for other industries.",
     kind: "project", areas: ["software"],
-    sources: [],
+    sources: [{ label: "Aqua Ventures website", url: "https://www.aquaventures.in/" }],
   },
   {
     id: "regulatory-feed", date: "2026-07",
@@ -308,9 +308,10 @@ export const publicWork = newestFirst<Work>([
   },
   {
     id: "vidya-tuition", date: "2025-12",
-    title: "Vidya Tuition website", context: "Guaq AI / client engineering",
-    summary: "Added a consultation form, a mobile contact bar and a WhatsApp contact link to the tutoring site.",
-    kind: "project", areas: ["software"], sources: [],
+    title: "Shirorekha website", context: "Guaq AI / client engineering",
+    summary: "Added a consultation form, a mobile contact bar and a WhatsApp contact link for the Hindi academy formerly known as Vidya Tuition.",
+    kind: "project", areas: ["software"],
+    sources: [{ label: "Shirorekha website", url: "https://shirorekha.com/" }],
   },
   {
     id: "teachafy-ocr", date: "2025-12",
