@@ -40,6 +40,13 @@ export function displayDate(date: string) {
 
 export const publicWork = newestFirst<Work>([
   {
+    id: "sedvik-site", date: "2026-12-14",
+    title: "Sedvik Industries website", context: "Client website",
+    summary: "Built the website for a roll-forming machine manufacturer, with pages for five industries and structured data for search.",
+    kind: "project", areas: ["software"],
+    sources: [{ label: "Sedvik Industries website", url: "https://sedvik.com/" }],
+  },
+  {
     id: "harness-unify", date: "2026-12-03",
     title: "Harness Unify", context: "Open-source developer tool",
     summary: "Built a tool to search coding agent sessions, convert their history and resume work across clients including Claude Code and Codex. The repository lists which clients can read or resume a session.",
@@ -213,7 +220,7 @@ export const publicWork = newestFirst<Work>([
   },
   {
     id: "aqua-ventures", date: "2026-09",
-    title: "Aqua Ventures Coorg", context: "Guaq AI / client engineering",
+    title: "Aqua Ventures Coorg", context: "Guaq AI / client website",
     summary: "Built a direct-to-consumer storefront and a concierge for product questions. Also worked on sites for BNVCA and Synovatech and prototypes for other industries.",
     kind: "project", areas: ["software"],
     sources: [{ label: "Aqua Ventures website", url: "https://www.aquaventures.in/" }],
@@ -276,13 +283,13 @@ export const publicWork = newestFirst<Work>([
   },
   {
     id: "bnvca-site", date: "2026-05",
-    title: "BNVCA accounting practice website", context: "Guaq AI / client engineering",
+    title: "BNVCA accounting practice website", context: "Guaq AI / client website",
     summary: "Built service pages and a contact form for a Mumbai accounting practice. Turned firm documents into structured team profiles and added local business metadata.",
     kind: "project", areas: ["software"], sources: [],
   },
   {
     id: "synovatech-site", date: "2026-05",
-    title: "Synovatech website", context: "Guaq AI / client work",
+    title: "Synovatech website", context: "Guaq AI / client website",
     summary: "Edited site content for Synovatech on an existing website scaffold.",
     kind: "project", areas: ["software"], sources: [],
   },
@@ -308,7 +315,7 @@ export const publicWork = newestFirst<Work>([
   },
   {
     id: "vidya-tuition", date: "2025-12",
-    title: "Shirorekha website", context: "Guaq AI / client engineering",
+    title: "Shirorekha website", context: "Guaq AI / client website",
     summary: "Added a consultation form, a mobile contact bar and a WhatsApp contact link for the Hindi academy formerly known as Vidya Tuition.",
     kind: "project", areas: ["software"],
     sources: [{ label: "Shirorekha website", url: "https://shirorekha.com/" }],
