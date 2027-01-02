@@ -40,6 +40,13 @@ export function displayDate(date: string) {
 
 export const publicWork = newestFirst<Work>([
   {
+    id: "sedvik-site", date: "2026-12-14",
+    title: "Sedvik Industries website", context: "Client website",
+    summary: "Built the website for a roll-forming machine manufacturer, with pages for five industries and structured data for search.",
+    kind: "project", areas: ["software"],
+    sources: [{ label: "Sedvik Industries website", url: "https://sedvik.com/" }],
+  },
+  {
     id: "harness-unify", date: "2026-12-03",
     title: "Harness Unify", context: "Open-source developer tool",
     summary: "Built a tool to search coding agent sessions, convert their history and resume work across clients including Claude Code and Codex. The repository lists which clients can read or resume a session.",
@@ -213,10 +220,10 @@ export const publicWork = newestFirst<Work>([
   },
   {
     id: "aqua-ventures", date: "2026-09",
-    title: "Aqua Ventures Coorg", context: "Guaq AI / client engineering",
+    title: "Aqua Ventures Coorg", context: "Guaq AI / client website",
     summary: "Built a direct-to-consumer storefront and a concierge for product questions. Also worked on sites for BNVCA and Synovatech and prototypes for other industries.",
     kind: "project", areas: ["software"],
-    sources: [],
+    sources: [{ label: "Aqua Ventures website", url: "https://www.aquaventures.in/" }],
   },
   {
     id: "regulatory-feed", date: "2026-07",
@@ -275,6 +282,18 @@ export const publicWork = newestFirst<Work>([
     sources: [],
   },
   {
+    id: "bnvca-site", date: "2026-05",
+    title: "BNVCA accounting practice website", context: "Guaq AI / client website",
+    summary: "Built service pages and a contact form for a Mumbai accounting practice. Turned firm documents into structured team profiles and added local business metadata.",
+    kind: "project", areas: ["software"], sources: [],
+  },
+  {
+    id: "synovatech-site", date: "2026-05",
+    title: "Synovatech website", context: "Guaq AI / client website",
+    summary: "Edited site content for Synovatech on an existing website scaffold.",
+    kind: "project", areas: ["software"], sources: [],
+  },
+  {
     id: "solar-control", date: "2026-04-23",
     title: "Data Driven MPC for Solar Electric Vehicle Racing Under Dynamic Traffic and Weather Constraints", context: "First author / accepted at IEEE VTC 2026-Spring / unpublished",
     summary: "Built a 40-step race strategy controller with CasADi and IPOPT using XBee telemetry. Accepted for IEEE VTC. The conference programme records the acceptance.",
@@ -289,6 +308,19 @@ export const publicWork = newestFirst<Work>([
     sources: [],
   },
   {
+    id: "guaq-industry-demos", date: "2026-03",
+    title: "Guaq AI industry demos", context: "Guaq AI / interactive prototypes",
+    summary: "Built eight sales demos for hospitality, real estate, food service, retail, finance, education, government and events. The prototypes included a hotel concierge simulator, a lead pipeline for brokers and separate views for event venues and promoters.",
+    kind: "project", areas: ["software"], sources: [],
+  },
+  {
+    id: "vidya-tuition", date: "2025-12",
+    title: "Shirorekha website", context: "Guaq AI / client website",
+    summary: "Added a consultation form, a mobile contact bar and a WhatsApp contact link for the Hindi academy formerly known as Vidya Tuition.",
+    kind: "project", areas: ["software"],
+    sources: [{ label: "Shirorekha website", url: "https://shirorekha.com/" }],
+  },
+  {
     id: "teachafy-ocr", date: "2025-12",
     title: "Distributed PDF processing", context: "Teachafy Labs / open-source package",
     summary: "Packaged the distributed PDF processing approach I had built at DCPR. It runs OCR and translation page by page across workers and uses Redis locks, shared rate limits, resumable jobs and a dead-letter queue to handle interruptions and failures.",
@@ -298,7 +330,7 @@ export const publicWork = newestFirst<Work>([
   {
     id: "manipal-hackathon", date: "2025-10-08",
     title: "TechTatva project mentoring", context: "Campus engineering and mentoring",
-    summary: "Mentored teams and reviewed projects at TechTatva 2025.",
+    summary: "Mentored teams and reviewed projects at TechTatva 2025. Built the projection display for M#, the event's bug bounty competition.",
     kind: "project", areas: ["software"],
     sources: [],
   },
