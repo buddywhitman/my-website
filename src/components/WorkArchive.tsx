@@ -3,6 +3,11 @@ import { ArrowUpRight } from "lucide-react";
 import { archives, displayDate, publicWork, type Area } from "data/public-work";
 import { Experience } from "components/ProfileTimeline";
 
+export function trackPortfolioClick(kind: string, item: string) {
+  const analytics = window as Window & { dataLayer?: Record<string, string>[] };
+  analytics.dataLayer?.push({ event: "portfolio_click", portfolio_kind: kind, portfolio_item: item });
+}
+
 export function WorkList({ entries }: { entries: typeof publicWork }) {
   return (
     <ol className="evidence-list">
@@ -15,7 +20,7 @@ export function WorkList({ entries }: { entries: typeof publicWork }) {
             <p>{entry.summary}</p>
             {entry.sources.length > 0 && <ul className="evidence-links">
               {entry.sources.map(({ label, url }) => (
-                <li key={url}><Link href={url}>{label} <ArrowUpRight size={15} aria-hidden="true" /></Link></li>
+                <li key={url}><Link href={url} onClick={() => trackPortfolioClick(entry.publication ? "paper" : "source", entry.id)}>{label} <ArrowUpRight size={15} aria-hidden="true" /></Link></li>
               ))}
             </ul>}
           </div>
