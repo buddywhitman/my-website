@@ -285,7 +285,8 @@ export const publicWork = newestFirst<Work>([
     id: "bnvca-site", date: "2026-05",
     title: "BNVCA accounting practice website", context: "Guaq AI / client website",
     summary: "Built service pages and a contact form for a Mumbai accounting practice. Turned firm documents into structured team profiles and added local business metadata.",
-    kind: "project", areas: ["software"], sources: [],
+    kind: "project", areas: ["software"],
+    sources: [{ label: "B.N. Vaidya & Associates website", url: "https://www.bnvca.co.in/" }],
   },
   {
     id: "synovatech-site", date: "2026-05",

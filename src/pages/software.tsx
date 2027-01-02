@@ -2,7 +2,7 @@ import { AmbientPrint } from "components/AmbientPrint";
 import SectionPrint from "components/SectionPrint";
 import { ExpertiseCard, SkillCategory } from "components/FieldNotes";
 import { Experience } from "components/ProfileTimeline";
-import { WorkList } from "components/WorkArchive";
+import { WorkList, trackPortfolioClick } from "components/WorkArchive";
 import { SiPostgresql, SiGooglebigquery, SiApacheparquet } from "react-icons/si";
 import { displayDate, publicWork, workCard } from "data/public-work";
 import { Box, Flex, Text, SimpleGrid, Icon, VStack, HStack, Link as ChakraLink, Heading } from "@chakra-ui/react";
@@ -51,6 +51,7 @@ const Software = () => {
   ];
 
   const projects = publicWork.filter((entry) => entry.areas.includes("software"));
+  const clientSites = projects.filter((entry) => entry.context.endsWith("website"));
 
   return (
     <Box pb={20}>
@@ -67,6 +68,15 @@ const Software = () => {
           </Text>
         </Box>
       </header>
+
+      <nav className="evidence-page" aria-label="Software evidence">
+        <ul className="evidence-links specialty-links">
+          <li><a href="/work" onClick={() => trackPortfolioClick("case_study", "work")}>Engineering case studies</a></li>
+          <li><a href="/research" onClick={() => trackPortfolioClick("research", "research")}>Papers and methods</a></li>
+          <li><a href="#client-websites">Client websites</a></li>
+          <li><a href="/contact" onClick={() => trackPortfolioClick("contact", "software")}>Contact</a></li>
+        </ul>
+      </nav>
 
       {/* What I work on Section */}
       <Box pt={{ base: 16, md: 24 }}>
@@ -97,6 +107,14 @@ const Software = () => {
       <Box pt={{ base: 24, md: 36 }}>
         <SectionHead kicker="CODE AND DESIGN NOTES" title="Software projects" />
         <div className="evidence-page">
+          <section aria-labelledby="client-websites">
+            <h3 id="client-websites">Client websites</h3>
+            <ul className="evidence-links specialty-links">
+              {clientSites.map((entry) => (
+                <li key={entry.id}><a href={`#${entry.id}`}>{entry.title}</a></li>
+              ))}
+            </ul>
+          </section>
           <ul className="evidence-links specialty-links">
             <li><a href="/work/voice-ai">Voice AI</a></li>
             <li><a href="/work/backend-data">Data pipelines</a></li>
